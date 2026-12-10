@@ -1799,10 +1799,10 @@ document.getElementById('stages').innerHTML = STAGES.map(s=>{
   const hasMaps = !!(MAPS[s.id]&&MAPS[s.id].length), hasQuiz = !!(QUIZ[s.id]&&QUIZ[s.id].length);
   const maps = (hasMaps
       ? '<button type="button" class="btn live" data-go="maps" data-stage="'+s.id+'">الخرائط</button>'
-      : '<span class="btn off">الخرائط</span>')
+      : '<span class="btn off">الخرائط — قريبًا</span>')
     + (hasQuiz
       ? '<button type="button" class="btn live" data-go="games" data-stage="'+s.id+'">الألعاب</button>'
-      : '<span class="btn off">الألعاب</span>');
+      : '<span class="btn off">الألعاب — قريبًا</span>');
   return '<article class="stage"><h3 class="sname">'+s.name+'</h3><div class="sbody">'
     + '<div class="cover"><img src="'+s.cover+'" alt="غلاف نماذج امتحانات '+s.name+'"></div>'
     + '<div class="acts">'

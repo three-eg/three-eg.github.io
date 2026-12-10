@@ -275,13 +275,13 @@ footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);colo
     <div class="fgrid">
       <article class="fcard"><div class="fart fa1"><img class="fcover" data-fun="c1" alt="كراسة التلوين"></div>
         <h4>كراسة التلوين — الزمكان</h4><p>كراسة ١٠٠ صفحة تلوين من مناهج الدراسات.</p>
-        <span class="btn soon" style="cursor:default">قريبًا</span></article>
+        <span data-shop="coloring" data-label="اطلب دلوقتي"></span><span class="btn soon" style="cursor:default">قريبًا</span></article>
       <article class="fcard"><div class="fart fa2"><img class="fcover" data-fun="c3" alt="الاستيكرات"></div>
         <h4>الاستيكرات</h4><p>باك ستيكرات من المناهج التلاتة.</p>
-        <span class="btn soon" style="cursor:default">قريبًا</span></article>
+        <span data-shop="stickers" data-label="اطلب دلوقتي"></span><span class="btn soon" style="cursor:default">قريبًا</span></article>
       <article class="fcard"><div class="fart fa3"><img class="fcover" data-fun="c2" alt="تلوين الألماني"></div>
         <h4>تلوين الألماني</h4><p>تلوين حروف وتلوين كلمات — Deutsch Academy.</p>
-        <span class="btn soon" style="cursor:default">قريبًا</span></article>
+        <span data-shop="german" data-label="اطلب دلوقتي"></span><span class="btn soon" style="cursor:default">قريبًا</span></article>
     </div>
   </section>
 
@@ -375,6 +375,22 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-fun]').forEach(function(el){
     var src=(window.FUN||{})[el.getAttribute('data-fun')];
     if(src){el.src=src;}
+  });
+});
+</script>
+<script>
+/* متجر باصاتا: حط لينك المنتج في المكان الفاضي والكارت بيبقى لينك على طول */
+window.SHOP = { coloring:'', stickers:'', german:'' };
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('[data-shop]').forEach(function(el){
+    var url=(window.SHOP||{})[el.getAttribute('data-shop')];
+    if(!url) return;
+    var ph=el.nextElementSibling;
+    if(ph && ph.classList.contains('soon')) ph.remove();
+    var a=document.createElement('a');
+    a.className='btn solid'; a.href=url; a.target='_blank'; a.rel='noreferrer';
+    a.textContent=el.getAttribute('data-label')||'اطلب دلوقتي';
+    el.replaceWith(a);
   });
 });
 </script>
