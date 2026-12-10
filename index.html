@@ -63,7 +63,13 @@ h1 .hero-wm{width:min(100%,520px);height:auto;display:block;filter:drop-shadow(0
     radial-gradient(600px 300px at 70% 0%, rgba(255,47,208,.35), rgba(255,47,208,0) 60%),
     linear-gradient(150deg,#1d0733,#0b0416 70%);
   box-shadow:0 26px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(192,38,255,.18)}
-.shot .ph img.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;display:block;animation:breathe 9s ease-in-out infinite}
+@keyframes fade3{0%{opacity:1}30%{opacity:1}33%{opacity:0}100%{opacity:0}}
+.shot .ph .hs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;opacity:0;
+  animation:fade3 12s linear infinite,breathe 9s ease-in-out infinite}
+.shot .ph .hs:nth-child(1){animation-delay:0s,0s}
+.shot .ph .hs:nth-child(2){animation-delay:-8s,-3s}
+.shot .ph .hs:nth-child(3){animation-delay:-4s,-6s}
+.shot .ph img.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;display:block}
 .plat .art img.cover{width:100%;height:100%;object-fit:cover;display:block;animation:breathe 11s ease-in-out infinite}
 .plats .plat:nth-child(2) .art img.cover{animation-duration:12.5s}
 .plats .plat:nth-child(3) .art img.cover{animation-duration:14s}
@@ -205,12 +211,12 @@ footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);colo
       <h1><img class="hero-wm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODkxIDU0NCIgd2lkdGg9IjI4OTEiIGhlaWdodD0iNTQ0Ij4KICA8dGl0bGU+VGhyZWUgd29yZG1hcmsgLSBuZW9uPC90aXRsZT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4My4yMDAgNDUyLjg4OSkgc2NhbGUoMC41MjAwMDAgLTAuNTIwMDAwKSI+PHBhdGggZD0iTTUyNCA2OTVWNjAySDMzOVYwSDIyNVY2MDJIMzlWNjk1WiIgZmlsbD0iI0Y0RjBGRiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MTEuNjgxIDQ1Mi44ODkpIHNjYWxlKDAuNTIwMDAwIC0wLjUyMDAwMCkiPjxwYXRoIGQ9Ik02MzAgNjk1VjBINTE2VjMwNEgxODlWMEg3NVY2OTVIMTg5VjM5N0g1MTZWNjk1WiIgZmlsbD0iI0Y0RjBGRiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEzLjQ3NSA0NTIuODg5KSBzY2FsZSgwLjUyMDAwMCAtMC41MjAwMDApIj48cGF0aCBkPSJNNDM2IDAgMjc2IDI3OEgxODlWMEg3NVY2OTVIMzE1UTM5NSA2OTUgNDUwLjUgNjY3LjBRNTA2IDYzOSA1MzMuNSA1OTIuMFE1NjEgNTQ1IDU2MSA0ODdRNTYxIDQxOSA1MjEuNSAzNjMuNVE0ODIgMzA4IDQwMCAyODhMNTcyIDBaTTE4OSAzNjlIMzE1UTM3OSAzNjkgNDExLjUgNDAxLjBRNDQ0IDQzMyA0NDQgNDg3UTQ0NCA1NDEgNDEyLjAgNTcxLjVRMzgwIDYwMiAzMTUgNjAySDE4OVoiIGZpbGw9IiNGNEYwRkYiLz48L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ3Ny4zMTYgNDUyLjg4OSkgc2NhbGUoMC41MjAwMDAgLTAuNTIwMDAwKSI+PHBhdGggZD0iTTE4OSA2MDNWMzk5SDQyOVYzMDZIMTg5VjkzSDQ1OVYwSDc1VjY5Nkg0NTlWNjAzWiIgZmlsbD0iI0Y0RjBGRiIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODg1LjAwMCA0NTIuODg5KSBzY2FsZSgwLjUyMDAwMCAtMC41MjAwMDApIj48cGF0aCBkPSJNMTg5IDYwM1YzOTlINDI5VjMwNkgxODlWOTNINDU5VjBINzVWNjk2SDQ1OVY2MDNaIiBmaWxsPSIjRjRGMEZGIi8+PC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMzQuMjg0IDgzLjIwMCkgc2NhbGUoOC4yNjAwMjkpIHRyYW5zbGF0ZSgtMjcuMTkwIC0yNy4xODMpIj4KICAgIDxwYXRoIGQ9Ik0gMjcuMTkwIDQ4LjI5OSBMIDY4LjkxNiAyNy41NjkgTCA3My4yOTQgMzkuNTk3IEwgMjguMDA1IDUwLjUzOCBaIiBmaWxsPSIjRjRGMEZGIi8+CiAgICA8Y2lyY2xlIGN4PSI3MS4xMDUiIGN5PSIzMy41ODMiIHI9IjYuNDAwIiBmaWxsPSIjRjRGMEZGIi8+CiAgICA8cGF0aCBkPSJNIDI3LjcwMCA0OC44MjMgTCA3OC4wMDAgNDMuNjAwIEwgNzguMDAwIDU2LjQwMCBMIDI3LjcwMCA1MS4xNzcgWiIgZmlsbD0iI0ZGMkZEMCIvPgogICAgPGNpcmNsZSBjeD0iNzguMDAwIiBjeT0iNTAuMDAwIiByPSI2LjQwMCIgZmlsbD0iI0ZGMkZEMCIvPgogICAgPHBhdGggZD0iTSAyOC4wMDUgNDkuNDYyIEwgNzMuMjk0IDYwLjQwMyBMIDY4LjkxNiA3Mi40MzEgTCAyNy4xOTAgNTEuNzAxIFoiIGZpbGw9IiNGNEYwRkYiLz4KICAgIDxjaXJjbGUgY3g9IjcxLjEwNSIgY3k9IjY2LjQxNyIgcj0iNi40MDAiIGZpbGw9IiNGNEYwRkYiLz4KICA8L2c+Cjwvc3ZnPg==" alt="THREE ⚟"></h1>
       <p class="lede">تلات منصات في مكان واحد: <strong>الزمكان</strong> للدراسات الاجتماعية، <strong>Volt</strong> للعلوم، و<strong>Deutsch Academy</strong> للألمانية. اختار مرحلتك وابدأ في خطوتين.</p>
       <div class="ctas">
-        <a class="btn solid" href="spacetime.html">ابدأ من الزمكان</a>
-        <a class="btn" href="#platforms">شوف المنصات</a>
+        <a class="btn solid" href="#platforms">اختار منصتك</a>
+        <a class="btn" href="https://wa.me/201287479146" target="_blank" rel="noreferrer">تواصل معانا</a>
       </div>
     </div>
     <div class="shot">
-      <div class="ph"><img class="hero-img" data-hero="z" alt="الزمكان — محمد علي"></div>
+      <div class="ph"><img class="hs hero-img" data-hero="z" alt="الزمكان"><img class="hs hero-img" data-hero="v" alt="Volt"><img class="hs hero-img" data-hero="d" alt="Deutsch Academy"></div>
       <div class="chip c1"><b>٣</b><span>منصات</span></div>
       <div class="chip c2"><b>٢١</b><span>مرحلة</span></div>
       <div class="chip c3"><b>٦</b><span>خرائط ومراحل</span></div>
