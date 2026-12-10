@@ -1941,5 +1941,24 @@ function answer(qi,oi){
   if(done===qs.length){ sc.textContent='نتيجتك '+ar(okc)+' من '+ar(qs.length); sc.className='score'+(okc===qs.length?' full':''); sc.hidden=false; }
 }
 </script>
+
+<section id="contact-cards" style="max-width:1040px;margin:26px auto 34px;padding:0 24px;font-family:Cairo,sans-serif">
+  <h3 style="margin:0 0 12px;font-size:18px;color:#f4f0ff">تواصل</h3>
+  <div class="ccwrap">
+    <div class="ccb"><b>محمد أشرف</b><a class="num" href="tel:+201287479146">01287479146</a>
+      <div class="ccl"><a href="tel:+201287479146">اتصال</a><a href="https://wa.me/201287479146" target="_blank" rel="noreferrer">واتساب</a></div></div>
+  </div>
+</section>
+<style>
+.ccwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ccb{padding:14px 16px;border-radius:14px;border:1px solid rgba(185,166,255,.22);
+  background:linear-gradient(180deg,rgba(27,7,48,.92),rgba(18,6,31,.92));box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ccb b{display:block;font-size:14px;color:#f4f0ff;margin-bottom:6px}
+.ccb .num{display:block;font-size:17px;color:#fff;text-decoration:none;direction:ltr;margin-bottom:10px;font-weight:700}
+.ccl{display:flex;gap:8px;flex-wrap:wrap}
+.ccl a{font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:10px;color:#f4f0ff;text-decoration:none;
+  border:1px solid rgba(255,47,208,.45);background:linear-gradient(180deg,rgba(255,47,208,.16),rgba(192,38,255,.10))}
+.ccl a:hover{background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f}
+</style>
 </body>
 </html>
