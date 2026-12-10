@@ -323,7 +323,7 @@ async function boot(){
   document.getElementById('sub').textContent = (DATA.title || '') + ' — اكتب سؤالك بأي صيغة، والرد من الكتاب مع رقم الصفحة.';
   ENGINE = new (window.Engine || Engine)(DATA, { threshold: 0.70, coverage: 0.75 });
   const chips = document.getElementById('chips');
-  for (const q of ['كام عدد خطوط الطول في الكرة الأرضية؟', 'خط الطول الرئيسي اسمه إيه؟', 'ليه خطوط الطول ودواير العرض خطوط وهمية؟', 'مدار السرطان درجته كام؟']){
+  for (const q of ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"]){
     const b = el('button', null, q); b.type = 'button';
     b.onclick = () => { document.getElementById('q').value = q; render(q); };
     chips.appendChild(b);
