@@ -1,86 +1,341 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اسأل الكتاب — الزمكان</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<title>اسأل الكتاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#F4F0FF;min-height:100vh;
-  background:radial-gradient(900px 520px at 50% -160px, rgba(255,47,208,.20), rgba(255,47,208,0) 65%),
-  linear-gradient(180deg,#12061F 0%,#07040F 55%,#05030B 100%);
-  display:flex;align-items:center;justify-content:center;padding:24px}
-.card{max-width:560px;width:100%;background:linear-gradient(180deg,rgba(27,7,48,.92),rgba(18,6,31,.92));
-  border:1px solid rgba(185,166,255,.24);border-radius:22px;padding:26px 22px;text-align:center;
-  box-shadow:0 16px 44px rgba(0,0,0,.5)}
-.ico{font-size:46px;line-height:1}
-h1{margin:12px 0 0;font-size:clamp(22px,5vw,30px);font-weight:900;color:#fff}
-p{margin:12px 0 0;font-size:15px;line-height:1.9;color:#B9A6FF;font-weight:600}
-.stage{margin-top:10px;font-size:13px;color:#B9A6FF;font-weight:700;opacity:.8}
-form{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-input[type=text]{flex:1 1 260px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(185,166,255,.28);
-  background:rgba(255,255,255,.05);color:#F4F0FF;font:inherit;font-size:15px}
-input[type=text]:focus{outline:none;border-color:#FF2FD0}
-.b,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;
-  font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.b{background:linear-gradient(180deg,#FF2FD0,#C026FF);color:#07040F;border:0}
-.b2{background:transparent;color:#F4F0FF;border-color:rgba(255,47,208,.45);margin-top:18px}
-.ans{margin-top:18px;text-align:right;display:none}
-.ans.on{display:block}
-.ans .box{border:1px solid rgba(185,166,255,.24);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04);
-  font-size:15px;line-height:1.95;color:#F4F0FF;white-space:pre-wrap}
-.ans .pg{margin-top:8px;font-size:12.5px;font-weight:800;color:#B9A6FF}
-.err{color:#FF8FD9;font-size:13.5px;font-weight:700;margin-top:10px;display:none}
-</style></head><body>
-<div class="card">
-  <div class="ico">📖</div>
+  :root{--brand:#ff2fd0;--brand2:#c026ff;--ink:#f4f0ff;--muted:#b9a6ff;--bg:#07040f;--card:#12061f;--card2:#1b0730;
+        --line:rgba(255,47,208,.28);--line2:rgba(255,47,208,.45)}
+  *{box-sizing:border-box}
+  html{background:#07040f}
+  body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:500;font-size:16px;
+       line-height:1.85;color:var(--ink);background:var(--bg);
+       background-image:radial-gradient(900px 520px at 80% -10%,rgba(192,38,255,.22),transparent 62%),
+                        radial-gradient(700px 420px at 0% 0%,rgba(255,47,208,.16),transparent 60%);
+       background-attachment:fixed;-webkit-text-size-adjust:100%}
+  header{padding:18px 16px 20px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,rgba(192,38,255,.14),rgba(7,4,15,0))}
+  header .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;
+         border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);
+         text-decoration:none;font-size:13px;font-weight:700}
+  header .back:hover{background:rgba(192,38,255,.30);border-color:rgba(255,47,208,.62);color:#fff}
+  header h1{margin:10px 0 6px;font-size:21px;font-weight:800;color:#fff}
+  header p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+  .trial{display:inline-block;margin:10px 0 0;background:rgba(255,47,208,.14);border:1px solid rgba(255,47,208,.45);
+         color:#ffd9f4;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;line-height:1.7}
+  main{padding:16px 14px 24px;max-width:640px;margin:0 auto}
+  .ask{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:16px;
+       box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;
+       background:rgba(255,255,255,.03);color:var(--ink);min-width:0}
+  .ask input::placeholder{color:rgba(185,166,255,.75)}
+  .ask input:focus{outline:none;border-color:rgba(255,47,208,.62);background:rgba(192,38,255,.10)}
+  .ask button{border:1px solid rgba(255,47,208,.55);border-radius:12px;padding:0 20px;min-height:46px;
+       background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .ask button:hover{background:linear-gradient(180deg,#ff63de,#d45bff)}
+  .ask button:disabled{opacity:.5;cursor:default}
+  .chips{display:flex;gap:8px;overflow:auto;padding:12px 2px;font-size:13px}
+  .chips button{white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+       border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+  .chips button:hover{border-color:rgba(255,47,208,.62);color:#fff;background:rgba(192,38,255,.22)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;
+       box-shadow:0 8px 26px rgba(0,0,0,.4)}
+  .q{font-weight:800;margin:0 0 10px;font-size:15px;color:#fff}
+  .a{white-space:pre-wrap;line-height:1.95;font-size:15px;color:var(--ink)}
+  .nf{color:#ffc48a;font-weight:700}
+  .pages{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .pg{background:rgba(255,47,208,.14);border:1px solid rgba(255,47,208,.35);color:#ffd9f4;border-radius:999px;
+       padding:4px 11px;font-size:12px;font-weight:700}
+  .src{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+  .src summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+  .src summary:hover{color:#fff}
+  .src div{font-size:13px;color:var(--muted);line-height:1.9;margin-top:8px;white-space:pre-wrap}
+  footer{text-align:center;color:rgba(185,166,255,.8);font-size:12px;padding:18px 14px 30px;line-height:1.9}
+  @media(max-width:420px){
+    .ask{flex-wrap:wrap}
+    .ask input{flex:1 1 100%}
+    .ask button{flex:1 1 100%;min-height:48px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">‹ رجوع للموقع</a>
   <h1>اسأل الكتاب</h1>
-  <p id="lead">اكتب سؤالك وهتلاقي الإجابة من كتاب الوزارة نفسه مع رقم الصفحة.</p>
-  <div class="stage" id="stage"></div>
-  <form id="f" hidden>
-    <input type="text" id="q" placeholder="اكتب سؤالك هنا…" autocomplete="off">
-    <button class="b" type="submit" id="go">اسأل</button>
+  <p class="trial">نسخة تجريبية — بنجاوب على الأسئلة اللي إحنا متأكدين منها بس</p>
+  <p id="sub">اكتب سؤالك بأي صياغة، والرد من كتاب الوزارة نفسه مع رقم الصفحة.</p>
+</header>
+<main>
+  <form class="ask" id="f">
+    <input id="q" placeholder="اكتب سؤالك هنا…" autocomplete="off" required>
+    <button id="send" type="submit">اسأل</button>
   </form>
-  <div class="ans" id="ans"><div class="box" id="ansBox"></div><div class="pg" id="ansPg"></div></div>
-  <div class="err" id="err">مش قادر أوصل للكتاب دلوقتي. جرّب تاني أو اسأل على واتساب.</div>
-  <a class="b2" href="https://wa.me/201287479146" target="_blank" rel="noreferrer">اسأل على واتساب</a>
-</div>
+  <div class="chips" id="chips"></div>
+  <div id="out"></div>
+</main>
+<footer>الردود مقتطفة من نص كتاب الوزارة. لو السؤال مش في الكتاب بنقولك كده وبنوجّهك لأقرب صفحة.</footer>
+
 <script>
 (function(){
-  /* endpoint بيتغيّر من غير ما نلمس الكود: ?api=https://... أو window.ASK_API */
-  var ASK_API = (new URLSearchParams(location.search)).get('api') || window.ASK_API || '';
-  var names={'p4':'رابعة ابتدائي','p5':'خامسة ابتدائي','p6':'سادسة ابتدائي','prep1':'أولى إعدادي','prep2':'تانية إعدادي','prep3':'تالتة إعدادي'};
-  var m=/[?&]b=([a-z0-9-]+)/i.exec(location.search);
-  var book='', label='', plat='';
-  if(m){ var parts=m[1].split('-'); book=parts.slice(1).join('-'); label=names[book]||'';
-    plat={'social':'الزمكان','science':'Volt','de':'Deutsch Academy'}[parts[0]]||''; }
-  var el=document.getElementById('stage');
-  if(plat&&label) el.textContent=plat+' — '+label; else if(label) el.textContent=label;
-  if(!ASK_API){ return; }  /* لسه مفيش endpoint: الصفحة بتفضل على «قريبًا» */
-  document.getElementById('f').hidden=false;
-  document.getElementById('lead').textContent='اكتب سؤالك وهتلاقي الإجابة من كتاب الوزارة نفسه مع رقم الصفحة.';
-  var f=document.getElementById('f'), q=document.getElementById('q'), ans=document.getElementById('ans'),
-      box=document.getElementById('ansBox'), pg=document.getElementById('ansPg'), err=document.getElementById('err'),
-      go=document.getElementById('go');
-  f.addEventListener('submit', async function(e){
-    e.preventDefault();
-    var text=q.value.trim(); if(!text) return;
-    err.style.display='none'; ans.classList.remove('on'); go.disabled=true; go.textContent='بيدوّر…';
-    try{
-      var u=new URL(ASK_API);
-      u.searchParams.set('q', text); if(book) u.searchParams.set('b', book);
-      var r=await fetch(u.toString(), {headers:{'Accept':'application/json'}});
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      var d=await r.json();
-      var a=d.answer||d.text||d.result||'';
-      if(!a) throw new Error('empty');
-      box.textContent=a;
-      pg.textContent = d.page ? ('صفحة '+d.page) : '';
-      ans.classList.add('on');
-    }catch(_){ err.style.display='block'; }
-    go.disabled=false; go.textContent='اسأل';
-  });
+
+  const STOP = new Set(('من في على عن الى الي مع كام كم ايه إيه ازاي إزاي ليه هل ما هو هي ده دي اللي ولا او أو '
+    + 'ايه؟ ذلك هذه هؤلاء بين لكن عندما حيث كل بعض غير الارض الأرض').split(' '));
+
+  const norm = s => (s || '')
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/\s+/g, ' ').trim();
+
+  function toks(s) {
+    s = norm(s).replace(/[^ء-ي0-9a-zA-Z ]/g, ' ');
+    const out = [];
+    for (const w of s.split(' ')) {
+      if (w.length < 2) continue;
+      out.push(w);
+      if (w.startsWith('ال') && w.length > 4) out.push(w.slice(2));
+    }
+    return out;
+  }
+
+  function grams(str) {
+    const t = norm(str).replace(/[^\u0621-\u064A0-9]/g, '');
+    const g = {};
+    for (let i = 0; i + 2 < t.length; i++) {
+      const k = t.substr(i, 3);
+      g[k] = (g[k] || 0) + 1;
+    }
+    return g;
+  }
+  function cosine(a, b) {
+    let dot = 0, na = 0, nb = 0;
+    for (const k in a) { na += a[k] * a[k]; if (b[k]) dot += a[k] * b[k]; }
+    for (const k in b) nb += b[k] * b[k];
+    return (na && nb) ? dot / Math.sqrt(na * nb) : 0;
+  }
+
+  const ASK_NUM = /(كام|كم|عدد|قد ايه|قدإيه|درجته|سنه|سنة|ساعات)/;
+
+  function Engine(data, opts) {
+    opts = opts || {};
+    this.T = opts.threshold != null ? opts.threshold : 0.5;
+    this.C = opts.coverage != null ? opts.coverage : 1.01;
+    this.data = data;
+    this.pages = {};
+    for (const c of data.chunks) (this.pages[c.p] = this.pages[c.p] || []).push(c);
+    this.docs = data.chunks.map(c => toks(c.t + ' ' + (c.q || '')));
+    this.N = this.docs.length;
+    this.DF = {};
+    this.AVG = 0;
+    for (const d of this.docs) {
+      this.AVG += d.length;
+      for (const w of new Set(d)) this.DF[w] = (this.DF[w] || 0) + 1;
+    }
+    this.AVG = this.AVG / Math.max(this.N, 1);
+    // جُمل الكتاب من غير أسطر التمارين (من المقاطع، مع شيل ترويسة الوحدة/الدرس)
+    const EX = /(اكتب|اختر|صواب|خطا|خطأ|علل|بم تفسر|اكمل|ضع علامه|ضع علامة|اشرح|لماذا|وضع علامه|\.{3,}|_{3,}|اجب|املأ|اقترح|أقرأ وأحلل|اقرا وأحلل|لاحظ وأجب|ألاحظ|تدريبات الدرس)/;
+    this.sents = [];
+    for (const p in this.pages) {
+      for (const c of this.pages[p]) {
+        if (/(\.{3,}|_{3,}|……)/.test(String(c.t))) continue;
+        const clean = String(c.t).replace(/^(الوحدة [^|]{0,40}\|?\s*|الدرس (الأول|الثاني|الثالث|الرابع|الخامس|السادس|[0-9٠-٩]+)\s*\|?\s*)+/, '');
+        const raw = clean.split(/[.؟!\n]+|\s-\s|(?<=[0-9٠-٩])\s*[-–]\s*/);
+        for (const raw_s of raw) {
+          const s0 = raw_s.trim();
+          if (s0.length < 20 || EX.test(s0)) continue;
+          this.sents.push({ p: +p, s: s0, t: new Set(toks(s0)), num: /[0-9]/.test(norm(s0)) });
+        }
+      }
+    }
+    this.qa = data.qa || [];
+    this.qgrams = this.qa.map(x => grams(x.q));
+    this.qtok = this.qa.map(x => new Set(toks(x.q).filter(w => !STOP.has(w))));
+  }
+
+  /* أقرب صفحة عن طريق BM25 على مستوى الصفحة */
+  Engine.prototype.search = function (q) {
+    const qt = toks(q), wantNum = ASK_NUM.test(norm(q));
+    const scored = [];
+    for (let i = 0; i < this.docs.length; i++) {
+      const d = this.docs[i], tf = {};
+      for (const w of d) tf[w] = (tf[w] || 0) + 1;
+      let sc = 0;
+      for (const w of qt) {
+        if (!tf[w]) continue;
+        const idf = Math.log(1 + (this.N - this.DF[w] + 0.5) / (this.DF[w] + 0.5));
+        sc += idf * tf[w] * 2.2 / (tf[w] + 1.2 * (0.25 + 0.75 * d.length / this.AVG));
+      }
+      if (sc > 0) {
+        if (wantNum && /[0-9]/.test(norm(this.data.chunks[i].t))) sc *= 2;
+        scored.push([sc, i]);
+      }
+    }
+    scored.sort((a, b) => b[0] - a[0]);
+    const pageScore = {};
+    for (const [sc, i] of scored.slice(0, 40)) {
+      const p = this.data.chunks[i].p;
+      pageScore[p] = (pageScore[p] || 0) + sc;
+    }
+    const ranked = Object.entries(pageScore).sort((a, b) => b[1] - a[1]).map(x => +x[0]);
+    return { ranked: ranked, best: ranked[0] || null };
+  };
+
+  /* مطابقة سؤال جاهز بدرجة ثقة */
+  Engine.prototype.match = function (q) {
+    if (!this.qa.length) return null;
+    const qg = grams(q);
+    const qset = new Set(toks(q).filter(w => !STOP.has(w)));
+    let best = null;
+    for (let i = 0; i < this.qa.length; i++) {
+      const sim = cosine(qg, this.qgrams[i]);
+      if (best && sim <= best.sim) continue;
+      let hit = 0;
+      for (const w of qset) if (this.qtok[i].has(w)) hit++;
+      best = { sim: sim, hit: hit, i: i, p: this.qa[i].p, q: this.qa[i].q, a: this.qa[i].a };
+    }
+    return best;
+  };
+
+  /* استخراج أقرب جملة من الكتاب بتغطية كلمات السؤال */
+  Engine.prototype.sentence = function (q, pages) {
+    const qset = Array.from(new Set(toks(q).filter(w => !STOP.has(w))));
+    if (!qset.length) return null;
+    const idf = w => Math.log(1 + (this.N - (this.DF[w] || 0) + 0.5) / ((this.DF[w] || 0) + 0.5));
+    let tot = 0;
+    for (const w of qset) tot += idf(w);
+    const ranked = qset.map(w => [w, idf(w)]).sort((a, b) => b[1] - a[1]);
+    const top2 = ranked.slice(0, 2).map(x => x[0]);
+    const wantNum = ASK_NUM.test(norm(q));
+    let best = null;
+    for (const sn of this.sents) {
+      if (pages && pages.length && !pages.includes(sn.p)) continue;
+      let got = 0, rareHit = 0;
+      for (const w of qset) if (sn.t.has(w)) got += idf(w);
+      for (const w of top2) if (sn.t.has(w)) rareHit++;
+      if (!rareHit) continue;
+      const covw = tot ? got / tot : 0;
+      const score = covw + (wantNum && sn.num ? 0.08 : 0);
+      if (!best || score > best.score) best = { score: score, cov: covw, s: sn.s, p: sn.p, num: sn.num };
+    }
+    return best;
+  };
+
+  /* القرار النهائي */
+  Engine.prototype.answer = function (q) {
+    const s = this.search(q);
+    const m = this.match(q);
+    const near = s.best;
+    const topPages = s.ranked.slice(0, this.PAGES_N || 6);
+    const sent = this.sentence(q, topPages);
+    const qn = norm(q);
+    const wantsNumber = ASK_NUM.test(qn);
+    // مسار 1: سؤال جاهز مطابق بدرجة عالية
+    if (m && m.sim >= this.T && (m.hit >= 2 || m.sim >= this.T + 0.12)) {
+      const nq = norm(q), na = norm(m.a);
+      // لو السؤال بيسأل عن رقم والرد مفيهوش رقم، منخمنش
+      const wantsNumber = ASK_NUM.test(nq) && !/[0-9]/.test(nq.replace(/[0-9]{4}/g, ''));
+      if (wantsNumber && !/[0-9]/.test(na)) {
+        return { type: 'notfound', text: notFoundText(near), page: near, sim: m.sim };
+      }
+      return { type: 'answer', text: m.a, page: m.p, sim: m.sim, matched: m.q, via: 'qa' };
+    }
+    // مسار 2: جملة من الكتاب بتغطي كلمات السؤال (ومعاها رقم لو السؤال بيسأل عن رقم)
+    if (sent && sent.cov >= this.C && (!wantsNumber || sent.num)) {
+      return { type: 'answer', text: sent.s, page: sent.p, cov: sent.cov, via: 'sentence' };
+    }
+    return { type: 'notfound', text: notFoundText(near), page: near, sim: m ? m.sim : 0, cov: sent ? sent.cov : 0 };
+  };
+
+  function notFoundText(page) {
+    return page
+      ? 'مش موجود في الكتاب بصيغة أوضح. أقرب صفحة تخص السؤال هي صفحة ' + page + ' — راجعها.'
+      : 'مش موجود في الكتاب. جرّب كلمات تانية من الدرس.';
+  }
+
+  
+
+window.Engine = Engine;
 })();
 </script>
-</body></html>
+
+<script>
+/* ---------- واجهة ---------- */
+const BOOK = new URLSearchParams(location.search).get('b') || (window.BOOK_DATA && window.BOOK_DATA.id) || '';
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let ENGINE = null, DATA = null;
+
+function pageText(p, max){
+  const s = ((DATA.pages_text && DATA.pages_text[p]) || '').trim();
+  return s.length > max ? s.slice(0, max) + '…' : s;
+}
+
+function render(q){
+  const out = document.getElementById('out');
+  out.innerHTML = '';
+  const card = el('div', 'card');
+  card.appendChild(el('p', 'q', q));
+  out.appendChild(card);
+  const res = ENGINE.answer(q);
+  if (res.type === 'answer'){
+    card.appendChild(el('div', 'a', res.text));
+    const row = el('div', 'pages');
+    row.appendChild(el('span', 'pg', 'الكتاب صفحة ' + res.page));
+    card.appendChild(row);
+  } else {
+    const a = el('div', 'a nf', 'مش موجود في الكتاب بالإجابة الأكيدة.');
+    card.appendChild(a);
+    if (res.page){
+      const row = el('div', 'pages');
+      row.appendChild(el('span', 'pg', 'أقرب صفحة: ' + res.page));
+      card.appendChild(row);
+    }
+  }
+  if (res.page){
+    const det = el('details', 'src');
+    det.appendChild(el('summary', null, 'اقرأ صفحة ' + res.page + ' من الكتاب'));
+    det.appendChild(el('div', null, pageText(res.page, 1200)));
+    card.appendChild(det);
+  }
+}
+
+async function boot(){
+  let data = window.BOOK_DATA || null;
+  if (!data){
+    try{
+      const r = await fetch('books/' + BOOK + '.json');
+      if (!r.ok) throw 0;
+      data = await r.json();
+    }catch(e){
+      document.getElementById('sub').textContent = 'الكتاب ده لسه بيتجهّز، جرّب مرحلة تانية قريب.';
+      document.getElementById('q').disabled = true;
+      document.getElementById('send').disabled = true;
+      return;
+    }
+  }
+  DATA = data;
+  if (!DATA.pages_text){
+    DATA.pages_text = {};
+    for (const c of DATA.chunks){ DATA.pages_text[c.p] = ((DATA.pages_text[c.p] || '') + ' ' + c.t).trim(); }
+  }
+  document.title = 'اسأل الكتاب — ' + (DATA.title || '');
+  document.getElementById('sub').textContent = (DATA.title || '') + ' — اكتب سؤالك بأي صيغة، والرد من الكتاب مع رقم الصفحة.';
+  ENGINE = new (window.Engine || Engine)(DATA, { threshold: 0.70, coverage: 0.75 });
+  const chips = document.getElementById('chips');
+  for (const q of ['كام عدد خطوط الطول في الكرة الأرضية؟', 'خط الطول الرئيسي اسمه إيه؟', 'ليه خطوط الطول ودواير العرض خطوط وهمية؟', 'مدار السرطان درجته كام؟']){
+    const b = el('button', null, q); b.type = 'button';
+    b.onclick = () => { document.getElementById('q').value = q; render(q); };
+    chips.appendChild(b);
+  }
+}
+
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim();
+  if (q && ENGINE) render(q);
+});
+boot();
+</script>
+</body>
+</html>

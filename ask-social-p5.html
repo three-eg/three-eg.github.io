@@ -135,17 +135,17 @@
       for (const w of new Set(d)) this.DF[w] = (this.DF[w] || 0) + 1;
     }
     this.AVG = this.AVG / Math.max(this.N, 1);
-    // جُمل الكتاب من غير أسطر التمارين
-    const EX = /(اكتب|اختر|صواب|خطا|خطأ|علل|بم تفسر|اكمل|ضع علامه|ضع علامة|اشرح|لماذا|وضع علامه|\.{3,}|_{3,}|اجب|املأ)/;
+    // جُمل الكتاب من غير أسطر التمارين (من المقاطع، مع شيل ترويسة الوحدة/الدرس)
+    const EX = /(اكتب|اختر|صواب|خطا|خطأ|علل|بم تفسر|اكمل|ضع علامه|ضع علامة|اشرح|لماذا|وضع علامه|\.{3,}|_{3,}|اجب|املأ|اقترح|أقرأ وأحلل|اقرا وأحلل|لاحظ وأجب|ألاحظ|تدريبات الدرس)/;
     this.sents = [];
     for (const p in this.pages) {
       for (const c of this.pages[p]) {
         if (/(\.{3,}|_{3,}|……)/.test(String(c.t))) continue;
-        const raw = String(c.t).split(/[.؟!\n]+|\s-\s|(?<=[0-9٠-٩])\s*[-–]\s*/);
+        const clean = String(c.t).replace(/^(الوحدة [^|]{0,40}\|?\s*|الدرس (الأول|الثاني|الثالث|الرابع|الخامس|السادس|[0-9٠-٩]+)\s*\|?\s*)+/, '');
+        const raw = clean.split(/[.؟!\n]+|\s-\s|(?<=[0-9٠-٩])\s*[-–]\s*/);
         for (const raw_s of raw) {
           const s0 = raw_s.trim();
-          if (s0.length < 20) continue;
-          if (EX.test(s0)) continue;
+          if (s0.length < 20 || EX.test(s0)) continue;
           this.sents.push({ p: +p, s: s0, t: new Set(toks(s0)), num: /[0-9]/.test(norm(s0)) });
         }
       }
