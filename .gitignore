@@ -3,4 +3,5 @@ images/*
 !images/deutsch-*.jpg
 !images/volt-*.png
 !images/deutsch-*.png
+!images/map-*.png
 src.html
