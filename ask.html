@@ -1,47 +1,86 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اسأل الكتاب — قريبًا</title>
+<title>اسأل الكتاب — الزمكان</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#f3ead9;min-height:100vh;
-  background:radial-gradient(900px 520px at 50% -160px, rgba(245,196,106,.20), rgba(245,196,106,0) 65%),
-  linear-gradient(180deg,#08152e 0%,#050b1a 55%,#03060f 100%);
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#F4F0FF;min-height:100vh;
+  background:radial-gradient(900px 520px at 50% -160px, rgba(255,47,208,.20), rgba(255,47,208,0) 65%),
+  linear-gradient(180deg,#12061F 0%,#07040F 55%,#05030B 100%);
   display:flex;align-items:center;justify-content:center;padding:24px}
-.card{max-width:520px;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(245,196,106,.28);
-  border-radius:22px;padding:26px 22px;text-align:center}
+.card{max-width:560px;width:100%;background:linear-gradient(180deg,rgba(27,7,48,.92),rgba(18,6,31,.92));
+  border:1px solid rgba(185,166,255,.24);border-radius:22px;padding:26px 22px;text-align:center;
+  box-shadow:0 16px 44px rgba(0,0,0,.5)}
 .ico{font-size:46px;line-height:1}
 h1{margin:12px 0 0;font-size:clamp(22px,5vw,30px);font-weight:900;color:#fff}
-p{margin:12px 0 0;font-size:15px;line-height:1.9;color:#b9b0a3;font-weight:600}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;
-  margin-top:20px;background:#7a1f3d;color:#fde3b2;font-weight:800;font-size:15px;text-decoration:none;
-  border:1px solid rgba(253,227,178,.25)}
-.b2{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;
-  margin:20px 8px 0 0;background:transparent;color:#f5c46a;font-weight:800;font-size:15px;text-decoration:none;
-  border:1px solid rgba(245,196,106,.35)}
-.stage{margin-top:14px;font-size:13px;color:#8f887c;font-weight:700}
+p{margin:12px 0 0;font-size:15px;line-height:1.9;color:#B9A6FF;font-weight:600}
+.stage{margin-top:10px;font-size:13px;color:#B9A6FF;font-weight:700;opacity:.8}
+form{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+input[type=text]{flex:1 1 260px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(185,166,255,.28);
+  background:rgba(255,255,255,.05);color:#F4F0FF;font:inherit;font-size:15px}
+input[type=text]:focus{outline:none;border-color:#FF2FD0}
+.b,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;
+  font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.b{background:linear-gradient(180deg,#FF2FD0,#C026FF);color:#07040F;border:0}
+.b2{background:transparent;color:#F4F0FF;border-color:rgba(255,47,208,.45);margin-top:18px}
+.ans{margin-top:18px;text-align:right;display:none}
+.ans.on{display:block}
+.ans .box{border:1px solid rgba(185,166,255,.24);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04);
+  font-size:15px;line-height:1.95;color:#F4F0FF;white-space:pre-wrap}
+.ans .pg{margin-top:8px;font-size:12.5px;font-weight:800;color:#B9A6FF}
+.err{color:#FF8FD9;font-size:13.5px;font-weight:700;margin-top:10px;display:none}
 </style></head><body>
 <div class="card">
   <div class="ico">📖</div>
   <h1>اسأل الكتاب</h1>
-  <p>الكتاب لسه بيتجهّز. الصفحة دي هتشغّل قريب جدًا: تكتب سؤالك وتلاقي الإجابة من كتاب الوزارة نفسه مع رقم الصفحة.</p>
+  <p id="lead">اكتب سؤالك وهتلاقي الإجابة من كتاب الوزارة نفسه مع رقم الصفحة.</p>
   <div class="stage" id="stage"></div>
-  <a class="b" href="index.html">رجوع للمنصات</a>
+  <form id="f" hidden>
+    <input type="text" id="q" placeholder="اكتب سؤالك هنا…" autocomplete="off">
+    <button class="b" type="submit" id="go">اسأل</button>
+  </form>
+  <div class="ans" id="ans"><div class="box" id="ansBox"></div><div class="pg" id="ansPg"></div></div>
+  <div class="err" id="err">مش قادر أوصل للكتاب دلوقتي. جرّب تاني أو اسأل على واتساب.</div>
   <a class="b2" href="https://wa.me/201287479146" target="_blank" rel="noreferrer">اسأل على واتساب</a>
 </div>
 <script>
 (function(){
+  /* endpoint بيتغيّر من غير ما نلمس الكود: ?api=https://... أو window.ASK_API */
+  var ASK_API = (new URLSearchParams(location.search)).get('api') || window.ASK_API || '';
   var names={'p4':'رابعة ابتدائي','p5':'خامسة ابتدائي','p6':'سادسة ابتدائي','prep1':'أولى إعدادي','prep2':'تانية إعدادي','prep3':'تالتة إعدادي'};
   var m=/[?&]b=([a-z0-9-]+)/i.exec(location.search);
-  if(!m) return;
-  var id=m[1], parts=id.split('-'), prefix=parts[0], stage=parts[1], label=names[stage];
-  var plat={'social':'الزمكان','science':'Volt','de':'Deutsch Academy'}[prefix];
+  var book='', label='', plat='';
+  if(m){ var parts=m[1].split('-'); book=parts.slice(1).join('-'); label=names[book]||'';
+    plat={'social':'الزمكان','science':'Volt','de':'Deutsch Academy'}[parts[0]]||''; }
   var el=document.getElementById('stage');
-  if(plat&&label) el.textContent=plat+' — '+label;
-  else if(label) el.textContent=label;
+  if(plat&&label) el.textContent=plat+' — '+label; else if(label) el.textContent=label;
+  if(!ASK_API){ return; }  /* لسه مفيش endpoint: الصفحة بتفضل على «قريبًا» */
+  document.getElementById('f').hidden=false;
+  document.getElementById('lead').textContent='اكتب سؤالك وهتلاقي الإجابة من كتاب الوزارة نفسه مع رقم الصفحة.';
+  var f=document.getElementById('f'), q=document.getElementById('q'), ans=document.getElementById('ans'),
+      box=document.getElementById('ansBox'), pg=document.getElementById('ansPg'), err=document.getElementById('err'),
+      go=document.getElementById('go');
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var text=q.value.trim(); if(!text) return;
+    err.style.display='none'; ans.classList.remove('on'); go.disabled=true; go.textContent='بيدوّر…';
+    try{
+      var u=new URL(ASK_API);
+      u.searchParams.set('q', text); if(book) u.searchParams.set('b', book);
+      var r=await fetch(u.toString(), {headers:{'Accept':'application/json'}});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      var d=await r.json();
+      var a=d.answer||d.text||d.result||'';
+      if(!a) throw new Error('empty');
+      box.textContent=a;
+      pg.textContent = d.page ? ('صفحة '+d.page) : '';
+      ans.classList.add('on');
+    }catch(_){ err.style.display='block'; }
+    go.disabled=false; go.textContent='اسأل';
+  });
 })();
 </script>
 </body></html>
