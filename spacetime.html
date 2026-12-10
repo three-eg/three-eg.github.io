@@ -277,7 +277,7 @@ p{font-size:16px;line-height:1.9;color:var(--muted)}
 const MINISTRY = 'https://studentbooks.moe.gov.eg';
 const STORE = 'https://thespacetime.basata.shop';
 // الأبحاث: لحد ما تترفع على بساطة الزرار بيودي على واتساب، وبعد كده غيّر الرابط لصفحة المنتج زي المذكرات.
-const READY_BOOKS = ['p4','p5','p6','prep1','prep2','prep3']; // كل المراحل بتوصل لصفحة «اسأل الكتاب»
+const READY_BOOKS = ['p5']; // المراحل اللي عندها صفحة اسأل الكتاب جاهزة (ask-<id>.html)
 const RESEARCH_URL = 'https://wa.me/201287479146';
 const COLORING_URL = 'https://wa.me/201287479146';
 
@@ -1808,7 +1808,7 @@ document.getElementById('stages').innerHTML = STAGES.map(s=>{
     + '<div class="acts">'
     + '<a class="btn" href="'+s.book+'" target="_blank" rel="noreferrer">منهج الوزارة</a>'
     + (READY_BOOKS.indexOf(s.id)>=0
-        ? '<a class="btn" href="ask.html?b=social-'+s.id+'">اسأل الكتاب</a>'
+        ? '<a class="btn" href="ask-'+s.id+'.html">اسأل الكتاب</a>'
         : '<span class="btn soon" style="cursor:default">اسأل الكتاب — قريبًا</span>')
     + '<a class="btn" href="'+s.models+'" target="_blank" rel="noreferrer">النماذج</a>'
     + maps + '</div></div></article>';
