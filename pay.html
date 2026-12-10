@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إتمام الطلب — الزمكان</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07040f;--card:#12061f;--line:rgba(255,47,208,.28);--line2:rgba(255,47,208,.45);
+        --ink:#f4f0ff;--muted:#b9a6ff;--mag:#ff2fd0;--vio:#c026ff}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.85;
+       color:var(--ink);background:var(--bg);
+       background-image:radial-gradient(900px 520px at 80% -10%,rgba(192,38,255,.22),transparent 62%),
+                        radial-gradient(700px 420px at 0% 0%,rgba(255,47,208,.16),transparent 60%);
+       background-attachment:fixed;-webkit-text-size-adjust:100%}
+  header{padding:16px 14px 18px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,rgba(192,38,255,.14),rgba(7,4,15,0))}
+  .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);
+        background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+  header h1{margin:10px 0 4px;font-size:20px;font-weight:800;color:#fff}
+  header p{margin:0;font-size:13px;color:var(--muted)}
+  main{padding:16px 14px 28px;max-width:640px;margin:0 auto}
+  .prod{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--card);
+        border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .prod img{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+  .prod h2{margin:0 0 2px;font-size:15px;font-weight:800;color:#fff;line-height:1.5}
+  .prod .sub{margin:0;font-size:12.5px;color:var(--muted)}
+  .price{margin-top:6px;display:inline-flex;align-items:baseline;gap:6px;font-weight:800;color:#fff}
+  .price b{font-size:20px;background:linear-gradient(180deg,#ff2fd0,#c026ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .price span{font-size:12.5px;color:var(--muted);font-weight:700}
+  h3.sec{margin:18px 0 8px;font-size:15px;font-weight:800;color:#fff}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;
+            display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+  .steps .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;
+            background:rgba(255,47,208,.16);border:1px solid var(--line2);color:#ffd9f4}
+  .pay{display:grid;gap:10px;margin-top:8px}
+  .method{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .method h4{margin:0 0 8px;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px;font-weight:800}
+  .method h4 i{width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#ff2fd0,#c026ff);display:inline-block}
+  .num{display:flex;gap:8px;align-items:center}
+  .num code{flex:1;min-width:0;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;
+            color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 11px;letter-spacing:.5px}
+  .num button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);
+              background:linear-gradient(180deg,rgba(255,47,208,.16),rgba(192,38,255,.10));color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .num button:active{background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f}
+  .hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
+  .iplink{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 14px;border-radius:10px;
+          border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700}
+  .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:50px;border-radius:12px;
+      background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f;text-decoration:none;font-weight:800;font-size:15px;
+      box-shadow:0 10px 28px rgba(255,47,208,.35)}
+  .wa:hover{background:linear-gradient(180deg,#ff63de,#d45bff)}
+  .note{margin:12px 0 0;font-size:12.5px;line-height:1.9;color:var(--muted);background:rgba(255,255,255,.03);
+        border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+  .alt{margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted)}
+  .alt a{color:#ffd9f4;font-weight:700}
+  footer{text-align:center;color:rgba(185,166,255,.75);font-size:12px;padding:8px 14px 26px}
+  .empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .empty a{color:#ffd9f4}
+  @media(max-width:380px){.prod{grid-template-columns:1fr}.prod img{width:100%;height:110px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./" onclick="if(history.length>1){history.back();return false}">‹ رجوع</a>
+  <h1>إتمام الطلب</h1>
+  <p>حوّل المبلغ، ابعت الإيصال واتساب، وبعد التأكيد يوصلك الملف.</p>
+</header>
+<main id="app"></main>
+<footer>الزمكان — The Spacetime · الدفع بفودافون كاش أو إنستاباي</footer>
+
+<script>
+/* أرقام التحويل — تتحط هنا مرة واحدة */
+window.PAY = { vodafone:'01287479146', instapay:'muhammadashraf2295@instapay',
+               ipn:'https://ipn.eg/S/muhammadashraf2295/instapay/2aHnWA' };
+
+const WA = '201287479146';
+const PRODUCTS = {
+  'coloring':   {name:'كراسة التلوين — الزمكان', sub:'١٠٠ صفحة تلوين A4 من مناهج الدراسات', price:100, img:'images/cover-coloring-card.jpg', shop:'https://thespacetime.basata.shop/p/coloring-book-social-studies'},
+  'stickers':   {name:'ستيكرات الزمكان — ١٥٠ ستيكر', sub:'٨ لوحات A4 — ١٥٠ ستيكر ملوّن مرقّم', price:100, img:'images/cover-stickers.jpg', shop:'https://thespacetime.basata.shop/p/spacetime-stickers-150'},
+  'german':     {name:'كراسة تلوين الحروف الألمانية', sub:'Mein ABC-Malbuch — ٦٠ صفحة A4', price:100, img:'images/cover-german-card.jpg', shop:'https://thespacetime.basata.shop/p/german-abc-malbuch'},
+  'p4-models':  {name:'نماذج امتحانات — رابعة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF ١٤٣ صفحة', price:70, img:'images/models-p4.jpg', shop:'https://thespacetime.basata.shop/p/p4-models-t1'},
+  'p5-models':  {name:'نماذج امتحانات — خامسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:70, img:'images/models-p5.jpg', shop:'https://thespacetime.basata.shop/p/p5-models-t1'},
+  'p6-models':  {name:'نماذج امتحانات — سادسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/models-p6.jpg', shop:'https://thespacetime.basata.shop/p/p6-models-t1'},
+  'prep1-models':{name:'نماذج امتحانات — أولى إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/models-prep1.jpg', shop:'https://thespacetime.basata.shop/p/prep1-models-t1'},
+  'prep2-models':{name:'نماذج امتحانات — تانية إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/models-prep2.jpg', shop:'https://thespacetime.basata.shop/p/prep2-models-t1'},
+  'prep3-models':{name:'نماذج امتحانات — تالتة إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/models-prep3.jpg', shop:'https://thespacetime.basata.shop/p/prep3-models-t1'}
+};
+
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const app = document.getElementById('app');
+const key = new URLSearchParams(location.search).get('p');
+const p = PRODUCTS[key];
+
+if(!p){
+  app.innerHTML = '<div class="empty">المنتج مش محدد. اختار المنتج من <a href="spacetime.html">صفحة الزمكان</a> أو من '
+    + '<a href="https://thespacetime.basata.shop/">متجر بساطة</a>.</div>';
+} else {
+  document.title = 'إتمام الطلب — ' + p.name;
+  const msg = 'السلام عليكم، عايز أشتري: ' + p.name + ' — ' + ar(p.price) + ' ج.م. حوّلت المبلغ وهبعت صورة الإيصال هنا.';
+  const waHref = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  const numBlock = (label, val) => val
+    ? '<div class="num"><code>' + val + '</code><button type="button" data-copy="' + val + '">انسخ</button></div>'
+    : '<p class="hint" style="margin:0;color:#ffc48a;font-weight:700">الرقم هيتحدد قريب — استخدم متجر بساطة دلوقتي.</p>';
+  app.innerHTML =
+    '<div class="prod"><img src="' + p.img + '" alt="">'
+      + '<div><h2>' + p.name + '</h2><p class="sub">' + p.sub + '</p>'
+      + '<div class="price"><b>' + ar(p.price) + ' ج.م</b><span>سعر المنتج</span></div></div></div>'
+    + '<h3 class="sec">إزاي تشتري</h3>'
+    + '<ol class="steps">'
+      + '<li><span class="n">١</span><span>حوّل <b>' + ar(p.price) + ' ج.م</b> على فودافون كاش أو إنستاباي (الأرقام تحت).</span></li>'
+      + '<li><span class="n">٢</span><span>ابعت صورة الإيصال واتساب، واكتب فيها اسم المنتج.</span></li>'
+      + '<li><span class="n">٣</span><span>بعد ما نتأكد من التحويل يوصلك ملف المنتج على واتساب.</span></li>'
+    + '</ol>'
+    + '<h3 class="sec">طرق الدفع</h3>'
+    + '<div class="pay">'
+      + '<div class="method"><h4><i></i>فودافون كاش</h4>' + numBlock('vodafone', window.PAY.vodafone) + '</div>'
+      + '<div class="method"><h4><i></i>إنستاباي</h4>' + numBlock('instapay', window.PAY.instapay)
+      + '<p class="hint">حوّل على العنوان ده من تطبيق إنستاباي.</p>'
+      + (window.PAY.ipn ? '<a class="iplink" href="' + window.PAY.ipn + '" target="_blank" rel="noreferrer">افتح لينك إنستاباي ›</a>' : '')
+      + '</div>'
+    + '</div>'
+    + '<a class="wa" href="' + waHref + '" target="_blank" rel="noreferrer">ابعت الإيصال على واتساب</a>'
+    + '<p class="note">التسليم بعد تأكيد التحويل — يعني مش فوري. لو حوّلت بالليل مثلاً، التأكيد بيحصل أول ما نشوف الرسالة.</p>'
+    + '<p class="alt">أو اشتري من متجر بساطة: <a href="' + p.shop + '" target="_blank" rel="noreferrer">صفحة المنتج على بساطة</a></p>';
+
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if(!b) return;
+    const v = b.getAttribute('data-copy');
+    const done = () => { const t = b.textContent; b.textContent = 'اتنسخ'; setTimeout(()=>b.textContent = t, 1200); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done);
+    else { const ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); done(); }
+  });
+}
+</script>
+</body>
+</html>

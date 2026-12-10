@@ -1846,7 +1846,7 @@ document.getElementById('stages').innerHTML = STAGES.map(s=>{
     + (READY_BOOKS.indexOf(s.id)>=0
         ? '<a class="btn" href="'+ASK_PAGE[s.id]+'">اسأل الكتاب</a>'
         : '<span class="btn soon" style="cursor:default">اسأل الكتاب — قريبًا</span>')
-    + '<a class="btn" href="'+s.models+'" target="_blank" rel="noreferrer">النماذج</a>'
+    + '<a class="btn live" href="pay.html?p='+s.id+'-models">اشتري</a>'
     + maps + '</div></div></article>';
 }).join('')
   + '<article class="stage rescard"><h3 class="sname">أبحاث <span class="kw">التاريخ الوطني</span> — تانية بكالوريا</h3>'
