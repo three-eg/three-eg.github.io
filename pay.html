@@ -25,7 +25,7 @@
   main{padding:16px 14px 28px;max-width:640px;margin:0 auto}
   .prod{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--card);
         border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .prod img{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+  .prod img{width:96px;height:72px;object-fit:cover;object-position:50% 0%;border-radius:10px;border:1px solid var(--line);display:block}
   .prod h2{margin:0 0 2px;font-size:15px;font-weight:800;color:#fff;line-height:1.5}
   .prod .sub{margin:0;font-size:12.5px;color:var(--muted)}
   .price{margin-top:6px;display:inline-flex;align-items:baseline;gap:6px;font-weight:800;color:#fff}
@@ -80,15 +80,15 @@ window.PAY = { vodafone:'01287479146', instapay:'muhammadashraf2295@instapay',
 
 const WA = '201287479146';
 const PRODUCTS = {
-  'coloring':   {name:'كراسة التلوين — الزمكان', sub:'١٠٠ صفحة تلوين A4 من مناهج الدراسات', price:100, img:'images/cover-coloring-card.jpg', shop:'https://thespacetime.basata.shop/p/coloring-book-social-studies'},
-  'stickers':   {name:'ستيكرات الزمكان — ١٥٠ ستيكر', sub:'٨ لوحات A4 — ١٥٠ ستيكر ملوّن مرقّم', price:100, img:'images/cover-stickers.jpg', shop:'https://thespacetime.basata.shop/p/spacetime-stickers-150'},
-  'german':     {name:'كراسة تلوين الحروف الألمانية', sub:'Mein ABC-Malbuch — ٦٠ صفحة A4', price:100, img:'images/cover-german-card.jpg', shop:'https://thespacetime.basata.shop/p/german-abc-malbuch'},
-  'p4-models':  {name:'نماذج امتحانات — رابعة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF ١٤٣ صفحة', price:70, img:'images/models-p4.jpg', shop:'https://thespacetime.basata.shop/p/p4-models-t1'},
-  'p5-models':  {name:'نماذج امتحانات — خامسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:70, img:'images/models-p5.jpg', shop:'https://thespacetime.basata.shop/p/p5-models-t1'},
-  'p6-models':  {name:'نماذج امتحانات — سادسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/models-p6.jpg', shop:'https://thespacetime.basata.shop/p/p6-models-t1'},
-  'prep1-models':{name:'نماذج امتحانات — أولى إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/models-prep1.jpg', shop:'https://thespacetime.basata.shop/p/prep1-models-t1'},
-  'prep2-models':{name:'نماذج امتحانات — تانية إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/models-prep2.jpg', shop:'https://thespacetime.basata.shop/p/prep2-models-t1'},
-  'prep3-models':{name:'نماذج امتحانات — تالتة إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/models-prep3.jpg', shop:'https://thespacetime.basata.shop/p/prep3-models-t1'}
+  'coloring':   {name:'كراسة التلوين — الزمكان', sub:'١٠٠ صفحة تلوين A4 من مناهج الدراسات', price:100, img:'images/pay-coloring.jpg', shop:'https://thespacetime.basata.shop/p/coloring-book-social-studies'},
+  'stickers':   {name:'ستيكرات الزمكان — ١٥٠ ستيكر', sub:'٨ لوحات A4 — ١٥٠ ستيكر ملوّن مرقّم', price:100, img:'images/pay-stickers.jpg', shop:'https://thespacetime.basata.shop/p/spacetime-stickers-150'},
+  'german':     {name:'كراسة تلوين الحروف الألمانية', sub:'Mein ABC-Malbuch — ٦٠ صفحة A4', price:100, img:'images/pay-german.jpg', shop:'https://thespacetime.basata.shop/p/german-abc-malbuch'},
+  'p4-models':  {name:'نماذج امتحانات — رابعة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF ١٤٣ صفحة', price:70, img:'images/pay-p4.jpg', shop:'https://thespacetime.basata.shop/p/p4-models-t1'},
+  'p5-models':  {name:'نماذج امتحانات — خامسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:70, img:'images/pay-p5.jpg', shop:'https://thespacetime.basata.shop/p/p5-models-t1'},
+  'p6-models':  {name:'نماذج امتحانات — سادسة ابتدائي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/pay-p6.jpg', shop:'https://thespacetime.basata.shop/p/p6-models-t1'},
+  'prep1-models':{name:'نماذج امتحانات — أولى إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/pay-prep1.jpg', shop:'https://thespacetime.basata.shop/p/prep1-models-t1'},
+  'prep2-models':{name:'نماذج امتحانات — تانية إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:80, img:'images/pay-prep2.jpg', shop:'https://thespacetime.basata.shop/p/prep2-models-t1'},
+  'prep3-models':{name:'نماذج امتحانات — تالتة إعدادي', sub:'دراسات اجتماعية — الترم الأول ٢٠٢٦/٢٠٢٧ · PDF', price:100, img:'images/pay-prep3.jpg', shop:'https://thespacetime.basata.shop/p/prep3-models-t1'}
 };
 
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
