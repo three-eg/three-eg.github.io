@@ -1,4 +1,6 @@
 images/*
 !images/volt-*.jpg
 !images/deutsch-*.jpg
+!images/volt-*.png
+!images/deutsch-*.png
 src.html
