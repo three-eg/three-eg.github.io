@@ -265,7 +265,35 @@ window.Engine = Engine;
 /* ---------- واجهة ---------- */
 const BOOK = new URLSearchParams(location.search).get('b') || (window.BOOK_DATA && window.BOOK_DATA.id) || '';
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-let ENGINE = null, DATA = null;
+let ENGINE = null, DATA = null, PENDING = null;
+
+const CHIPS = {
+  'social-p5': ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"],
+  'social-p6': ["ازاي بيتمتع الوطن العربي بأهمية إستراتيجية؟","ازاي تساعد عيون المياه الكبريتية في واحة سيوة؟","إيه هو تعريف النظام القبلي؟","ازاي خرج النبي وأبو بكر من مكة؟","ازاي تصدرت مصر والسعودية في إنتاج الدواجن؟","ازاي رد النبي على إيذاء قريش للمسلمين؟"]
+};
+
+function renderChips(){
+  const box = document.getElementById('chips');
+  box.innerHTML = '';
+  for (const q of (CHIPS[BOOK] || [])){
+    const b = el('button', null, q); b.type = 'button';
+    b.onclick = () => ask(q);
+    box.appendChild(b);
+  }
+}
+
+function showWait(){
+  const out = document.getElementById('out');
+  out.innerHTML = '';
+  const card = el('div', 'card');
+  card.appendChild(el('div', 'a', 'بجهّز الكتاب… لحظة واحدة.'));
+  out.appendChild(card);
+}
+
+function ask(q){
+  if (!ENGINE){ PENDING = q; showWait(); return; }
+  render(q);
+}
 
 function pageText(p, max){
   const s = ((DATA.pages_text && DATA.pages_text[p]) || '').trim();
@@ -302,6 +330,7 @@ function render(q){
 }
 
 async function boot(){
+  renderChips();
   let data = window.BOOK_DATA || null;
   if (!data){
     try{
@@ -323,18 +352,14 @@ async function boot(){
   document.title = 'اسأل الكتاب — ' + (DATA.title || '');
   document.getElementById('sub').textContent = (DATA.title || '') + ' — اكتب سؤالك بأي صيغة، والرد من الكتاب مع رقم الصفحة.';
   ENGINE = new (window.Engine || Engine)(DATA, { threshold: 0.70, coverage: 0.75 });
-  const chips = document.getElementById('chips');
-  for (const q of ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"]){
-    const b = el('button', null, q); b.type = 'button';
-    b.onclick = () => { document.getElementById('q').value = q; render(q); };
-    chips.appendChild(b);
-  }
+  renderChips();
+  if (PENDING){ const q = PENDING; PENDING = null; render(q); }
 }
 
 document.getElementById('f').addEventListener('submit', e => {
   e.preventDefault();
   const q = document.getElementById('q').value.trim();
-  if (q && ENGINE) render(q);
+  if (q) ask(q);
 });
 boot();
 </script>
