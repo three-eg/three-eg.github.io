@@ -90,11 +90,12 @@
     .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
     .replace(/\s+/g, ' ').trim();
 
-  function toks(s) {
+  function toks(s, noCanon) {
     s = norm(s).replace(/[^ء-ي0-9a-zA-Z ]/g, ' ');
     const out = [];
-    for (const w of s.split(' ')) {
+    for (let w of s.split(' ')) {
       if (w.length < 2) continue;
+      if (!noCanon) w = canon(w);
       out.push(w);
       if (w.startsWith('ال') && w.length > 4) out.push(w.slice(2));
     }
@@ -126,6 +127,25 @@
     w = w.replace(/(ها|هم|هن|هما|ه|ين|ون|ات|ان|نا|ي|ا)$/, '');
     return w.length >= 2 ? w : w;
   }
+
+  /* مرادفات ومكافئات بين العامية والفصحى (للمطابقة بس) */
+  const SYN = {
+    'ليه': 'لماذا', 'ازاي': 'كيف', 'ايه': 'ما', 'فين': 'اين', 'مين': 'من',
+    'امتى': 'متى', 'كام': 'عدد', 'بتاع': 'خاص', 'بتاعة': 'خاص', 'عشان': 'لان',
+    'علشان': 'لان', 'اللي': 'الذي', 'دي': 'هذه', 'ده': 'هذا', 'كويس': 'جيد', 'كتير': 'كثير'
+  };
+  let STRIP = true;
+  function canon(w) {
+    w = w.replace(/\u0624/g, 'و').replace(/\u0626/g, 'ي').replace(/\u0621/g, '');
+    if (SYN[w]) return SYN[w];
+    if (STRIP && w.length > 4 && /^(بت|بي|ب)/.test(w) && !/^ال/.test(w)) {
+      const st = w.replace(/^(بت|بي|ب)/, '');
+      if (st.length >= 3) return st;
+    }
+    return w;
+  }
+
+  function base(w) { return (w.length > 4 && w.startsWith('\u0627\u0644')) ? w.slice(2) : w; }
   function stems(s) {
     const out = new Set();
     for (const w of toks(s)) if (!STOP.has(w)) out.add(stem(w));
@@ -138,7 +158,8 @@
     opts = opts || {};
     this.T = opts.threshold != null ? opts.threshold : 0.5;
     this.C = opts.coverage != null ? opts.coverage : 1.01;
-    this.C2 = opts.cov2 != null ? opts.cov2 : 0.90;
+    this.C2 = opts.cov2 != null ? opts.cov2 : 0.96;
+    STRIP = opts.strip === true;
     this.data = data;
     this.pages = {};
     for (const c of data.chunks) (this.pages[c.p] = this.pages[c.p] || []).push(c);
@@ -152,7 +173,7 @@
     }
     this.AVG = this.AVG / Math.max(this.N, 1);
     // جُمل الكتاب من غير أسطر التمارين (من المقاطع، مع شيل ترويسة الوحدة/الدرس)
-    const EX = /(اكتب|اختر|صواب|خطا|خطأ|علل|بم تفسر|اكمل|ضع علامه|ضع علامة|اشرح|لماذا|وضع علامه|\.{3,}|_{3,}|اجب|املأ|اقترح|أقرأ وأحلل|اقرا وأحلل|لاحظ وأجب|ألاحظ|تدريبات الدرس)/;
+    const EX = /(اكتب|اختر|صواب|خطا|خطأ|علل|بم تفسر|اكمل|ضع علامه|ضع علامة|اشرح|لماذا|وضع علامه|\.{3,}|_{3,}|اجب|املأ|اقترح|أقرأ وأحلل|اقرا وأحلل|لاحظ وأجب|ألاحظ|تدريبات الدرس|أهداف الدرس|اهداف الدرس|سأكون قادر|ساكون قادر|في نهاية هذا الدرس)/;
     this.sents = [];
     for (const p in this.pages) {
       for (const c of this.pages[p]) {
@@ -219,9 +240,11 @@
   };
 
   /* مطابقة بتغطية كلمات السؤال (الأسئلة الجاهزة) */
+  function qsetDistinct(q) { return new Set(toks(q).filter(w => !STOP.has(w)).map(base)).size; }
+
   Engine.prototype.match2 = function (q) {
     if (!this.qa.length) return null;
-    const qset = Array.from(new Set(toks(q).filter(w => !STOP.has(w))));
+    const qset = Array.from(new Set(toks(q).filter(w => !STOP.has(w)).map(base)));
     if (!qset.length) return null;
     let tot = 0;
     for (const w of qset) tot += this.idf(w);
@@ -230,9 +253,11 @@
     let best = null;
     for (let i = 0; i < this.qa.length; i++) {
       const qt = this.qtok[i];
-      if (!qt.has(rare)) continue;
+      let hasRare = false;
+      for (const w of qt) if (base(w) === rare) { hasRare = true; break; }
+      if (!hasRare) continue;
       let got = 0, hit = 0;
-      for (const w of qset) if (qt.has(w)) { got += this.idf(w); hit++; }
+      for (const w of qset) { let found = false; for (const w2 of qt) if (base(w2) === w) { found = true; break; } if (found) { got += this.idf(w); hit++; } }
       const cov = tot ? got / tot : 0;
       if (!best || cov > best.cov) best = { cov: cov, hit: hit, i: i, p: this.qa[i].p, q: this.qa[i].q, a: this.qa[i].a };
     }
@@ -241,7 +266,7 @@
 
   /* استخراج أقرب جملة من الكتاب بتغطية كلمات السؤال */
   Engine.prototype.sentence = function (q, pages) {
-    const qset = Array.from(new Set(toks(q).filter(w => !STOP.has(w))));
+    const qset = Array.from(new Set(toks(q, true).filter(w => !STOP.has(w))));
     if (!qset.length) return null;
     const idf = w => Math.log(1 + (this.N - (this.DF[w] || 0) + 0.5) / ((this.DF[w] || 0) + 0.5));
     let tot = 0;
@@ -274,7 +299,7 @@
     const wantsNumber = ASK_NUM.test(qn);
     // مسار 0: تغطية كلمات السؤال (أدق من تشابه الحروف)
     const m2 = this.match2(q);
-    if (m2 && m2.cov >= this.C2 && m2.hit >= 2) {
+    if (m2 && m2.cov >= this.C2 && m2.hit >= 2 && qsetDistinct(q) >= 2) {
       const na2 = norm(m2.a);
       if (!(wantsNumber && !/[0-9]/.test(na2))) {
         return { type: 'answer', text: m2.a, page: m2.p, cov: m2.cov, matched: m2.q, via: 'qa2' };
@@ -291,7 +316,8 @@
       return { type: 'answer', text: m.a, page: m.p, sim: m.sim, matched: m.q, via: 'qa' };
     }
     // مسار 2: جملة من الكتاب بتغطي كلمات السؤال (ومعاها رقم لو السؤال بيسأل عن رقم)
-    if (sent && sent.cov >= this.C && (!wantsNumber || sent.num)) {
+    const distinct = new Set(toks(q).filter(w => !STOP.has(w)).map(base)).size;
+    if (sent && distinct >= 2 && sent.cov >= this.C && (!wantsNumber || sent.num)) {
       return { type: 'answer', text: sent.s, page: sent.p, cov: sent.cov, via: 'sentence' };
     }
     return { type: 'notfound', text: notFoundText(near), page: near, sim: m ? m.sim : 0, cov: sent ? sent.cov : 0 };
@@ -316,9 +342,10 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 let ENGINE = null, DATA = null, PENDING = null;
 
 const CHIPS = {
-  'social-p5': ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"],
-  'social-p6': ["ازاي بيتمتع الوطن العربي بأهمية إستراتيجية؟","ازاي تساعد عيون المياه الكبريتية في واحة سيوة؟","إيه هو تعريف النظام القبلي؟","ازاي خرج النبي وأبو بكر من مكة؟","ازاي تصدرت مصر والسعودية في إنتاج الدواجن؟","ازاي رد النبي على إيذاء قريش للمسلمين؟"]
-};
+    'social-p4': ["إيه هو جامع عمرو بن العاص؟","إيه هو أكبر محيطات العالم؟","ليه بتقوم مصر بدور مهم في التجارة الدولية؟","ليه أنشأت الدولة أسواق متخصصة زي سوق الجلود؟","إيه أهمية الاتجاهات الأصلية والفرعية؟","إزاي ساهمت الأجهزة الحديثة في حياتنا؟"],
+    'social-p5': ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"],
+    'social-p6': ["ازاي بيتمتع الوطن العربي بأهمية إستراتيجية؟","ازاي تساعد عيون المياه الكبريتية في واحة سيوة؟","إيه هو تعريف النظام القبلي؟","ازاي خرج النبي وأبو بكر من مكة؟","ازاي تصدرت مصر والسعودية في إنتاج الدواجن؟","ازاي رد النبي على إيذاء قريش للمسلمين؟"]
+  }
 
 function renderChips(){
   const box = document.getElementById('chips');

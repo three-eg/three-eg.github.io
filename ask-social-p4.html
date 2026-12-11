@@ -90,11 +90,12 @@
     .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
     .replace(/\s+/g, ' ').trim();
 
-  function toks(s) {
+  function toks(s, noCanon) {
     s = norm(s).replace(/[^ء-ي0-9a-zA-Z ]/g, ' ');
     const out = [];
-    for (const w of s.split(' ')) {
+    for (let w of s.split(' ')) {
       if (w.length < 2) continue;
+      if (!noCanon) w = canon(w);
       out.push(w);
       if (w.startsWith('ال') && w.length > 4) out.push(w.slice(2));
     }
@@ -126,6 +127,24 @@
     w = w.replace(/(ها|هم|هن|هما|ه|ين|ون|ات|ان|نا|ي|ا)$/, '');
     return w.length >= 2 ? w : w;
   }
+
+  /* مرادفات ومكافئات بين العامية والفصحى (للمطابقة بس) */
+  const SYN = {
+    'ليه': 'لماذا', 'ازاي': 'كيف', 'ايه': 'ما', 'فين': 'اين', 'مين': 'من',
+    'امتى': 'متى', 'كام': 'عدد', 'بتاع': 'خاص', 'بتاعة': 'خاص', 'عشان': 'لان',
+    'علشان': 'لان', 'اللي': 'الذي', 'دي': 'هذه', 'ده': 'هذا', 'كويس': 'جيد', 'كتير': 'كثير'
+  };
+  let STRIP = true;
+  function canon(w) {
+    w = w.replace(/\u0624/g, 'و').replace(/\u0626/g, 'ي').replace(/\u0621/g, '');
+    if (SYN[w]) return SYN[w];
+    if (STRIP && w.length > 4 && /^(بت|بي|ب)/.test(w) && !/^ال/.test(w)) {
+      const st = w.replace(/^(بت|بي|ب)/, '');
+      if (st.length >= 3) return st;
+    }
+    return w;
+  }
+
   function base(w) { return (w.length > 4 && w.startsWith('\u0627\u0644')) ? w.slice(2) : w; }
   function stems(s) {
     const out = new Set();
@@ -139,7 +158,8 @@
     opts = opts || {};
     this.T = opts.threshold != null ? opts.threshold : 0.5;
     this.C = opts.coverage != null ? opts.coverage : 1.01;
-    this.C2 = opts.cov2 != null ? opts.cov2 : 0.90;
+    this.C2 = opts.cov2 != null ? opts.cov2 : 0.96;
+    STRIP = opts.strip === true;
     this.data = data;
     this.pages = {};
     for (const c of data.chunks) (this.pages[c.p] = this.pages[c.p] || []).push(c);
@@ -246,7 +266,7 @@
 
   /* استخراج أقرب جملة من الكتاب بتغطية كلمات السؤال */
   Engine.prototype.sentence = function (q, pages) {
-    const qset = Array.from(new Set(toks(q).filter(w => !STOP.has(w))));
+    const qset = Array.from(new Set(toks(q, true).filter(w => !STOP.has(w))));
     if (!qset.length) return null;
     const idf = w => Math.log(1 + (this.N - (this.DF[w] || 0) + 0.5) / ((this.DF[w] || 0) + 0.5));
     let tot = 0;
@@ -322,10 +342,10 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 let ENGINE = null, DATA = null, PENDING = null;
 
 const CHIPS = {
-  'social-p4': ["إيه هو جامع عمرو بن العاص؟","إيه هو أكبر محيطات العالم؟","ليه بتقوم مصر بدور مهم في التجارة الدولية؟","ليه أنشأت الدولة أسواق متخصصة زي سوق الجلود؟","إيه أهمية الاتجاهات الأصلية والفرعية؟","إزاي ساهمت الأجهزة الحديثة في حياتنا؟"],
-  'social-p5': ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"],
-  'social-p6': ["ازاي بيتمتع الوطن العربي بأهمية إستراتيجية؟","ازاي تساعد عيون المياه الكبريتية في واحة سيوة؟","إيه هو تعريف النظام القبلي؟","ازاي خرج النبي وأبو بكر من مكة؟","ازاي تصدرت مصر والسعودية في إنتاج الدواجن؟","ازاي رد النبي على إيذاء قريش للمسلمين؟"]
-};
+    'social-p4': ["إيه هو جامع عمرو بن العاص؟","إيه هو أكبر محيطات العالم؟","ليه بتقوم مصر بدور مهم في التجارة الدولية؟","ليه أنشأت الدولة أسواق متخصصة زي سوق الجلود؟","إيه أهمية الاتجاهات الأصلية والفرعية؟","إزاي ساهمت الأجهزة الحديثة في حياتنا؟"],
+    'social-p5': ["أصغر أقسام سطح مصر مساحة إيه؟","معظم أراضي مصر طبيعتها إيه؟","أشهر جبال الصحراء الشرقية إيه؟","ليه المصريين ابتكروا مقياس النيل؟","ليه الحديد أساس الصناعة الحديثة؟","ايه التشابه بين خطوط الطول ودواير العرض؟","مدار الجدي درجته كام؟","أسباب انقراض الحيوانات والنباتات إيه؟"],
+    'social-p6': ["ازاي بيتمتع الوطن العربي بأهمية إستراتيجية؟","ازاي تساعد عيون المياه الكبريتية في واحة سيوة؟","إيه هو تعريف النظام القبلي؟","ازاي خرج النبي وأبو بكر من مكة؟","ازاي تصدرت مصر والسعودية في إنتاج الدواجن؟","ازاي رد النبي على إيذاء قريش للمسلمين؟"]
+  }
 
 function renderChips(){
   const box = document.getElementById('chips');
