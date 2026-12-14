@@ -4,3 +4,5 @@ images/*
 src.html
 !images/maps/
 !images/maps/*.jpg
+!images/exps/
+!images/exps/*.jpg

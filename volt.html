@@ -189,7 +189,18 @@ h1,.card h2{color:#22252B}
   .exp{border:1px solid rgba(34,37,43,0.14);border-radius:16px;background:#fff;margin-bottom:10px;overflow:hidden;
     box-shadow:0 8px 22px rgba(34,37,43,0.07)}
   .exp[open]{border-color:rgba(228,105,42,.55)}
-  .exp summary{list-style:none;cursor:pointer;padding:14px 16px;display:block}
+  .exp summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center}
+  .exsum{flex:1;min-width:0}
+  .exthumb{flex:0 0 auto;width:84px;height:84px;border-radius:12px;object-fit:cover;display:block;
+    border:1px solid rgba(34,37,43,.12);background:#FBFAF8}
+  .exfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 12px}
+  .exfigs img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(34,37,43,.12);background:#fff;display:block}
+  .exsib{margin:0 0 12px;padding:10px 12px;border:1px dashed rgba(228,105,42,.45);border-radius:12px;background:#FBFAF8}
+  .exsib>b{display:block;font-size:12px;font-weight:900;color:#C9541E;margin-bottom:8px}
+  .exsib a{display:flex;gap:10px;align-items:center;text-decoration:none;margin-bottom:8px}
+  .exsib a:last-child{margin-bottom:0}
+  .exsib a img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:0 0 auto;border:1px solid rgba(34,37,43,.12)}
+  .exsib a span{font-size:13px;font-weight:800;color:#22252B;line-height:1.7}
   .exp summary::-webkit-details-marker{display:none}
   .exname{display:block;font-size:14.5px;font-weight:800;color:#22252B;margin-bottom:4px}
   .exmeta{display:block;font-size:12px;font-weight:700;color:#6E7076}
@@ -215,6 +226,10 @@ h1,.card h2{color:#22252B}
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function gid(g){ return String(g||'').replace('science-','').replace(/-t[12]$/,''); }
+  function imgs(x){ var v=x.image; if(!v) return []; return Array.isArray(v)?v.filter(Boolean):[v]; }
+  function imgUrl(f){ return 'images/exps/'+String(f).replace(/^.*\//,''); }
+  var byPage = {};
+  E.forEach(function(x){ var k=x.grade_id+'|'+x.page_pdf; (byPage[k]=byPage[k]||[]).push(x); });
   var groups = {};
   E.forEach(function(x){ var k=gid(x.grade_id); (groups[k]=groups[k]||[]).push(x); });
   var keys = ORDER.filter(function(k){ return groups[k] && groups[k].length; });
@@ -227,7 +242,18 @@ h1,.card h2{color:#22252B}
     var arr = groups[k];
     return '<h3 class="exphead" id="exp-'+k+'">تجارب '+esc(arr[0].grade_ar)+' · '+ar(arr.length)+' تجربة</h3>'
       + arr.map(function(x){
-          var body = '<div class="exblock"><b>الأدوات</b><ul>'
+          var figs = imgs(x);
+          var sibs = (byPage[x.grade_id+'|'+x.page_pdf]||[]).filter(function(y){ return y.id!==x.id; });
+          var figHtml = figs.length ? '<div class="exfigs">'+figs.map(function(f){
+              return '<img src="'+esc(imgUrl(f))+'" alt="'+esc(x.name_ar)+'" loading="lazy">';
+            }).join('')+'</div>' : '';
+          var sibHtml = sibs.length ? '<div class="exsib"><b>أنشطة تانية على نفس الصفحة</b>'+sibs.map(function(y){
+              var yf = imgs(y)[0];
+              return '<a href="#exp-'+esc(y.id)+'" data-open="exp-'+esc(y.id)+'">'
+                + (yf ? '<img src="'+esc(imgUrl(yf))+'" alt="'+esc(y.name_ar)+'" loading="lazy">' : '')
+                + '<span>'+esc(y.name_ar)+'</span></a>';
+            }).join('')+'</div>' : '';
+          var body = figHtml + '<div class="exblock"><b>الأدوات</b><ul>'
             + (x.tools_ar||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')
             + '</ul></div>'
             + '<div class="exblock"><b>الخطوات</b><ol>'
@@ -237,12 +263,22 @@ h1,.card h2{color:#22252B}
                 ? '<div class="exblock"><b>النتيجة</b><p>'+esc(x.result_ar)+'</p></div>'
                 : '<div class="exblock"><b>النتيجة</b><label style="display:block;font-size:12.5px;font-weight:800;color:#6E7076;margin-bottom:6px">اكتب نتيجتك</label><input class="exin" type="text" placeholder="اكتب اللي حصل في التجربة" autocomplete="off"></div>')
             + (x.note_ar ? '<p class="exnote">'+esc(x.note_ar)+'</p>' : '')
+            + sibHtml
             + '<a class="btn" href="'+esc(x.source_link)+'" target="_blank" rel="noopener">افتح صفحة التجربة في كتاب الوزارة</a>';
-          return '<details class="exp"><summary><span class="exname">'+esc(x.name_ar)+'</span>'
-            + '<span class="exmeta">الدرس: '+esc(x.lesson_ar)+' · صفحة '+ar(x.page_pdf)+'</span></summary>'
+          return '<details class="exp" id="exp-'+esc(x.id)+'"><summary>'
+            + '<span class="exsum"><span class="exname">'+esc(x.name_ar)+'</span>'
+            + '<span class="exmeta">الدرس: '+esc(x.lesson_ar)+' · صفحة '+ar(x.page_pdf)+'</span></span>'
+            + (figs.length ? '<img class="exthumb" src="'+esc(imgUrl(figs[0]))+'" alt="'+esc(x.name_ar)+'" loading="lazy">' : '')
+            + '</summary>'
             + '<div class="exbody">'+body+'</div></details>';
         }).join('');
   }).join('');
+  list.addEventListener('click', function(ev){
+    var t = ev.target, a = t && t.closest ? t.closest('a[data-open]') : null;
+    if(!a) return;
+    var el = document.getElementById(a.getAttribute('data-open'));
+    if(el){ ev.preventDefault(); el.open = true; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
