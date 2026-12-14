@@ -184,8 +184,7 @@ body.authon{overflow:hidden}
 
     <div id="aTeacher" hidden>
       <button class="tback" type="button" onclick="teacherClose()">→ رجوع لتسجيل الطالب</button>
-      <div class="afield"><label for="tName">اسم المدرس</label><input id="tName" type="text" placeholder="اكتب اسمك" maxlength="40"></div>
-      <div class="afield"><label for="tCode">كود المدرس</label><input id="tCode" type="password" inputmode="numeric" placeholder="اكتب الكود" maxlength="20" autocomplete="off"></div>
+      <div class="afield"><label for="tCode">كود المدرس</label><input id="tCode" type="password" inputmode="numeric" placeholder="اكتب كودك" maxlength="20" autocomplete="off"></div>
       <button class="cta" type="button" onclick="teacherSignIn()">دخول كمدرس</button>
     </div>
 
@@ -196,7 +195,7 @@ body.authon{overflow:hidden}
 </div>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٩.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٢٠.</div>
 
   <header>
     <div class="brand">
@@ -378,7 +377,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v19-2026-12-14';
+var BUILD = 'v20-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -631,7 +630,13 @@ function afterLogin(){
 function loginById(id){ var a = accAll().filter(function(x){ return x.id === id; })[0]; if (!a) return; sessSet(a.id); afterLogin(); }
 function signOut(){ sessSet(''); paintUser(); renderPlan(); authShow(true); go('home'); }
 
-var TEACHER_CODE = '938383';
+/* أكواد المدرسين: الكود ← اسم المدرس ← صلاحية مدرس. مكان واحد بس، ويتعدل من هنا. */
+var TEACHER_CODES = [
+  { code: '655660', name: 'محمد أشرف', active: true },
+  { code: '938383', name: 'كريم محسن', active: false }
+];
+function teacherByCode(c){ c = String(c || '').replace(/\s/g, ''); for (var i=0;i<TEACHER_CODES.length;i++){ if (TEACHER_CODES[i].code === c) return TEACHER_CODES[i]; } return null; }
+
 function studentSignUp(){
   var n = (document.getElementById('aName').value || '').trim();
   var idv = (document.getElementById('aId').value || '').trim();
@@ -658,7 +663,7 @@ function teacherOpen(){
   if (m) m.hidden = true;
   if (t) t.hidden = false;
   aerr('');
-  var i = document.getElementById('tName');
+  var i = document.getElementById('tCode');
   if (i) setTimeout(function(){ try{ i.focus(); }catch(e){} }, 120);
 }
 function teacherClose(){
@@ -669,15 +674,15 @@ function teacherClose(){
   var c = document.getElementById('tCode'); if (c) c.value = '';
 }
 function teacherSignIn(){
-  var n = (document.getElementById('tName').value || '').trim();
   var c = (document.getElementById('tCode').value || '').replace(/\s/g, '');
-  if (n.length < 2) { aerr('اكتب اسمك الأول.'); return; }
   if (!c) { aerr('اكتب كود المدرس.'); return; }
-  if (c !== TEACHER_CODE) { aerr('الكود غلط. راجع الكود مع إدارة المنصة وجرب تاني.'); return; }
+  var t = teacherByCode(c);
+  if (!t) { aerr('الكود غلط. راجع الكود مع إدارة المنصة وجرب تاني.'); return; }
+  if (!t.active) { aerr('الكود ده لسه مش مفعّل. كلم إدارة المنصة.'); return; }
   var a = accAll();
-  var ex = a.filter(function(x){ return x.role === 'teacher' && String(x.name||'').trim() === n; })[0];
+  var ex = a.filter(function(x){ return x.role === 'teacher' && x.tcode === t.code; })[0];
   if (ex) { sessSet(ex.id); afterLogin(); return; }
-  var acc = { id: uid(), name: n, provider: 'teacher', role: 'teacher', created: Date.now() };
+  var acc = { id: uid(), name: t.name, provider: 'teacher', role: 'teacher', tcode: t.code, created: Date.now() };
   a.push(acc); accSave(a); sessSet(acc.id); afterLogin();
 }
 
@@ -790,7 +795,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v19-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v20-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
