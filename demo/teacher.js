@@ -27,8 +27,7 @@ function pdfPick(op){
   pdfOp = op; pdfFiles = [];
   var box = document.getElementById('pdfPanel');
   var titles = {merge:'دمج أكتر من PDF في ملف واحد', extract:'استخراج صفحات معيّنة', del:'حذف صفحات', rotate:'تدوير صفحات', images:'صور ← PDF', scan:'سكان بالكاميرا ← PDF'};
-  document.getElementById('pdfTitle').textContent = titles[op] || 'أداة PDF';
-  var html = '';
+  var html = '<div class="ptitle">' + (titles[op] || 'أداة PDF') + '</div>';
   if (op === 'merge'){
     html += '<div class="pdrop"><label class="pfile">اختار ملفات PDF (تقدر تختار أكتر من ملف)<input type="file" accept="application/pdf" multiple onchange="pdfSetFiles(this)"></label><div class="pnote">الملفات بتترتب بنفس ترتيب اختيارها.</div></div>';
   } else if (op === 'images' || op === 'scan'){
