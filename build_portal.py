@@ -30,6 +30,11 @@ for k,(p,w,q) in heroes.items():
     open('assets-p-%s.js'%k,'w').write(js)
     print('assets-p-%s.js'%k, len(js.encode())//1024,'KB')
 
+apphero=(B+'three-app-hero-1600-5bde66b3.jpg',1000,74)
+_js='window.APP_HERO="%s";\n'%jpg_uri(apphero[0],apphero[1],apphero[2])
+open('assets-p-app.js','w').write(_js)
+print('assets-p-app.js', len(_js.encode())//1024,'KB')
+
 fun={'c1':('images/cover-coloring-card.jpg',900,74),'c2':('images/cover-german-card.jpg',900,74),'c3':('images/cover-stickers.jpg',900,74)}
 with open('assets-p-f.js','w') as fh:
     fh.write('window.FUN=window.FUN||{};\n')
@@ -47,6 +52,6 @@ s=s.replace('src="images/emblem.jpg"','src="%s"'%jpg_uri('images/emblem.jpg',160
 s=s.replace('src="images/logo/badge/badge_neon_512.png"','src="%s"'%png_uri('images/logo/badge/badge_neon_512.png',128))
 s=s.replace('src="images/logo/svg/wordmark_neon_white.svg"','src="%s"'%svg_uri(open('images/logo/svg/wordmark_neon_white.svg',encoding='utf-8').read()))
 s=s.replace('src="images/logo/svg/wordmark_neon_accent.svg"','src="%s"'%svg_uri(open('images/logo/svg/wordmark_neon_accent.svg',encoding='utf-8').read()))
-s=s.replace('</body>','<script src="assets-p-z.js"></script><script src="assets-p-v.js"></script><script src="assets-p-d.js"></script><script src="assets-p-g.js"></script><script src="assets-p-f.js"></script>\n</body>',1)
+s=s.replace('</body>','<script src="assets-p-z.js"></script><script src="assets-p-v.js"></script><script src="assets-p-d.js"></script><script src="assets-p-g.js"></script><script src="assets-p-app.js"></script><script src="assets-p-f.js"></script>\n</body>',1)
 open('index-v2.html','w',encoding='utf-8').write(s)
 print('index-v2.html',len(s.encode()),'bytes')

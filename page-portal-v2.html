@@ -214,6 +214,15 @@ footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);colo
   padding:7px 16px;border-radius:999px}
 
 .fico{width:56px;height:56px;opacity:.9}
+/* app band */
+.appg{display:grid;gap:22px;align-items:center}
+@media(min-width:900px){.appg{grid-template-columns:1.12fr .88fr;gap:34px}}
+.appshot{border-radius:26px;overflow:hidden;border:1px solid var(--line2);background:#FBF8F3;
+  box-shadow:0 24px 60px rgba(34,37,43,.16)}
+.appshot img{display:block;width:100%;height:auto}
+.apptxt h3{font-size:21px;font-weight:900;margin:0 0 10px;line-height:1.5}
+.apptxt p{margin:0 0 16px;font-size:14px;line-height:1.9;color:#5C5F66;font-weight:600}
+.appnote{font-size:12.5px;font-weight:900;color:#8C3A12;margin-top:14px}
 </style></head><body>
 
 <header><div class="wrap hrow">
@@ -222,7 +231,7 @@ footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);colo
     <img class="wm" src="images/logo/svg/wordmark_neon_white.svg" alt="THREE ⚟">
     <img class="emblem" src="images/emblem.jpg" alt="">
   </div>
-  <nav><a href="#platforms">المنصات</a><a href="#contact">تواصل</a></nav>
+  <nav><a href="#platforms">المنصات</a><a href="#app">التطبيق</a><a href="#contact">تواصل</a></nav>
   <button class="hcta" type="button" data-wa>كلّمنا على واتساب</button>
 </div></header>
 
@@ -275,6 +284,19 @@ footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);colo
   
 
     
+
+  <section id="app" style="margin-top:26px">
+    <div class="shead"><h2><em>التطبيق</em></h2></div>
+    <div class="appg">
+      <div class="appshot"><img id="appHero" alt="شاشات الأبليكيشن: الرئيسية، اختبر نفسك، الامتحان، جدولي"></div>
+      <div class="apptxt">
+        <h3>الدروس واختبر نفسك وجدول مذاكرة، من الموبايل</h3>
+        <p>نفس المحتوى اللي على الموقع في أبليكيشن بيفتح على طول، من غير تحميل من أي متجر.</p>
+        <a class="btn solid" href="demo/">افتح الأبليكيشن</a>
+        <div class="appnote">يتثبت على الشاشة الرئيسية ويتحدث لوحده</div>
+      </div>
+    </div>
+  </section>
 
   <section id="moe" style="margin-top:26px">
     <div class="shead"><h2><em>بوابات الوزارة</em></h2></div>
@@ -413,4 +435,5 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script>window.addEventListener('load',function(){var a=document.getElementById('appHero');if(a&&window.APP_HERO)a.src=window.APP_HERO;});</script>
 </body></html>

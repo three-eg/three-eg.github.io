@@ -112,6 +112,8 @@ h1 span{color:var(--accent)}
 .tab i{width:20px;height:20px;border-radius:6px;background:currentColor;opacity:.16}
 .tab.on i{opacity:.85}
 .note{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.8}
+.ltx{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lsub{font-size:10.5px;font-weight:700;color:#8C3A12;opacity:.85}
 
 /* لوحة الجدول والمهام */
 .plan{display:grid;gap:8px;margin-top:4px}
@@ -135,7 +137,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٨.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٩.</div>
 
   <header>
     <div class="brand">
@@ -246,6 +248,10 @@ h1 span{color:var(--accent)}
     <div class="card block"><div class="blabel"><span>الاسم</span><b>محمد أشرف</b></div><div class="note">تسجيل الدخول للطالب والمدرس هيتبني في مرحلة جاية.</div></div>
     <div class="card block"><div class="blabel"><span>تقدّمي</span><b>٠ امتحان</b></div><div class="note">لسه مفيش امتحانات محفوظة.</div></div>
     <div class="card block"><div class="blabel"><span>جدولي</span><b id="planAcct">٠ مهمة</b></div><div class="note">بتتحفظ على الجهاز. <a href="#plan" style="color:#E4692A;font-weight:900;text-decoration:none">افتح الجدول ←</a></div></div>
+    <div class="card block"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
+      <div class="note" style="margin-top:0">يتثبت على الشاشة الرئيسية ويتحدث لوحده.</div>
+      <a class="cta" href="./" style="display:flex;align-items:center;justify-content:center;text-decoration:none">افتح الأبليكيشن</a>
+    </div>
     <div class="card block"><div class="blabel"><span>التحديثات</span><b>تلقائي</b></div>
       <div class="note">الأبليكيشن بيدوّر على أي تحديث لوحده أول ما يفتح وكل ما ترجع له.</div>
       <button class="cta" style="margin-top:10px" onclick="manualCheck(this)">تحقق من التحديثات</button>
@@ -386,13 +392,14 @@ function renderQuiz(){
     byUnit[k].forEach(function(l){
       var b=document.createElement('button');
       b.className='lesson'+(state.lesson===l.id?' on':'');
-      b.innerHTML='<span style="font-size:12.5px;color:inherit;font-weight:800">'+l.title_ar+'</span>';
+      b.innerHTML='<span class="ltx"><span style="font-size:12.5px;color:inherit;font-weight:800">'+l.title_ar+'</span>'
+        +(l.title_sub_ar?'<span class="lsub">'+l.title_sub_ar+'</span>':'')+'</span>';
       b.onclick=function(){ state.lesson=l.id; renderQuiz(); };
       lb.appendChild(b);
     });
   });
   document.getElementById('pickLesson').textContent = state.lesson ? lessonTitle(state.lesson) : 'اختار درس';
-  note.textContent = 'أسماء الدروس متقروءة من فهرس كتاب الوزارة.';
+  note.textContent = (S.id==='german') ? 'أسماء الدروس زي ما هي مكتوبة في المصدر الرسمي.' : 'أسماء الدروس متقروءة من فهرس كتاب الوزارة.';
 
   var qt=S.qtypes||[];
   if(!qt.some(function(q){return q.id===state.qtype;})) state.qtype=(qt[0]||{}).id;
@@ -535,7 +542,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v8-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v9-2026-12-14';
 document.getElementById('verText').textContent = APP_VER;
 function showUpdBar(){ var b=document.getElementById('updBar'); if(b) b.hidden=false; }
 function dismissUpdate(){ var b=document.getElementById('updBar'); if(b) b.hidden=true; }

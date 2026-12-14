@@ -2,10 +2,11 @@
    شبكة أولًا، والكاش بديل. لو الشبكة رجعت، الصفحة الجديدة هي اللي تظهر.
    لو الـservice worker نفسه فشل أو اتشال، الموقع بيفضل شغال عادي. */
 
-const VERSION = 'three-v8-2026-12-14';
+const VERSION = 'three-v9-2026-12-14';
 const SHELL = [
   './',
   'index.html',
+  'assets-p-app.js',
   'spacetime.html',
   'volt.html',
   'deutsch.html',
