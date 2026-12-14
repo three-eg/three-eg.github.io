@@ -176,25 +176,74 @@ h1,.card h2{color:#22252B}
       <h2 style="margin:0;font-size:clamp(20px,4.4vw,26px);font-weight:900;color:#22252B"><em style="color:#E4692A;font-style:normal">تجارب</em> المرحلة</h2>
       <a href="index.html" style="font-size:12.5px;font-weight:800;color:#6E7076;text-decoration:none">كل المنصات</a>
     </div>
-    <p style="margin:6px 0 16px;font-size:14.5px;line-height:1.9;color:#6E7076">كل تجربة مربوطة بدرسها من منهج الوزارة — اختار مرحلتك.</p>
-    <div class="labs">
-      <div class="lab"><h4>رابعة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-      <div class="lab"><h4>خامسة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-      <div class="lab"><h4>سادسة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-      <div class="lab"><h4>أولى إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-      <div class="lab"><h4>تانية إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-      <div class="lab"><h4>تالتة إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
-    </div>
+    <p style="margin:6px 0 16px;font-size:14.5px;line-height:1.9;color:#6E7076">كل تجربة مربوطة بدرسها من منهج الوزارة. دوس على أي تجربة تشوف الأدوات والخطوات والنتيجة.</p>
+    <div class="expbar" id="expBar"></div>
+    <div id="expList"></div>
   </section></div>
   <style>
-  .labs{display:grid;grid-template-columns:1fr;gap:12px}
-  @media(min-width:768px){.labs{grid-template-columns:repeat(2,1fr)}}
-  .lab{border:1px solid rgba(34,37,43,0.14);border-radius:16px;padding:14px 16px;
-    background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.92))}
-  .lab h4{margin:0 0 6px;font-size:15.5px;font-weight:800;color:#22252B}
-  .lab p{margin:0 0 10px;font-size:13.5px;line-height:1.8;color:#6E7076}
-  .lab .chip{display:inline-block;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;
-    border:1px dashed rgba(34,37,43,0.22);color:rgba(34,37,43,.6)}
+  .expbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .expbar a{font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;color:#22252B;text-decoration:none;
+    border:1px solid rgba(228,105,42,.45);background:linear-gradient(180deg,rgba(228,105,42,.14),rgba(201,84,30,.08))}
+  .expbar a:hover{background:linear-gradient(180deg,#E4692A,#C9541E);color:#fff}
+  .exphead{margin:26px 0 10px;font-size:16.5px;font-weight:900;color:#22252B;padding-top:8px;border-top:2px solid rgba(228,105,42,.22)}
+  .exp{border:1px solid rgba(34,37,43,0.14);border-radius:16px;background:#fff;margin-bottom:10px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(34,37,43,0.07)}
+  .exp[open]{border-color:rgba(228,105,42,.55)}
+  .exp summary{list-style:none;cursor:pointer;padding:14px 16px;display:block}
+  .exp summary::-webkit-details-marker{display:none}
+  .exname{display:block;font-size:14.5px;font-weight:800;color:#22252B;margin-bottom:4px}
+  .exmeta{display:block;font-size:12px;font-weight:700;color:#6E7076}
+  .exbody{padding:0 16px 16px}
+  .exblock{margin:0 0 12px}
+  .exblock b{display:block;font-size:12.5px;font-weight:900;color:#C9541E;margin-bottom:5px}
+  .exblock ul,.exblock ol{margin:0;padding-inline-start:20px}
+  .exblock li{font-size:13.5px;line-height:1.9;color:#3C4048;margin-bottom:3px}
+  .exblock p{margin:0;font-size:13.5px;line-height:1.9;color:#3C4048}
+  .exin{width:100%;border:1px solid rgba(34,37,43,.18);border-radius:10px;padding:9px 11px;font-family:inherit;
+    font-size:13px;background:#FBFAF8;color:#22252B;outline:0}
+  .exnote{font-size:12px;line-height:1.8;color:#8A8378;margin:0 0 12px}
+  .exp .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:12px;
+    border:1px solid rgba(228,105,42,.5);background:#fff;color:#22252B;font-size:12.5px;font-weight:800;text-decoration:none}
+  .exp .btn:hover{background:#E4692A;color:#fff}
+  .expnone{font-size:13px;color:#6E7076}
   </style>
+<script src="experiments.js"></script>
+<script>
+(function(){
+  var E = (window.SCI_EXP && window.SCI_EXP.experiments) || [];
+  var ORDER = ['p4','p5','p6','prep1','prep2','prep3'];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function gid(g){ return String(g||'').replace('science-','').replace(/-t[12]$/,''); }
+  var groups = {};
+  E.forEach(function(x){ var k=gid(x.grade_id); (groups[k]=groups[k]||[]).push(x); });
+  var keys = ORDER.filter(function(k){ return groups[k] && groups[k].length; });
+  var bar = document.getElementById('expBar'), list = document.getElementById('expList');
+  if(!E.length){ list.innerHTML = '<p class="expnone">التجارب بتتضاف أول بأول.</p>'; return; }
+  bar.innerHTML = keys.map(function(k){
+    return '<a href="#exp-'+k+'">'+esc(groups[k][0].grade_ar)+' · '+ar(groups[k].length)+'</a>';
+  }).join('');
+  list.innerHTML = keys.map(function(k){
+    var arr = groups[k];
+    return '<h3 class="exphead" id="exp-'+k+'">تجارب '+esc(arr[0].grade_ar)+' · '+ar(arr.length)+' تجربة</h3>'
+      + arr.map(function(x){
+          var body = '<div class="exblock"><b>الأدوات</b><ul>'
+            + (x.tools_ar||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')
+            + '</ul></div>'
+            + '<div class="exblock"><b>الخطوات</b><ol>'
+            + (x.steps_ar||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')
+            + '</ol></div>'
+            + (x.result_ar
+                ? '<div class="exblock"><b>النتيجة</b><p>'+esc(x.result_ar)+'</p></div>'
+                : '<div class="exblock"><b>النتيجة</b><label style="display:block;font-size:12.5px;font-weight:800;color:#6E7076;margin-bottom:6px">اكتب نتيجتك</label><input class="exin" type="text" placeholder="اكتب اللي حصل في التجربة" autocomplete="off"></div>')
+            + (x.note_ar ? '<p class="exnote">'+esc(x.note_ar)+'</p>' : '')
+            + '<a class="btn" href="'+esc(x.source_link)+'" target="_blank" rel="noopener">افتح صفحة التجربة في كتاب الوزارة</a>';
+          return '<details class="exp"><summary><span class="exname">'+esc(x.name_ar)+'</span>'
+            + '<span class="exmeta">الدرس: '+esc(x.lesson_ar)+' · صفحة '+ar(x.page_pdf)+'</span></summary>'
+            + '<div class="exbody">'+body+'</div></details>';
+        }).join('');
+  }).join('');
+})();
+</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body></html>
