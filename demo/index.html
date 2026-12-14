@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F4F4">
 <title>Three · نسخة تجريبية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,7 +137,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٠.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١١.</div>
 
   <header>
     <div class="brand">
@@ -248,7 +248,7 @@ h1 span{color:var(--accent)}
     <div class="card block"><div class="blabel"><span>الاسم</span><b>محمد أشرف</b></div><div class="note">تسجيل الدخول للطالب والمدرس هيتبني في مرحلة جاية.</div></div>
     <div class="card block"><div class="blabel"><span>تقدّمي</span><b>٠ امتحان</b></div><div class="note">لسه مفيش امتحانات محفوظة.</div></div>
     <div class="card block"><div class="blabel"><span>جدولي</span><b id="planAcct">٠ مهمة</b></div><div class="note">بتتحفظ على الجهاز. <a href="#plan" style="color:#E4692A;font-weight:900;text-decoration:none">افتح الجدول ←</a></div></div>
-    <div class="card block"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
+    <div class="card block" id="appCard"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
       <div class="note" style="margin-top:0">يتثبت على الشاشة الرئيسية ويتحدث لوحده.</div>
       <a class="cta" href="./" style="display:flex;align-items:center;justify-content:center;text-decoration:none">افتح الأبليكيشن</a>
     </div>
@@ -311,7 +311,15 @@ function go(name){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v10-2026-12-14';
+var BUILD = 'v11-2026-12-14';
+/* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
+(function(){
+  try{
+    var ua=navigator.userAgent||'';
+    var inApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/ThreeApp/i.test(ua);
+    if(inApp){ var c=document.getElementById('appCard'); if(c){ c.hidden=true; c.setAttribute('data-inapp','1'); } }
+  }catch(e){}
+})();
 var state = {subject:'social', stage:'', term:'t1', lesson:'', qtype:''};
 
 function curSubj(){ return CUR.subjects.filter(function(s){return s.id===state.subject;})[0] || CUR.subjects[0]; }
@@ -546,7 +554,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v10-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v11-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
