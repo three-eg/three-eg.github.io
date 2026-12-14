@@ -14,11 +14,12 @@ def emb(fn, w, q):
 src = open(root + '/src.html', encoding='utf-8').read()
 html = src
 for fn in ['models-p4.jpg','models-p5.jpg','models-p6.jpg','models-prep1.jpg','models-prep2.jpg','models-prep3.jpg']:
-    html = html.replace("'" + fn + "'", "'" + emb(fn, 320, 78) + "'")
-html = html.replace('src="coloring.jpg"', 'src="' + emb('coloring.jpg', 320, 80) + '"')
-html = html.replace('src="research.jpg"', 'src="' + emb('research.jpg', 320, 80) + '"')
-for fn in ['map-p4-a.jpg','map-p4-b.jpg']:
-    html = html.replace("'" + fn + "'", "'" + emb(fn, 1100, 80) + "'")
+    html = html.replace("'" + fn + "'", "'" + emb(fn, 300, 74) + "'")
+html = html.replace('src="coloring.jpg"', 'src="' + emb('coloring.jpg', 300, 74) + '"')
+html = html.replace('src="research.jpg"', 'src="' + emb('research.jpg', 300, 74) + '"')
+html = html.replace("'research.jpg'", "'" + emb('research.jpg', 300, 74) + "'")
+for fn in ['map-p4-a.jpg','map-p4-b.jpg','map-p5-a.jpg']:
+    html = html.replace("'" + fn + "'", "'" + emb(fn, 820, 66) + "'")
 lg = Image.open(root + '/images/logo.png').convert('RGBA')
 b = io.BytesIO(); lg.save(b, 'PNG', optimize=True)
 logo_uri = 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()

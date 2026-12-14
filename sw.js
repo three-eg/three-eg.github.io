@@ -2,7 +2,7 @@
    شبكة أولًا، والكاش بديل. لو الشبكة رجعت، الصفحة الجديدة هي اللي تظهر.
    لو الـservice worker نفسه فشل أو اتشال، الموقع بيفضل شغال عادي. */
 
-const VERSION = 'three-v2-2026-12-14';
+const VERSION = 'three-v5-2026-12-14';
 const SHELL = [
   './',
   'index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   'ask-social-p5.html',
   'ask-social-p6.html',
   'pay.html',
+  'demo/index.html','demo/curriculum.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
@@ -30,7 +31,6 @@ self.addEventListener('install', event => {
     const cache = await caches.open(VERSION);
     // كل ملف لوحده: لو واحد فشل مش بيسقط الباقي
     await Promise.allSettled(SHELL.map(url => cache.add(new Request(url, { cache: 'reload' }))));
-    await self.skipWaiting();
   })());
 });
 
@@ -40,6 +40,14 @@ self.addEventListener('activate', event => {
     await Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('message', event => {
+  const data = event.data || {};
+  if (data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (data.type === 'VERSION') {
+    if (event.ports && event.ports[0]) event.ports[0].postMessage({ version: VERSION });
+  }
 });
 
 self.addEventListener('fetch', event => {

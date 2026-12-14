@@ -1,0 +1,204 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F4F4F4"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
+<title>Volt — العلوم</title>
+<meta name="description" content="Volt — منصة العلوم: منهج الوزارة والنماذج والتجارب والألعاب لكل مرحلة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Volt — العلوم">
+<meta property="og:description" content="منهج الوزارة والنماذج والتجارب والألعاب لكل مرحلة.">
+<meta property="og:image" content="https://thespacetimeeg.github.io/spacetime/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#22252B;min-height:100vh;
+  background:radial-gradient(900px 520px at 50% -160px, rgba(228,105,42,.20), rgba(228,105,42,0) 65%),
+  linear-gradient(180deg,#F4F4F4 0%,#EDEBE7 55%,#FFFFFF 100%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.backlink{font-size:14px;font-weight:700;color:#C9541E;text-decoration:none;border:1px solid rgba(228,105,42,.35);
+  border-radius:999px;padding:9px 18px;background:rgba(34,37,43,.04)}
+h1{margin:0;font-size:clamp(26px,6vw,42px);font-weight:900;line-height:1.2;color:#22252B}
+.sub{margin:10px 0 0;font-size:clamp(14px,2.4vw,17px);line-height:1.85;color:#6E7076;font-weight:600;max-width:56ch}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+
+body{color:#22252B;background:
+  radial-gradient(900px 520px at 50% -160px, rgba(228,105,42,.20), rgba(228,105,42,0) 65%),
+  radial-gradient(760px 440px at 82% 6%, rgba(201,84,30,.16), rgba(201,84,30,0) 62%),
+  linear-gradient(180deg,#FFFFFF 0%,#F4F4F4 55%,#EDEBE7 100%)}
+h1{color:#22252B}
+h1,.card h2{color:#22252B}
+.sub{color:#6E7076}
+.backlink{color:#22252B;border-color:rgba(34,37,43,0.21);background:rgba(34,37,43,.05)}
+.backlink:hover{border-color:rgba(228,105,42,.6)}
+.sbody{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.acts{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:768px){.sbody{grid-template-columns:150px 1fr;gap:16px}.b{min-height:46px}}
+.stage{border:1px solid rgba(34,37,43,0.14);border-radius:20px;padding:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.92));box-shadow:0 10px 30px rgba(34,37,43,0.12)}
+.stage:hover{border-color:rgba(228,105,42,.55);box-shadow:0 14px 36px rgba(201,84,30,.18)}
+.sname{margin:0 0 12px;font-size:17px;font-weight:700;line-height:1.4;color:#22252B}
+.cover{border-radius:12px;overflow:hidden;border:1px solid rgba(34,37,43,0.14);background:#F7F5F2}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;
+  border:1px solid rgba(228,105,42,.45);border-radius:12px;
+  background:linear-gradient(180deg,rgba(228,105,42,.16),rgba(201,84,30,.10));color:#22252B;
+  font:inherit;font-size:14px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.b:hover{border-color:#E4692A;background:linear-gradient(180deg,#E4692A,#C9541E);color:#22252B}
+.b.soon{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;
+  border:1px dashed rgba(34,37,43,0.19);color:rgba(34,37,43,.55);background:transparent;
+  font:inherit;font-size:13.5px;font-weight:600;text-align:center;cursor:default;gap:6px}
+.b.soon small{font-size:11.5px;font-weight:700;color:rgba(34,37,43,0.56)}
+.flag i:nth-child(1){background:#E4692A}
+.flag i:nth-child(2){background:#C9541E}
+.flag i:nth-child(3){background:#6E7076}
+.bolt{filter:saturate(1.15)}
+.grid,.stage,.sbody,.acts,.cover{min-width:0}
+.cover img{max-width:100%}
+
+/* --- بالتة F: لمسات نهائية --- */
+.btn.solid,.btn.live{background:#E4692A!important;color:#22252B!important;border-color:#E4692A!important;
+  box-shadow:0 6px 18px rgba(228,105,42,.28)!important;animation:none!important;opacity:1!important}
+.btn.solid:hover,.btn.live:hover{background:#C9541E!important;filter:none!important}
+.hcta{background:rgba(228,105,42,.12)!important;color:#22252B!important}
+
+/* --- بالتة F: لمسات نهائية --- */
+.btn.solid,.btn.live{background:#E4692A!important;color:#fff!important;border-color:#E4692A!important;
+  box-shadow:0 6px 18px rgba(228,105,42,.28)!important;animation:none!important;opacity:1!important}
+.btn.solid:hover,.btn.live:hover{background:#C9541E!important;filter:none!important}
+.hcta{background:rgba(228,105,42,.12)!important;color:#22252B!important}
+</style><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFIUlEQVR42sWX229c1RXGf2vvMzNnxuOJM8IeO3Gd2AgUkXIREqIvlVpAXAKReAFFBFopDoGoCPHAAwKCQOIP4CkvqGqr0pcKFaGmtBVCXApKCJe0sZSm2J7EBgJOfJsZz5yZM+fsxcOMgwE7ATNRl7R1Xo7O9+31rbO+tYSvwwBuQ2poxDrzIKI7gCsAHxDWFwoEwAQqr8XGvVhqTBeXsWh/ePm4fHLLYyAHBMmDoiidCGlDKDoH+vx8OPXCMgkL2Bb40EGD97SiadB4BbFOhII6kC6Dvd233YUgLh0CrAU072191Ig94IibbWamg+DLmTaAKhoZvBt96V4IXOmI9Phbt4jTMYGuDt/6QnWhClU1crXNyIYnjZibWinCcOlDAGcwvjgNPUV3tgh17uYigjEGVcU5t+oriqqiOyWfHKqDpDoFbK0lDEOqUZUECTJ+Zi0SgDZMJ8BFBM/zcLHjXG2WdCbN3Tvv4rrrrmWpXkVkreRKynQCOI5jZmtzJDIJHnn4Id549+/8+ZU/8Obhv7Fr1z1UwiWstat/I5/coj8m1eWoTG+ul/seuJd9+/eybfswzTpUSg168gk+OHqCm35+C5nU6lJ46wVeaCzQu6GXR+//DQ/t38u2q4apV2H+bEgikaArm8IkYPJ/E8QarymDtx7gQk8fow/8ir0P7mHb9hG0CXEAfhb8bJJGBaZOn+bw+0c58NRzWM9D1sjzRSWwxhI2QipaoZDrY/evd/HwI/u4/MpBAKohLJQWmTw1ybGPj3H0yIcc/3iMzyY/JagFbE70oZ7yRXOOrMl8x18uSEBEKDcW6RsscN/obvbu28OVmzZTKcUUx8Y5PTZB8aNxzhyfJpguk17y6Ld5hroGGMoW6E/l6THdBAoHvjjIHxf/Sc52Eau7OAEjQhDXuf+OUZ64bZStzRycquLOLFGfDajNVJE6ZEyKdCoNKR+8tqIubh11oE0wPvPNWa6d2EMlDvDEns+Et3bDFkSh6gwnGj6lRo5MqGSrdVJVEAOJJHim7afLXX7l8/vU18UkqDQW6ekpcPNtu7n9jlGGN2+iNhszMzXO3PQEs8VxylPT6FyZ7rAlwWB6gMF0gUIyz0bTTcA6JDgvhbFEUZNaVCaf6eOWX+7irjv3MTwySBjBUh3K1UXOzEwyXjzGyU8+5FRxjLkvPyWqB/Sn+nBmnUX4TXOxRFFItVlmY7aPm39xLztu3cPwT0aI2nKnkiAC1RrMzJ7mxCdH+e2fnqNSnidtM8Qaf/cvS9ueZ7+XiavDGEM6maXZbPCfk//i7Xf+wrn5GQb6R8jnN1KrQ6Uaghi6uzdy/TXbyaY3897hV0kkUqjq+gmsRiRqhhw/+e55IoObRhgoXAYItVoDxBA2Y15/4yWsTaxanT+YwEoiIiuJvMdb77zMzNnPGRi4nP6+XpyL+f1LzzM5PUbS81fNwLrMaLUhx9pWsS41S+S7Clzz059x9tyXTBT/jZ/KrAreJjAUgPidmrZaREKCZhWPBKlUBtU1B5K6UZUiLatwnZg34zjCGEvW77kQuANRVSkagUOCyA/rXxerD8W5+AI3R6Vl0H/9/4/l9WixlJENS0a8HYpGl2Ap+TZ4ZLAezj2+EE69bgEbuNIR33YXDN6N2gK/BKsZDjAGax3Rwfnm9LPnVzPABHHpkG9zJZAbBNMlndwT2s0cmFP0yflw6pmVyykrSBxOermXRSVANAfk2pb9Y9fz/6L8LjZu/2I49Y+V6/lXs3Nql1P14CgAAAAASUVORK5CYII="></head><body>
+<div class="wrap">
+  <div class="top"><a class="backlink" href="index.html">→ كل المنصات</a></div>
+  <div class="hero"><div class="bolt">⚡</div><div><h1>Volt</h1>
+    <p class="sub">العلوم لكل مرحلة: منهج الوزارة، النماذج، تجارب المرحلة، وألعاب.</p></div></div>
+  <div class="grid">
+  <article class="stage" id="p4">
+    <h3 class="sname">رابعة ابتدائي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-p4.png" alt="رابعة ابتدائي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_Ar_prim4_t1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=p4" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p5">
+    <h3 class="sname">خامسة ابتدائي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-p5.png" alt="خامسة ابتدائي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_Ar_prim5_t1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=p5" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p6">
+    <h3 class="sname">سادسة ابتدائي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-p6.png" alt="سادسة ابتدائي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=p6" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep1">
+    <h3 class="sname">أولى إعدادي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-prep1.png" alt="أولى إعدادي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_Prep1_T1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=prep1" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep2">
+    <h3 class="sname">تانية إعدادي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-prep2.png" alt="تانية إعدادي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_Ar_prep2_t1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=prep2" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep3">
+    <h3 class="sname">تالتة إعدادي</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/volt-prep3.png" alt="تالتة إعدادي"></div>
+      <div class="acts">
+        <a class="b" href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_AR_Prp3_Tr1.pdf" target="_blank" rel="noreferrer">منهج الوزارة</a>
+        <span class="b soon">اسأل الكتاب<small>متاح قريبًا</small></span>
+        <a class="b" href="https://wa.me/201287479146?text=prep3" target="_blank" rel="noreferrer">النماذج</a>
+        <a class="b" href="#lab">تجارب المرحلة</a>
+        <span class="b soon">ألعاب<small>قريبًا</small></span>
+      </div>
+    </div>
+  </article>
+  </div>
+</div><section class="contact-block" dir="rtl">
+  <h3>تواصل</h3>
+  <div class="cwrap">
+    <div class="ccard"><b>كريم محسن</b><a class="num" href="tel:+201012938383">01012938383</a>
+      <div class="cl"><a href="tel:+201012938383">اتصال</a><a href="https://wa.me/201012938383" target="_blank" rel="noreferrer">واتساب</a></div></div>
+  </div>
+</section>
+<style>.contact-block{margin:26px auto 34px;max-width:900px;padding:0 16px;font-family:"Cairo",sans-serif;direction:rtl}
+.contact-block h3{margin:0 0 12px;font-size:18px;color:#22252B}
+.cwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ccard{padding:14px 16px;border-radius:14px;border:1px solid rgba(34,37,43,0.14);
+  background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.92));box-shadow:0 10px 30px rgba(34,37,43,0.12)}
+.ccard b{display:block;font-size:14px;color:#22252B;margin-bottom:6px}
+.ccard .num{display:block;font-size:17px;color:#22252B;text-decoration:none;direction:ltr;margin-bottom:10px;font-weight:700}
+.cl{display:flex;gap:8px;flex-wrap:wrap}
+.cl a{font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:10px;color:#22252B;text-decoration:none;
+  border:1px solid rgba(228,105,42,.45);background:linear-gradient(180deg,rgba(228,105,42,.16),rgba(201,84,30,.10))}
+.cl a:hover{background:linear-gradient(180deg,#E4692A,#C9541E);color:#22252B}
+</style>
+
+  <div class="wrap"><section id="lab" style="margin:34px 0 10px">
+    <div class="shead" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+      <h2 style="margin:0;font-size:clamp(20px,4.4vw,26px);font-weight:900;color:#22252B"><em style="color:#E4692A;font-style:normal">تجارب</em> المرحلة</h2>
+      <a href="index.html" style="font-size:12.5px;font-weight:800;color:#6E7076;text-decoration:none">كل المنصات</a>
+    </div>
+    <p style="margin:6px 0 16px;font-size:14.5px;line-height:1.9;color:#6E7076">كل تجربة مربوطة بدرسها من منهج الوزارة — اختار مرحلتك.</p>
+    <div class="labs">
+      <div class="lab"><h4>رابعة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+      <div class="lab"><h4>خامسة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+      <div class="lab"><h4>سادسة ابتدائي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+      <div class="lab"><h4>أولى إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+      <div class="lab"><h4>تانية إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+      <div class="lab"><h4>تالتة إعدادي</h4><p>تجارب المنهج — بتتضاف أول بأول.</p><span class="chip">قريبًا</span></div>
+    </div>
+  </section></div>
+  <style>
+  .labs{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:768px){.labs{grid-template-columns:repeat(2,1fr)}}
+  .lab{border:1px solid rgba(34,37,43,0.14);border-radius:16px;padding:14px 16px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.92))}
+  .lab h4{margin:0 0 6px;font-size:15.5px;font-weight:800;color:#22252B}
+  .lab p{margin:0 0 10px;font-size:13.5px;line-height:1.8;color:#6E7076}
+  .lab .chip{display:inline-block;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;
+    border:1px dashed rgba(34,37,43,0.22);color:rgba(34,37,43,.6)}
+  </style>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body></html>

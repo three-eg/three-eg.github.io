@@ -2,54 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07040f"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F4F4F4"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
 <title>اسأل الكتاب</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--mint:#3dffc0;--blue:#4db8ff;--yellow:#ffe066;--ink:#e9f6f1;--muted:#9db3ab;
-        --bg:#05090b;--card:#0c1416;--card2:#111c1f;
-        --line:rgba(61,255,192,.16);--line2:rgba(61,255,192,.38)}
+  :root{--mint:#E4692A;--blue:#C9541E;--yellow:#E8A33D;--ink:#22252B;--muted:#6E7076;
+        --bg:#F4F4F4;--card:#FFFFFF;--card2:#F7F5F2;
+        --line:rgba(228,105,42,.16);--line2:rgba(228,105,42,.38)}
   *{box-sizing:border-box}
   html{background:var(--bg)}
   body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:500;font-size:16px;
        line-height:1.85;color:var(--ink);background:var(--bg);
-       background-image:radial-gradient(900px 520px at 82% -12%,rgba(61,255,192,.13),transparent 62%),
-                        radial-gradient(760px 460px at -10% 0%,rgba(77,184,255,.12),transparent 60%);
+       background-image:radial-gradient(900px 520px at 82% -12%,rgba(228,105,42,.13),transparent 62%),
+                        radial-gradient(760px 460px at -10% 0%,rgba(201,84,30,.12),transparent 60%);
        background-attachment:fixed;-webkit-text-size-adjust:100%}
   header{padding:18px 16px 20px;border-bottom:1px solid var(--line);
-         background:linear-gradient(180deg,rgba(61,255,192,.10),rgba(5,9,11,0))}
+         background:linear-gradient(180deg,rgba(228,105,42,.10),rgba(34,37,43,0.00))}
   header .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;
-         border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);
+         border:1px solid var(--line2);background:rgba(34,37,43,.04);color:var(--ink);
          text-decoration:none;font-size:13px;font-weight:700}
-  header .back:hover{background:rgba(61,255,192,.16);border-color:rgba(61,255,192,.62);color:#fff}
-  header h1{margin:10px 0 6px;font-size:21px;font-weight:800;color:#fff}
+  header .back:hover{background:rgba(228,105,42,.16);border-color:rgba(228,105,42,.62);color:#22252B}
+  header h1{margin:10px 0 6px;font-size:21px;font-weight:800;color:#22252B}
   header h1::after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin-top:8px;
          background:linear-gradient(90deg,var(--mint),var(--blue),var(--yellow))}
   header p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
-  .trial{display:inline-block;margin:10px 0 0;background:rgba(255,224,102,.10);border:1px solid rgba(255,224,102,.42);
-         color:#ffeaa7;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;line-height:1.7}
+  .trial{display:inline-block;margin:10px 0 0;background:rgba(232,163,61,.10);border:1px solid rgba(232,163,61,.42);
+         color:#FDEBE1;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;line-height:1.7}
   main{padding:16px 14px 24px;max-width:640px;margin:0 auto}
   .ask{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:16px;
-       box-shadow:0 10px 30px rgba(0,0,0,.45)}
+       box-shadow:0 10px 30px rgba(34,37,43,0.12)}
   .ask input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;
-       background:rgba(255,255,255,.03);color:var(--ink);min-width:0}
+       background:rgba(34,37,43,.04);color:var(--ink);min-width:0}
   .ask input::placeholder{color:rgba(157,179,171,.85)}
-  .ask input:focus{outline:none;border-color:rgba(61,255,192,.62);background:rgba(61,255,192,.07)}
-  .ask button{border:1px solid rgba(61,255,192,.55);border-radius:12px;padding:0 20px;min-height:46px;
-       background:linear-gradient(180deg,var(--mint),var(--blue));color:#04120e;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-  .ask button:hover{background:linear-gradient(180deg,#79ffd6,#7ac9ff)}
+  .ask input:focus{outline:none;border-color:rgba(228,105,42,.62);background:rgba(228,105,42,.07)}
+  .ask button{border:1px solid rgba(228,105,42,.55);border-radius:12px;padding:0 20px;min-height:46px;
+       background:linear-gradient(180deg,var(--mint),var(--blue));color:#22252B;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .ask button:hover{background:linear-gradient(180deg,#F08A55,#D8602A)}
   .ask button:disabled{opacity:.5;cursor:default}
   .chips{display:flex;gap:8px;overflow:auto;padding:12px 2px;font-size:13px}
-  .chips button{white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
+  .chips button{white-space:nowrap;border:1px solid var(--line);background:rgba(34,37,43,.04);color:var(--muted);
        border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
-  .chips button:hover{border-color:rgba(77,184,255,.62);color:#fff;background:rgba(77,184,255,.14)}
+  .chips button:hover{border-color:rgba(201,84,30,.62);color:#22252B;background:rgba(201,84,30,.14)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;
-       box-shadow:0 8px 26px rgba(0,0,0,.4)}
-  .q{font-weight:800;margin:0 0 10px;font-size:15px;color:#fff}
+       box-shadow:0 8px 26px rgba(34,37,43,0.12)}
+  .q{font-weight:800;margin:0 0 10px;font-size:15px;color:#22252B}
   .a{white-space:pre-wrap;line-height:1.95;font-size:15px;color:var(--ink)}
   .nf{color:var(--yellow);font-weight:700}
   .pages{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .pg{background:rgba(77,184,255,.13);border:1px solid rgba(77,184,255,.38);color:#d3ecff;border-radius:999px;
+  .pg{background:rgba(201,84,30,.13);border:1px solid rgba(201,84,30,.38);color:#FDEBE1;border-radius:999px;
        padding:4px 11px;font-size:12px;font-weight:700}
   .src{margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
   .src summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
@@ -61,6 +61,12 @@
     .ask input{flex:1 1 100%}
     .ask button{flex:1 1 100%;min-height:48px}
   }
+
+/* --- بالتة F: لمسات نهائية --- */
+.btn.solid,.btn.live{background:#E4692A!important;color:#fff!important;border-color:#E4692A!important;
+  box-shadow:0 6px 18px rgba(228,105,42,.28)!important;animation:none!important;opacity:1!important}
+.btn.solid:hover,.btn.live:hover{background:#C9541E!important;filter:none!important}
+.hcta{background:rgba(228,105,42,.12)!important;color:#22252B!important}
 </style>
 </head>
 <body>

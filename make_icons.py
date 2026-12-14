@@ -17,8 +17,8 @@ import sys
 import tempfile
 
 # ---- الألوان (عدّل هنا بس) ----
-BG_STOPS = [("0%", "#2a0b4a"), ("55%", "#12061f"), ("100%", "#07040f")]
-WORD_FILL = "#f4f0ff"
+BG_STOPS = [("0%", "#FFFFFF"), ("55%", "#F7F3ED"), ("100%", "#EDE7DE")]
+WORD_FILL = "#22252B"
 
 SOURCE = "wordmark-three.svg"
 WORD_W, WORD_H = 2891, 544

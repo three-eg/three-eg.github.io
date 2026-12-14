@@ -2,66 +2,72 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07040f"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F4F4F4"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
 <title>إتمام الطلب — الزمكان</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#07040f;--card:#12061f;--line:rgba(255,47,208,.28);--line2:rgba(255,47,208,.45);
-        --ink:#f4f0ff;--muted:#b9a6ff;--mag:#ff2fd0;--vio:#c026ff}
+  :root{--bg:#F4F4F4;--card:#FFFFFF;--line:rgba(228,105,42,.28);--line2:rgba(228,105,42,.45);
+        --ink:#22252B;--muted:#6E7076;--mag:#E4692A;--vio:#C9541E}
   *{box-sizing:border-box}
   html{background:var(--bg)}
   body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.85;
        color:var(--ink);background:var(--bg);
-       background-image:radial-gradient(900px 520px at 80% -10%,rgba(192,38,255,.22),transparent 62%),
-                        radial-gradient(700px 420px at 0% 0%,rgba(255,47,208,.16),transparent 60%);
+       background-image:radial-gradient(900px 520px at 80% -10%,rgba(201,84,30,.22),transparent 62%),
+                        radial-gradient(700px 420px at 0% 0%,rgba(228,105,42,.16),transparent 60%);
        background-attachment:fixed;-webkit-text-size-adjust:100%}
   header{padding:16px 14px 18px;border-bottom:1px solid var(--line);
-         background:linear-gradient(180deg,rgba(192,38,255,.14),rgba(7,4,15,0))}
+         background:linear-gradient(180deg,rgba(201,84,30,.14),rgba(34,37,43,0.00))}
   .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);
-        background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
-  header h1{margin:10px 0 4px;font-size:20px;font-weight:800;color:#fff}
+        background:rgba(34,37,43,.04);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+  header h1{margin:10px 0 4px;font-size:20px;font-weight:800;color:#22252B}
   header p{margin:0;font-size:13px;color:var(--muted)}
   main{padding:16px 14px 28px;max-width:640px;margin:0 auto}
   .prod{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--card);
-        border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+        border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px;box-shadow:0 10px 30px rgba(34,37,43,0.12)}
   .prod img{width:96px;height:72px;object-fit:cover;object-position:50% 0%;border-radius:10px;border:1px solid var(--line);display:block}
-  .prod h2{margin:0 0 2px;font-size:15px;font-weight:800;color:#fff;line-height:1.5}
+  .prod h2{margin:0 0 2px;font-size:15px;font-weight:800;color:#22252B;line-height:1.5}
   .prod .sub{margin:0;font-size:12.5px;color:var(--muted)}
-  .price{margin-top:6px;display:inline-flex;align-items:baseline;gap:6px;font-weight:800;color:#fff}
-  .price b{font-size:21px;color:#fff;text-shadow:0 0 20px rgba(255,47,208,.55)}
+  .price{margin-top:6px;display:inline-flex;align-items:baseline;gap:6px;font-weight:800;color:#22252B}
+  .price b{font-size:21px;color:#22252B;text-shadow:none}
   .price span{font-size:12.5px;color:var(--muted);font-weight:700}
-  h3.sec{margin:18px 0 8px;font-size:15px;font-weight:800;color:#fff}
+  h3.sec{margin:18px 0 8px;font-size:15px;font-weight:800;color:#22252B}
   .steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   .steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;
             display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
   .steps .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;
-            background:rgba(255,47,208,.16);border:1px solid var(--line2);color:#ffd9f4}
+            background:rgba(228,105,42,.16);border:1px solid var(--line2);color:#FDEBE1}
   .pay{display:grid;gap:10px;margin-top:8px}
   .method{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .method h4{margin:0 0 8px;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px;font-weight:800}
-  .method h4 i{width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#ff2fd0,#c026ff);display:inline-block}
+  .method h4{margin:0 0 8px;font-size:14px;color:#22252B;display:flex;align-items:center;gap:8px;font-weight:800}
+  .method h4 i{width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,#E4692A,#C9541E);display:inline-block}
   .num{display:flex;gap:8px;align-items:center}
   .num code{flex:1;min-width:0;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:700;
-            color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 11px;letter-spacing:.5px}
+            color:#22252B;background:rgba(34,37,43,.05);border:1px solid var(--line);border-radius:10px;padding:9px 11px;letter-spacing:.5px}
   .num button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);
-              background:linear-gradient(180deg,rgba(255,47,208,.16),rgba(192,38,255,.10));color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-  .num button:active{background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f}
+              background:linear-gradient(180deg,rgba(228,105,42,.16),rgba(201,84,30,.10));color:#22252B;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .num button:active{background:linear-gradient(180deg,#E4692A,#C9541E);color:#22252B}
   .hint{margin:8px 0 0;font-size:12px;color:var(--muted)}
   .iplink{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;padding:0 14px;border-radius:10px;
-          border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700}
+          border:1px solid var(--line2);background:rgba(34,37,43,.05);color:#22252B;text-decoration:none;font-size:12.5px;font-weight:700}
   .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:50px;border-radius:12px;
-      background:linear-gradient(180deg,#ff2fd0,#c026ff);color:#07040f;text-decoration:none;font-weight:800;font-size:15px;
-      box-shadow:0 10px 28px rgba(255,47,208,.35)}
-  .wa:hover{background:linear-gradient(180deg,#ff63de,#d45bff)}
-  .note{margin:12px 0 0;font-size:12.5px;line-height:1.9;color:var(--muted);background:rgba(255,255,255,.03);
+      background:linear-gradient(180deg,#E4692A,#C9541E);color:#22252B;text-decoration:none;font-weight:800;font-size:15px;
+      box-shadow:0 10px 28px rgba(228,105,42,.35)}
+  .wa:hover{background:linear-gradient(180deg,#F08A55,#D8602A)}
+  .note{margin:12px 0 0;font-size:12.5px;line-height:1.9;color:var(--muted);background:rgba(34,37,43,.04);
         border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
   .alt{margin-top:14px;text-align:center;font-size:12.5px;color:var(--muted)}
-  .alt a{color:#ffd9f4;font-weight:700}
-  footer{text-align:center;color:rgba(185,166,255,.75);font-size:12px;padding:8px 14px 26px}
+  .alt a{color:#FDEBE1;font-weight:700}
+  footer{text-align:center;color:rgba(34,37,43,0.46);font-size:12px;padding:8px 14px 26px}
   .empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .empty a{color:#ffd9f4}
+  .empty a{color:#FDEBE1}
   @media(max-width:380px){.prod{grid-template-columns:1fr}.prod img{width:100%;height:110px}}
+
+/* --- بالتة F: لمسات نهائية --- */
+.btn.solid,.btn.live{background:#E4692A!important;color:#fff!important;border-color:#E4692A!important;
+  box-shadow:0 6px 18px rgba(228,105,42,.28)!important;animation:none!important;opacity:1!important}
+.btn.solid:hover,.btn.live:hover{background:#C9541E!important;filter:none!important}
+.hcta{background:rgba(228,105,42,.12)!important;color:#22252B!important}
 </style>
 </head>
 <body>
@@ -105,7 +111,7 @@ if(!p){
   const waHref = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   const numBlock = (label, val) => val
     ? '<div class="num"><code>' + val + '</code><button type="button" data-copy="' + val + '">انسخ</button></div>'
-    : '<p class="hint" style="margin:0;color:#ffc48a;font-weight:700">الرقم هيتحدد قريب — استخدم متجر بساطة دلوقتي.</p>';
+    : '<p class="hint" style="margin:0;color:#F6C9A8;font-weight:700">الرقم هيتحدد قريب — استخدم متجر بساطة دلوقتي.</p>';
   app.innerHTML =
     '<div class="prod"><img src="' + p.img + '" alt="">'
       + '<div><h2>' + p.name + '</h2><p class="sub">' + p.sub + '</p>'

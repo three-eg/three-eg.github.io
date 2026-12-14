@@ -1,0 +1,416 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#F4F4F4"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Three">
+<title>Three ⚟ — منصات تعليمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo/avatar/favicon_neon.ico">
+<link rel="apple-touch-icon" href="images/logo/avatar/avatar_neon_180.png">
+<style>
+:root{
+  --bg0:#F4F4F4; --bg1:#FFFFFF; --bg2:#F7F5F2;
+  --neon:#E4692A; --neon2:#C9541E; --lilac:#6E7076;
+  --line:rgba(34,37,43,0.14); --line2:rgba(228,105,42,.45);
+  --txt:#22252B; --muted:#7A7C82; --card:rgba(255,255,255,0.72);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--txt);min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(201,84,30,.30), rgba(201,84,30,0) 62%),
+    radial-gradient(700px 500px at 5% 15%, rgba(228,105,42,.18), rgba(228,105,42,0) 60%),
+    linear-gradient(180deg,var(--bg1) 0%, var(--bg0) 55%, #EDEBE7 100%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:0 auto;padding:0 18px}
+.wordmark{font-family:"Poppins",sans-serif;font-weight:500;letter-spacing:.34em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px}
+.badge{width:42px;height:42px;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(34,37,43,.18))}
+.wm{height:18px;width:auto;display:block}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.55));border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.hrow .wordmark{font-size:15px;color:#22252B}
+nav{display:none;gap:26px;font-size:13.5px;font-weight:700;color:var(--muted)}
+nav a:hover{color:#22252B}
+.hcta{font-size:12.5px;font-weight:800;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);color:#22252B;
+  background:rgba(228,105,42,.10)}
+@media(min-width:900px){nav{display:flex}}
+
+/* hero */
+.hero{display:grid;gap:26px;padding:34px 0 10px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr .95fr;gap:40px;padding:56px 0 20px}}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.28em;color:var(--lilac);text-transform:uppercase}
+.eyebrow i{width:22px;height:1px;background:linear-gradient(90deg,var(--neon),transparent);display:block}
+h1{margin:12px 0 0;font-family:"Poppins",sans-serif;font-weight:300;text-transform:uppercase;
+  font-size:clamp(40px,11vw,86px);line-height:.98;letter-spacing:.14em;color:#22252B;
+  text-shadow:none}
+h1 .hero-wm{width:min(100%,520px);height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(34,37,43,.18))}
+.lede{margin:16px 0 0;font-size:15.5px;line-height:2;color:var(--muted);max-width:44ch;font-weight:500}
+.lede strong{color:#22252B;font-weight:800}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;
+  font-size:14px;font-weight:800;border:1px solid var(--line2);color:#22252B;background:rgba(34,37,43,.04)}
+.btn.solid{background:linear-gradient(120deg,var(--neon),var(--neon2));border-color:transparent;
+  box-shadow:0 10px 34px rgba(228,105,42,.45)}
+.btn.solid:hover{filter:brightness(1.08)}
+
+/* portrait / image placeholder */
+.shot{position:relative;aspect-ratio:16/9;max-height:420px;border-radius:26px;overflow:hidden;border:1px solid var(--line2);
+  background:
+    radial-gradient(600px 300px at 70% 0%, rgba(228,105,42,.35), rgba(228,105,42,0) 60%),
+    linear-gradient(150deg,#FFFFFF,#F7F5F2 70%);
+  box-shadow:0 26px 80px rgba(255,255,255,0.55),inset 0 0 60px rgba(201,84,30,.18)}
+@keyframes fade3{0%{opacity:1}30%{opacity:1}33%{opacity:0}100%{opacity:0}}
+.shot .ph .hs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;opacity:0;
+  animation:fade3 12s linear infinite,breathe 9s ease-in-out infinite}
+.shot .ph .hs:nth-child(1){animation-delay:0s,0s}
+.shot .ph .hs:nth-child(2){animation-delay:-8s,-3s}
+.shot .ph .hs:nth-child(3){animation-delay:-4s,-6s}
+.shot .ph .hero-single{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.shot .ph img.hero-img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;display:block}
+.plat .art img.cover{width:100%;height:100%;object-fit:cover;display:block;animation:none}
+.plats .plat:nth-child(2) .art img.cover{animation-duration:12.5s}
+.plats .plat:nth-child(3) .art img.cover{animation-duration:14s}
+.plat .art{border-bottom:1px solid var(--line)}
+.cline{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;font-size:12.5px;font-weight:800;color:var(--lilac);text-decoration:none;direction:ltr;unicode-bidi:embed}
+a.cline{justify-content:flex-start}
+.cline a{color:var(--lilac);text-decoration:none;border-bottom:1px dotted rgba(34,37,43,0.31);padding-bottom:1px}
+.cline a:hover{color:#22252B}
+
+.shot .ph svg{width:62%;max-width:330px;height:auto;filter:drop-shadow(0 2px 6px rgba(34,37,43,.18))}
+.shot .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:rgba(34,37,43,0.34);
+  font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.chip{position:absolute;display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:12px;
+  background:rgba(255,255,255,0.82);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.chip b{font-family:"Poppins",sans-serif;font-size:16px;color:#22252B}
+.chip span{font-size:10px;color:var(--muted);font-weight:700}
+.c1{top:12px;left:12px} .c2{top:12px;right:12px} .c3{bottom:12px;left:12px} .c4{bottom:12px;right:12px}
+
+/* sections */
+section{padding:44px 0}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+h2{margin:0;font-size:clamp(20px,4.6vw,28px);font-weight:900;color:#22252B}
+h2 em{font-style:normal;color:var(--neon)}
+.shead a{font-size:12.5px;font-weight:800;color:var(--lilac);border-bottom:1px solid var(--line2);padding-bottom:2px}
+
+/* platform cards */
+.plats{display:grid;gap:16px}
+@media(min-width:820px){.plats{grid-template-columns:repeat(3,1fr)}}
+.plat{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;
+  display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.plat:hover{border-color:var(--line2);transform:translateY(-2px)}
+.plat .art{aspect-ratio:16/9;background:radial-gradient(420px 200px at 70% 0%,rgba(228,105,42,.30),transparent 65%),linear-gradient(150deg,#FFFFFF,#F7F5F2);
+  display:grid;place-items:center;position:relative}
+.plat .art b{font-family:"Poppins",sans-serif;font-size:clamp(22px,5vw,30px);font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:#22252B;text-shadow:none}
+.plat .art.ar b{font-family:"Cairo",sans-serif;font-weight:900;letter-spacing:0}
+.plat .art i{position:absolute;bottom:12px;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:rgba(34,37,43,.6);text-transform:uppercase}
+.art-z{background:radial-gradient(420px 200px at 70% 0%,rgba(228,105,42,.34),transparent 65%),linear-gradient(150deg,#FFFFFF,#F7F5F2)}
+.art-v{background:radial-gradient(420px 200px at 70% 0%,rgba(232,163,61,.26),transparent 65%),linear-gradient(150deg,#F0EDE8,#EFEDE9)}
+.art-v b{text-shadow:none}
+.art-d{background:radial-gradient(420px 200px at 70% 0%,rgba(34,37,43,0.12),transparent 65%),linear-gradient(150deg,#FBEFE9,#EFEDE9)}
+.art-d b{text-shadow:none}
+.plat .in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.plat h3{margin:0;font-size:17px;font-weight:900;color:#22252B}
+.plat p{margin:0;font-size:13px;line-height:1.9;color:var(--muted);font-weight:500;flex:1}
+.plat .btn{width:100%;min-height:44px;font-size:13.5px}
+
+/* stage cards */
+.stages{display:grid;gap:14px}
+@media(min-width:640px){.stages{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.stages{grid-template-columns:repeat(3,1fr)}}
+.st{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:12px;display:grid;
+  grid-template-columns:124px 1fr;gap:14px;align-items:center;position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--neon),var(--neon2))}
+.st .thumb{position:relative;width:124px}
+.st .thumb i{position:absolute;inset-inline-start:-6px;top:-6px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:12px;font-weight:900;color:#22252B;background:linear-gradient(140deg,var(--neon),var(--neon2));box-shadow:0 0 16px rgba(228,105,42,.6)}
+.st img{width:124px;border-radius:12px;display:block;border:1px solid var(--line2);box-shadow:0 8px 22px rgba(255,255,255,0.50)}
+.st h4{margin:0 0 4px;font-size:14.5px;font-weight:800;color:#22252B}
+.st .tag{display:inline-block;margin:0 0 9px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--neon);
+  text-transform:uppercase}
+.st a{display:block;text-align:center;min-height:38px;line-height:38px;border-radius:11px;font-size:12.5px;font-weight:800;
+  border:1px solid var(--line2);color:#22252B;background:rgba(228,105,42,.08)}
+.st a:hover{background:rgba(228,105,42,.18)}
+
+footer{margin-top:26px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* ===== motion (CSS only, respects prefers-reduced-motion) ===== */
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 2px 6px rgba(34,37,43,.18)) drop-shadow(0 2px 6px rgba(34,37,43,.18))}
+  50%{filter:drop-shadow(0 2px 6px rgba(34,37,43,.18)) drop-shadow(0 2px 6px rgba(34,37,43,.18))}}
+@keyframes softFlicker{0%,100%,92%{opacity:1}93%{opacity:.86}94%{opacity:1}96%{opacity:.92}97%{opacity:1}}
+@keyframes sweep{0%{transform:translateX(-160%) skewX(-18deg);opacity:0}
+  12%{opacity:.9}45%{opacity:.9}60%{transform:translateX(160%) skewX(-18deg);opacity:0}100%{transform:translateX(160%) skewX(-18deg);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes haloShift{0%,100%{opacity:.55}50%{opacity:.9}}
+
+.badge{animation:none}
+.hero-wm,.wm{animation:none}
+.btn.solid{animation:none}
+.shot{transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease;
+  transform:perspective(1100px) rotateY(calc(var(--tx,0) * 2.4deg)) rotateX(calc(var(--ty,0) * -2.4deg));
+  will-change:transform}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(360px 240px at calc(50% + var(--tx,0) * 34%) calc(50% + var(--ty,0) * 30%),rgba(228,105,42,.20),transparent 70%);
+  animation:none}
+.shot .ph svg{animation:none}
+.chip{animation:floaty 8s ease-in-out infinite}
+.chip.c2{animation-delay:-2s}.chip.c3{animation-delay:-4s}.chip.c4{animation-delay:-6s}
+.plat .art{position:relative;overflow:hidden}
+.plat .art::after{content:"";position:absolute;top:-40%;bottom:-40%;width:42%;left:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(34,37,43,.08),rgba(255,255,255,0));
+  animation:none;animation-delay:1.2s}
+.plats .plat:nth-child(2) .art::after{animation-delay:3.4s}
+.plats .plat:nth-child(3) .art::after{animation-delay:5.6s}
+.plat{border-color:var(--line);transition:border-color .4s ease,box-shadow .4s ease,transform .4s ease}
+.plat:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(201,84,30,.28)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .shot{transform:none!important}
+}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ccard{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.ccard h4{margin:0 0 2px;font-size:15px;color:#22252B}
+.ccard p{margin:0 0 8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.ccard .num{display:block;font-family:"Poppins",sans-serif;font-size:16px;font-weight:500;letter-spacing:.06em;color:#22252B;text-decoration:none;direction:ltr}
+.ccard .num:hover{color:var(--neon)}
+.clinks{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.clinks a{font-size:12px;font-weight:800;padding:7px 14px;border-radius:10px;border:1px solid var(--line2);color:#22252B;text-decoration:none;background:rgba(228,105,42,.08)}
+.clinks a:hover{background:rgba(228,105,42,.2)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fcard{padding:0 0 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;text-align:center;transition:transform .4s ease,box-shadow .4s ease}
+.fcard:hover{transform:translateY(-4px);box-shadow:0 22px 54px rgba(201,84,30,.26)}
+.fart{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.fart .fcover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fart span{font-family:"Poppins",sans-serif;font-size:34px;font-weight:500;letter-spacing:.12em;color:#22252B;text-shadow:none;animation:none}
+.fart::after{content:"";position:absolute;top:-40%;bottom:-40%;width:42%;left:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(34,37,43,.08),rgba(255,255,255,0));animation:none}
+.fa1{background:radial-gradient(420px 200px at 70% 0%,rgba(228,105,42,.34),transparent 65%),linear-gradient(150deg,#FFFFFF,#F7F5F2)}
+.fa2{background:radial-gradient(420px 200px at 70% 0%,rgba(228,105,42,.26),transparent 65%),linear-gradient(150deg,#F7F5F2,#EFEDE9)}
+.fa3{background:radial-gradient(420px 200px at 70% 0%,rgba(232,163,61,.24),transparent 65%),linear-gradient(150deg,#F0EDE8,#EFEDE9)}
+.fcard h4{margin:14px 14px 4px;font-size:15px;color:#22252B}
+.fcard p{margin:0 14px 12px;font-size:12.5px;color:var(--muted);font-weight:700}
+.fcard .btn{display:inline-block;padding:9px 20px;font-size:12.5px}
+.logo .emblem{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--line2);box-shadow:0 0 16px rgba(228,105,42,.5);animation:none}
+
+/* --- بالتة F: لمسات نهائية --- */
+.btn.solid,.btn.live{background:#E4692A!important;color:#fff!important;border-color:#E4692A!important;
+  box-shadow:0 6px 18px rgba(228,105,42,.28)!important;animation:none!important;opacity:1!important}
+.btn.solid:hover,.btn.live:hover{background:#C9541E!important;filter:none!important}
+.hcta{background:rgba(228,105,42,.12)!important;color:#22252B!important}
+
+/* --- بالتة F: لمسات البوابة --- */
+.moec{border:1px solid rgba(34,37,43,.14)!important;box-shadow:0 8px 22px rgba(34,37,43,.08)!important}
+.fart span{color:#E4692A!important;font-weight:700!important}
+
+/* كروت الأبحاث */
+.soon-art{background:linear-gradient(150deg,#FFFFFF,#F3EEE6)!important}
+.soon-art .soonlbl{font-family:"Cairo",sans-serif!important;font-size:12px!important;font-weight:900!important;
+  color:#8C3A12!important;letter-spacing:0!important;background:var(--accent-soft);border:1px dashed rgba(228,105,42,.5);
+  padding:7px 16px;border-radius:999px}
+
+.fico{width:56px;height:56px;opacity:.9}
+</style></head><body>
+
+<header><div class="wrap hrow">
+  <div class="logo">
+    <img class="badge" src="images/logo/badge/badge_neon_512.png" alt="Three ⚟">
+    <img class="wm" src="images/logo/svg/wordmark_neon_white.svg" alt="THREE ⚟">
+    <img class="emblem" src="images/emblem.jpg" alt="">
+  </div>
+  <nav><a href="#platforms">المنصات</a><a href="#contact">تواصل</a></nav>
+  <button class="hcta" type="button" data-wa>كلّمنا على واتساب</button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+            <h1><img class="hero-wm" src="images/logo/svg/wordmark_neon_accent.svg" alt="THREE ⚟"></h1>
+      <p class="lede">تلات منصات في مكان واحد: <strong>الزمكان</strong> للدراسات الاجتماعية، <strong>Volt</strong> للعلوم، و<strong>Deutsch Academy</strong> للألمانية. اختار مرحلتك وابدأ في خطوتين.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#platforms">اختار منصتك</a>
+        <button class="btn" type="button" data-wa>تواصل معانا</button>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="ph"><img class="hero-single" data-hero="g" alt=""></div>
+      <div class="chip c1"><b>٣</b><span>منصات</span></div>
+      <div class="chip c2"><b>٢١</b><span>مرحلة</span></div>
+      <div class="chip c3"><b>٦</b><span>خرائط ومراحل</span></div>
+      <div class="chip c4"><b>+٤٠</b><span>نموذج امتحان</span></div>
+    </div>
+  </div>
+
+  <section id="platforms">
+    <div class="shead"><h2><em>منصاتنا</em></h2><a href="#contact">تواصل معانا</a></div>
+    <div class="plats">
+      <article class="plat">
+        <div class="art"><img class="cover" data-hero="z" alt="الزمكان"></div>
+        <div class="in"><h3><span class="plogo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><ellipse cx="32" cy="33" rx="21" ry="9" transform="rotate(-22 32 33)" fill="none" stroke="#E4692A" stroke-width="4"/><path d="M32 20 L43 39 L21 39 Z" fill="#fff"/></svg></span>الزمكان</h3>
+          <p>دراسات اجتماعية للابتدائي والإعدادي — منهج الوزارة، النماذج، الخرائط، والألعاب.</p>
+          <a class="cline" href="tel:+201287479146">محمد أشرف — 01287479146</a>
+          <a class="btn solid" href="spacetime.html">ادخل الزمكان</a></div>
+      </article>
+      <article class="plat">
+        <div class="art"><img class="cover" data-hero="v" alt="Volt"></div>
+        <div class="in"><h3><span class="plogo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><path d="M37 11 L19 37 h10 l-3 16 18-26 H34 Z" fill="#E4692A"/></svg></span>Volt</h3>
+          <p>العلوم لكل مرحلة — منهج الوزارة، النماذج، وتجارب المرحلة.</p>
+          <a class="cline" href="tel:+201012938383">كريم محسن — 01012938383</a>
+          <a class="btn solid" href="volt.html">ادخل Volt</a></div>
+      </article>
+      <article class="plat">
+        <div class="art"><img class="cover" data-hero="d" alt="Deutsch Academy"></div>
+        <div class="in"><h3><span class="plogo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><path d="M25 17 v30 M25 17 h7 a15 15 0 0 1 0 30 h-7" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="52" width="26" height="4" rx="2" fill="#E4692A"/></svg></span>Deutsch Academy</h3>
+          <p>الألمانية كلغة تانية — Goethe A1، الشيتات، والقواعد لكل Klasse.</p>
+          <span class="cline"><a href="tel:+201113425592">Frau Tamany — 01113425592</a><a href="tel:+201148105164">Frau Reem — 01148105164</a></span>
+          <a class="btn solid" href="deutsch.html">ادخل Deutsch</a></div>
+      </article>
+    </div>
+  </section>
+
+  
+
+    
+
+  <section id="moe" style="margin-top:26px">
+    <div class="shead"><h2><em>بوابات الوزارة</em></h2></div>
+    <div class="moeg">
+      <article class="moec">
+        <div class="moetxt"><h3>الكتب الدراسية</h3><p>كتب الوزارة الرسمية لكل الصفوف والمراحل، من موقع وزارة التربية والتعليم.</p></div>
+        <a class="btn solid" href="https://studentbooks.moe.gov.eg/" target="_blank" rel="noreferrer">افتح البوابة</a>
+      </article>
+      <article class="moec">
+        <div class="moetxt"><h3>التقييمات والأداءات</h3><p>التقييمات والأداءات الصفية والمنزلية من موقع الوزارة.</p></div>
+        <a class="btn solid" href="https://studentbooks.moe.gov.eg/Performance_Assessments/" target="_blank" rel="noreferrer">افتح البوابة</a>
+      </article>
+    </div>
+  </section>
+  <section id="research" style="margin-top:26px">
+    <div class="shead"><h2><em>أبحاث البكالوريا</em></h2></div>
+    <div class="fgrid">
+      <article class="fcard"><div class="fart fa1"><svg class="fico" viewBox="0 0 24 24" fill="none" stroke="#E4692A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4"/><path d="M9 12h6M9 15.5h6M9 8.5h2"/></svg></div>
+        <h4>دور مصر في دعم حركات التحرر</h4><p>بحث الصف الثاني الثانوي — بكالوريا.</p>
+        <span class="btn soon" style="cursor:default">قريبًا</span></article>
+      <article class="fcard"><div class="fart fa2 soon-art"><svg class="fico" viewBox="0 0 24 24" fill="none" stroke="#8C3A12" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5.2 8.4 4.6 5.5 4.6v13c2.9 0 5 .6 6.5 1.9 1.5-1.3 3.6-1.9 6.5-1.9v-13c-2.9 0-5 .6-6.5 1.9z"/><path d="M12 6.5v13"/></svg></div>
+        <h4>أبحاث تانية</h4><p>باقي أبحاث البكالوريا بتتنزّل هنا أول بأول.</p>
+        <span class="btn soon" style="cursor:default">قريبًا</span></article>
+    </div>
+  </section>
+
+  <section id="fun" style="margin-top:26px">
+    <div class="shead"><h2><em>ترفيهي</em></h2></div>
+    <div class="fgrid">
+      <article class="fcard"><div class="fart fa1"><img class="fcover" data-fun="c1" alt="كراسة التلوين"></div>
+        <h4>كراسة التلوين — الزمكان</h4><p>كراسة ١٠٠ صفحة تلوين من مناهج الدراسات.</p>
+        <a class="btn solid" href="pay.html?p=coloring">اشتري</a></article>
+      <article class="fcard"><div class="fart fa2"><img class="fcover" data-fun="c3" alt="الاستيكرات"></div>
+        <h4>الاستيكرات</h4><p>باك ستيكرات من المناهج التلاتة.</p>
+        <a class="btn solid" href="pay.html?p=stickers">اشتري</a></article>
+      <article class="fcard"><div class="fart fa3"><img class="fcover" data-fun="c2" alt="تلوين الألماني"></div>
+        <h4>تلوين الألماني</h4><p>تلوين حروف وتلوين كلمات — Deutsch Academy.</p>
+        <a class="btn solid" href="pay.html?p=german">اشتري</a></article>
+    </div>
+  </section>
+
+<section id="contact" style="margin-top:26px">
+    <div class="shead"><h2>تواصل <em>مباشر</em></h2></div>
+    <div class="cgrid">
+      <div class="ccard"><h4>الزمكان</h4><p>محمد أشرف</p>
+        <a class="num" href="tel:+201287479146">01287479146</a>
+        <div class="clinks"><a href="tel:+201287479146">اتصال</a><a href="https://wa.me/201287479146" target="_blank" rel="noreferrer">واتساب</a></div></div>
+      <div class="ccard"><h4>Volt</h4><p>كريم محسن</p>
+        <a class="num" href="tel:+201012938383">01012938383</a>
+        <div class="clinks"><a href="tel:+201012938383">اتصال</a><a href="https://wa.me/201012938383" target="_blank" rel="noreferrer">واتساب</a></div></div>
+      <div class="ccard"><h4>Deutsch Academy</h4><p>Frau Tamany · Frau Reem</p>
+        <a class="num" href="tel:+201113425592">01113425592</a>
+        <a class="num" href="tel:+201148105164">01148105164</a>
+        <div class="clinks"><a href="https://wa.me/201113425592" target="_blank" rel="noreferrer">واتساب Tamany</a><a href="https://wa.me/201148105164" target="_blank" rel="noreferrer">واتساب Reem</a></div></div>
+    </div>
+  </section>
+
+<footer><span>Three ⚟</span><span>الشرقية · مصر</span></footer>
+</div>
+<script>
+(function(){
+  var s=document.querySelector('.shot');
+  if(!s) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var tx=0,ty=0,cx=0,cy=0,raf=0;
+  window.addEventListener('pointermove',function(e){
+    var r=s.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2; ty=((e.clientY-r.top)/r.height-.5)*2;
+    if(!raf) raf=requestAnimationFrame(tick);
+  },{passive:true});
+  function tick(){
+    cx+=(tx-cx)*.07; cy+=(ty-cy)*.07;
+    s.style.setProperty('--tx',cx.toFixed(3)); s.style.setProperty('--ty',cy.toFixed(3));
+    raf=(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001)?requestAnimationFrame(tick):0;
+  }
+})();
+</script>
+<div class="wa-sheet" id="waSheet" hidden>
+  <div class="wa-panel" role="dialog" aria-modal="true" aria-label="اختار مين تكلمه">
+    <h3>تكلم مع مين؟</h3>
+    <div class="wa-list">
+      <a href="https://wa.me/201287479146" target="_blank" rel="noreferrer"><b>مستر محمد أشرف</b><span>الزمكان</span></a>
+      <a href="https://wa.me/201012938383" target="_blank" rel="noreferrer"><b>مستر كريم محسن</b><span>Volt</span></a>
+      <a href="https://wa.me/201113425592" target="_blank" rel="noreferrer"><b>فراو تمني</b><span>Deutsch Academy</span></a>
+      <a href="https://wa.me/201148105164" target="_blank" rel="noreferrer"><b>فراو ريم</b><span>Deutsch Academy</span></a>
+    </div>
+    <button class="wa-close" id="waClose" type="button">إلغاء</button>
+  </div>
+</div>
+<style>
+.wa-sheet{position:fixed;inset:0;z-index:999;background:rgba(255,255,255,0.72);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.wa-sheet[hidden]{display:none}
+.wa-panel{width:100%;max-width:460px;margin:0 auto;padding:18px 16px 20px;border-radius:22px 22px 0 0;
+  background:linear-gradient(180deg,#F7F5F2,#FFFFFF);border:1px solid rgba(34,37,43,0.15);border-bottom:0;
+  box-shadow:0 -18px 50px rgba(255,255,255,0.60);animation:waUp .22s ease-out}
+@keyframes waUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.wa-panel h3{margin:0 0 12px;font-size:16px;color:#22252B;font-weight:800}
+.wa-list{display:grid;gap:8px}
+.wa-list a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 16px;
+  border-radius:14px;text-decoration:none;color:#22252B;border:1px solid rgba(228,105,42,.4);
+  background:linear-gradient(180deg,rgba(228,105,42,.16),rgba(201,84,30,.10))}
+.wa-list a:hover{background:linear-gradient(180deg,#E4692A,#C9541E);color:#22252B}
+.wa-list a b{font-size:14.5px;font-weight:800}
+.wa-list a span{font-size:11.5px;font-weight:700;opacity:.75}
+.wa-close{width:100%;margin-top:12px;min-height:46px;border-radius:14px;border:1px solid rgba(34,37,43,0.19);
+  background:rgba(255,255,255,.05);color:#22252B;font:inherit;font-weight:700;cursor:pointer}
+@media(min-width:820px){
+  .wa-sheet{align-items:center}
+  .wa-panel{border-radius:22px;border-bottom:1px solid rgba(34,37,43,0.15);max-width:420px}
+}
+.plat h3{display:flex;align-items:center;gap:9px}
+.plogo{width:26px;height:26px;border-radius:8px;overflow:hidden;display:block;flex:0 0 auto}
+.plogo svg{display:block;width:100%;height:100%}
+</style>
+<script>
+(function(){
+  var sheet=document.getElementById('waSheet'), closeBtn=document.getElementById('waClose');
+  function open(e){ if(e) e.preventDefault(); sheet.hidden=false; document.documentElement.style.overflow='hidden'; }
+  function close(){ sheet.hidden=true; document.documentElement.style.overflow=''; }
+  document.querySelectorAll('[data-wa]').forEach(function(b){ b.addEventListener('click',open); });
+  closeBtn.addEventListener('click',close);
+  sheet.addEventListener('click',function(e){ if(e.target===sheet) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden) close(); });
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('[data-hero]').forEach(function(el){
+    var src=(window.HERO||{})[el.getAttribute('data-hero')];
+    if(src){el.src=src;}
+  });
+  document.querySelectorAll('[data-fun]').forEach(function(el){
+    var src=(window.FUN||{})[el.getAttribute('data-fun')];
+    if(src){el.src=src;}
+  });
+});
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body></html>

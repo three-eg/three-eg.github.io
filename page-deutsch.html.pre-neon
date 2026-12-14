@@ -1,0 +1,192 @@
+<!doctype html><html lang="de" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch Academy</title>
+<meta name="description" content="Deutsch Academy — Deutsch für Schülerinnen und Schüler.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deutsch Academy">
+<meta property="og:description" content="Deutsch für Schülerinnen und Schüler — Kurse, Materialien und Übungen.">
+<meta property="og:image" content="https://thespacetimeeg.github.io/spacetime/share-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:#f3ead9;min-height:100vh;
+  background:radial-gradient(900px 520px at 50% -160px, rgba(245,196,106,.20), rgba(245,196,106,0) 65%),
+  linear-gradient(180deg,#08152e 0%,#050b1a 55%,#03060f 100%)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.backlink{font-size:14px;font-weight:700;color:#fde3b2;text-decoration:none;border:1px solid rgba(245,196,106,.35);
+  border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.03)}
+h1{margin:0;font-size:clamp(26px,6vw,42px);font-weight:900;line-height:1.2;color:#fff}
+.sub{margin:10px 0 0;font-size:clamp(14px,2.4vw,17px);line-height:1.85;color:#b9b0a3;font-weight:600;max-width:56ch}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+
+body{color:#111;background:radial-gradient(800px 460px at 80% -120px, rgba(210,31,43,.12), rgba(210,31,43,0) 65%),linear-gradient(180deg,#ffffff 0%,#f4f4f4 60%,#ececec 100%)}
+h1{color:#111}
+.sub{color:#4a4a4a}
+.backlink{color:#111;border-color:rgba(0,0,0,.18);background:#fff}
+.flag{display:flex;gap:5px;margin:12px 0 0}
+.flag i{width:34px;height:6px;border-radius:3px;display:block}
+.stage{border:1px solid rgba(0,0,0,.12);border-radius:20px;padding:16px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.10)}
+.stage:hover{border-color:rgba(0,0,0,.28)}
+.sname{margin:0 0 12px;font-size:17px;font-weight:700;line-height:1.4;color:#111}
+.sbody{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.cover{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.12);background:#f3f3f3}
+.cover img{display:block;width:100%;height:auto}
+.acts{display:grid;grid-template-columns:1fr;gap:9px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #111;
+  border-radius:12px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.b:hover{background:#dd0000;border-color:#dd0000;color:#fff}
+.b.soon{background:#fff;color:#8a8a8a;border:1px dashed rgba(0,0,0,.28);flex-direction:row;gap:6px;font-size:13.5px;cursor:default}
+.b.soon small{font-size:10.5px;font-weight:700;opacity:.85}
+@media(min-width:768px){.sbody{grid-template-columns:150px 1fr;gap:16px}.b{min-height:46px}}
+</style><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFIUlEQVR42sWX229c1RXGf2vvMzNnxuOJM8IeO3Gd2AgUkXIREqIvlVpAXAKReAFFBFopDoGoCPHAAwKCQOIP4CkvqGqr0pcKFaGmtBVCXApKCJe0sZSm2J7EBgJOfJsZz5yZM+fsxcOMgwE7ATNRl7R1Xo7O9+31rbO+tYSvwwBuQ2poxDrzIKI7gCsAHxDWFwoEwAQqr8XGvVhqTBeXsWh/ePm4fHLLYyAHBMmDoiidCGlDKDoH+vx8OPXCMgkL2Bb40EGD97SiadB4BbFOhII6kC6Dvd233YUgLh0CrAU072191Ig94IibbWamg+DLmTaAKhoZvBt96V4IXOmI9Phbt4jTMYGuDt/6QnWhClU1crXNyIYnjZibWinCcOlDAGcwvjgNPUV3tgh17uYigjEGVcU5t+oriqqiOyWfHKqDpDoFbK0lDEOqUZUECTJ+Zi0SgDZMJ8BFBM/zcLHjXG2WdCbN3Tvv4rrrrmWpXkVkreRKynQCOI5jZmtzJDIJHnn4Id549+/8+ZU/8Obhv7Fr1z1UwiWstat/I5/coj8m1eWoTG+ul/seuJd9+/eybfswzTpUSg168gk+OHqCm35+C5nU6lJ46wVeaCzQu6GXR+//DQ/t38u2q4apV2H+bEgikaArm8IkYPJ/E8QarymDtx7gQk8fow/8ir0P7mHb9hG0CXEAfhb8bJJGBaZOn+bw+0c58NRzWM9D1sjzRSWwxhI2QipaoZDrY/evd/HwI/u4/MpBAKohLJQWmTw1ybGPj3H0yIcc/3iMzyY/JagFbE70oZ7yRXOOrMl8x18uSEBEKDcW6RsscN/obvbu28OVmzZTKcUUx8Y5PTZB8aNxzhyfJpguk17y6Ld5hroGGMoW6E/l6THdBAoHvjjIHxf/Sc52Eau7OAEjQhDXuf+OUZ64bZStzRycquLOLFGfDajNVJE6ZEyKdCoNKR+8tqIubh11oE0wPvPNWa6d2EMlDvDEns+Et3bDFkSh6gwnGj6lRo5MqGSrdVJVEAOJJHim7afLXX7l8/vU18UkqDQW6ekpcPNtu7n9jlGGN2+iNhszMzXO3PQEs8VxylPT6FyZ7rAlwWB6gMF0gUIyz0bTTcA6JDgvhbFEUZNaVCaf6eOWX+7irjv3MTwySBjBUh3K1UXOzEwyXjzGyU8+5FRxjLkvPyWqB/Sn+nBmnUX4TXOxRFFItVlmY7aPm39xLztu3cPwT0aI2nKnkiAC1RrMzJ7mxCdH+e2fnqNSnidtM8Qaf/cvS9ueZ7+XiavDGEM6maXZbPCfk//i7Xf+wrn5GQb6R8jnN1KrQ6Uaghi6uzdy/TXbyaY3897hV0kkUqjq+gmsRiRqhhw/+e55IoObRhgoXAYItVoDxBA2Y15/4yWsTaxanT+YwEoiIiuJvMdb77zMzNnPGRi4nP6+XpyL+f1LzzM5PUbS81fNwLrMaLUhx9pWsS41S+S7Clzz059x9tyXTBT/jZ/KrAreJjAUgPidmrZaREKCZhWPBKlUBtU1B5K6UZUiLatwnZg34zjCGEvW77kQuANRVSkagUOCyA/rXxerD8W5+AI3R6Vl0H/9/4/l9WixlJENS0a8HYpGl2Ap+TZ4ZLAezj2+EE69bgEbuNIR33YXDN6N2gK/BKsZDjAGax3Rwfnm9LPnVzPABHHpkG9zJZAbBNMlndwT2s0cmFP0yflw6pmVyykrSBxOermXRSVANAfk2pb9Y9fz/6L8LjZu/2I49Y+V6/lXs3Nql1P14CgAAAAASUVORK5CYII="></head><body>
+<div class="wrap">
+  <div class="top"><a class="backlink" href="index.html">← Alle Plattformen</a></div>
+  <h1>Deutsch Academy</h1>
+  <p class="sub">Deutsch für Schülerinnen und Schüler — Lehrplan, Arbeitsblätter, Grammatik und Spiele.</p>
+  <div class="flag"><i style="background:#111"></i><i style="background:#d21f2b"></i><i style="background:#f2c200"></i></div>
+  <div class="grid">
+  <article class="stage" id="p1">
+    <h3 class="sname">Klasse 1</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p1.jpg" alt="Klasse 1" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p1" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p2">
+    <h3 class="sname">Klasse 2</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p2.jpg" alt="Klasse 2" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p2" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p3">
+    <h3 class="sname">Klasse 3</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p3.jpg" alt="Klasse 3" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p3" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p4">
+    <h3 class="sname">Klasse 4</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p4.jpg" alt="Klasse 4" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p4" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p5">
+    <h3 class="sname">Klasse 5</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p5.jpg" alt="Klasse 5" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p5" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="p6">
+    <h3 class="sname">Klasse 6</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-p6.jpg" alt="Klasse 6" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-p6" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep1">
+    <h3 class="sname">Klasse 7</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-prep1.jpg" alt="Klasse 7" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-prep1" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep2">
+    <h3 class="sname">Klasse 8</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-prep2.jpg" alt="Klasse 8" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-prep2" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  <article class="stage" id="prep3">
+    <h3 class="sname">Klasse 9</h3>
+    <div class="sbody">
+      <div class="cover"><img src="images/deutsch-prep3.jpg" alt="Klasse 9" loading="lazy"></div>
+      <div class="acts">
+        <a class="b" href="https://www.goethe.de/ins/de/de/prf/gzsd1/ueb.html" target="_blank" rel="noreferrer">Goethe A1</a>
+        <a class="b" href="ask.html?b=de-prep3" target="_blank" rel="noreferrer">Buch fragen</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Arbeitsblätter</a>
+        <a class="b" href="https://www.facebook.com/DeutschAcademyEG" target="_blank" rel="noreferrer">Grammatik</a>
+        <span class="b soon">Spiele<small>bald</small></span>
+      </div>
+    </div>
+  </article>
+  </div>
+</div><section class="contact-block" dir="rtl">
+  <h3>Kontakt</h3>
+  <div class="cwrap">
+    <div class="ccard"><b>Frau Tamany</b><a class="num" href="tel:+201113425592">01113425592</a>
+      <div class="cl"><a href="tel:+201113425592">Anruf</a><a href="https://wa.me/201113425592" target="_blank" rel="noreferrer">WhatsApp</a></div></div>
+    <div class="ccard"><b>Frau Reem</b><a class="num" href="tel:+201148105164">01148105164</a>
+      <div class="cl"><a href="tel:+201148105164">Anruf</a><a href="https://wa.me/201148105164" target="_blank" rel="noreferrer">WhatsApp</a></div></div>
+  </div>
+</section>
+<style>.contact-block{margin:26px auto 34px;max-width:900px;padding:0 16px;font-family:"Cairo",sans-serif;direction:rtl}
+.contact-block h3{margin:0 0 12px;font-size:18px;color:#111}
+.cwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ccard{padding:14px 16px;border-radius:14px;border:1px solid rgba(0,0,0,.14);background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.ccard b{display:block;font-size:14px;color:#111;margin-bottom:6px}
+.ccard .num{display:block;font-size:17px;color:#111;text-decoration:none;direction:ltr;margin-bottom:10px;font-weight:700}
+.cl{display:flex;gap:8px;flex-wrap:wrap}
+.cl a{font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:10px;border:1px solid #111;color:#111;text-decoration:none}
+.cl a:first-child{background:#111;color:#fff}
+</style>
+</body></html>

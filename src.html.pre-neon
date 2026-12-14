@@ -1,0 +1,1945 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;900&display=swap" rel="stylesheet">
+<title>الزمكان — دراسات اجتماعية للابتدائي والإعدادي</title>
+<meta name="description" content="شرح ومراجعة دراسات اجتماعية للابتدائي والإعدادي — خرائط وألعاب من منهج الوزارة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الزمكان">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://thespacetimeeg.github.io/spacetime/">
+<meta property="og:title" content="الزمكان — دراسات اجتماعية للابتدائي والإعدادي">
+<meta property="og:description" content="خرائط تفاعلية وألعاب وأسئلة من منهج الوزارة لصفوف الابتدائي والإعدادي.">
+<meta property="og:image" content="https://thespacetimeeg.github.io/spacetime/share-card.png">
+<meta property="og:image:secure_url" content="https://thespacetimeeg.github.io/spacetime/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="الزمكان — دراسات اجتماعية للابتدائي والإعدادي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الزمكان — دراسات اجتماعية للابتدائي والإعدادي">
+<meta name="twitter:description" content="خرائط تفاعلية وألعاب وأسئلة من منهج الوزارة لصفوف الابتدائي والإعدادي.">
+<meta name="twitter:image" content="https://thespacetimeeg.github.io/spacetime/share-card.png">
+<meta name="twitter:image:alt" content="الزمكان — دراسات اجتماعية للابتدائي والإعدادي">
+<style>
+*{box-sizing:border-box}
+:root{
+  --navy:#050b1a; --navy2:#08152e; --navy3:#0d2140;
+  --gold:#f5c46a; --gold2:#fde3b2; --gold3:#e0a33c;
+  --teal:#2ec4b6; --cream:#f3ead9; --muted:#b9b0a3;
+  --line:rgba(245,196,106,.22); --card:rgba(255,255,255,.045);
+}
+html,body{margin:0;background:#03060f;color:var(--cream);
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(1100px 520px at 50% -140px, rgba(245,196,106,.20), rgba(245,196,106,0) 62%),
+  radial-gradient(700px 400px at 88% 8%, rgba(46,196,182,.12), rgba(46,196,182,0) 60%),
+  linear-gradient(180deg,#050b1a 0%,#04091a 45%,#03060f 100%);
+  background-attachment:fixed}
+.card{max-width:1040px;margin:0 auto;padding:24px;position:relative}
+.card::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(253,227,178,.10) 0 1.2px, transparent 1.3px),
+    radial-gradient(circle at 78% 42%, rgba(253,227,178,.08) 0 1px, transparent 1.1px),
+    radial-gradient(circle at 42% 82%, rgba(46,196,182,.10) 0 1px, transparent 1.1px);
+  background-size:220px 220px, 260px 260px, 300px 300px}
+.card>*{position:relative;z-index:1}
+.hero{background:
+  radial-gradient(680px 300px at 50% 0%, rgba(245,196,106,.22), rgba(245,196,106,0) 70%),
+  linear-gradient(180deg,#071228 0%,#050d1e 100%);
+  color:#fff;text-align:center;padding:44px 24px 40px;margin:0 0 30px;
+  border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:130px;
+  background:radial-gradient(closest-side, rgba(245,196,106,.30), rgba(245,196,106,0) 70%)}
+.logo{display:block;width:106px;height:106px;margin:0 auto 18px;border-radius:26px;background:#f6efe2;
+  box-shadow:0 10px 30px rgba(245,196,106,.22)}
+h1.title{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.3;letter-spacing:-.4px;margin:0 0 10px;
+  color:#fff;text-shadow:0 2px 24px rgba(245,196,106,.28)}
+.tag{font-size:15px;line-height:1.95;font-weight:500;color:#e7dcc8;max-width:370px;margin:0 auto}
+.kw{color:var(--gold);font-weight:700}
+.cta{margin-top:24px}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 10px}
+.nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:1px solid var(--line);
+  border-radius:999px;color:var(--gold2);font-size:14px;font-weight:600;text-decoration:none;
+  background:rgba(255,255,255,.03)}
+.nav a:hover{border-color:var(--gold);color:#fff;background:rgba(245,196,106,.10)}
+.glabel{margin:32px 0 6px;font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--gold3)}
+.ghead{margin:0 0 16px;font-size:clamp(20px,4.4vw,26px);font-weight:900;line-height:1.35;color:#fff}
+.stages{display:grid;grid-template-columns:1fr;gap:16px}
+.rescard{grid-column:1/-1;border-color:rgba(245,196,106,.40);
+  background:linear-gradient(180deg,rgba(122,31,61,.22),rgba(255,255,255,.02))}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rnote{margin:0;font-size:14.5px;line-height:1.9;color:var(--muted)}
+.racts{display:flex;flex-wrap:wrap;gap:10px}
+.racts .btn{width:auto;min-width:170px;padding:0 24px}
+.ccard{grid-column:1/-1;border-color:rgba(46,196,182,.42);
+  background:linear-gradient(180deg,rgba(46,196,182,.12),rgba(255,255,255,.02))}
+.cbody{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:start}
+.ctext{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cnote{margin:0;font-size:14.5px;line-height:1.9;color:var(--muted)}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid rgba(245,196,106,.35);border-radius:999px;padding:5px 13px;
+  font-size:12.5px;font-weight:600;color:var(--gold2);background:rgba(255,255,255,.03);white-space:nowrap}
+@media(max-width:560px){
+  .cbody{grid-template-columns:1fr;gap:14px}
+  .cbody .cover{width:132px;margin:0 auto}
+  .ctext{align-items:stretch}
+  .cbody .ctext .btn{width:100%;min-width:0}
+  .cchips{display:none}
+}
+.ctext .btn{width:auto;min-width:180px;padding:0 24px}
+
+
+.stage{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--card);
+  box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.stage:hover{border-color:rgba(245,196,106,.45)}
+.sname{margin:0 0 12px;font-size:17px;font-weight:700;line-height:1.4;color:#fff}
+.sbody{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+.cover{border-radius:12px;overflow:hidden;border:1px solid rgba(245,196,106,.25);background:#0a1526}
+.cover img{display:block;width:100%;height:auto}
+.acts{display:grid;grid-template-columns:1fr;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;
+  border:1px solid rgba(245,196,106,.35);border-radius:12px;background:rgba(255,255,255,.03);
+  color:var(--gold2);font:inherit;font-size:14px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease}
+.btn:hover{border-color:rgba(245,196,106,.62);background:rgba(122,31,61,.30);color:#fff}
+.btn.live{border-color:rgba(245,196,106,.62);background:rgba(122,31,61,.42);color:#ffe6b0}
+.btn.live:hover{background:linear-gradient(180deg,#8f2549,#6d1b36);border-color:var(--gold);color:#fff3cf}
+.btn.off{border-style:dashed;border-color:rgba(185,176,163,.28);color:rgba(185,176,163,.55);cursor:default;background:transparent}
+.btn.primary{background:linear-gradient(180deg,#8f2549,#6d1b36);border-color:rgba(245,196,106,.55);color:#ffe6b0;font-weight:800}
+.btn.primary:hover{background:linear-gradient(180deg,#a3284f,#7c1f3e);border-color:var(--gold);color:#fff3cf}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.backbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 22px;
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.back{background:none;border:0;padding:6px 0;color:var(--gold);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.backbar span{font-size:13px;font-weight:600;color:var(--muted)}
+h2.page{font-size:clamp(23px,5vw,32px);font-weight:900;line-height:1.3;margin:0 0 10px;color:#fff}
+.psub{margin:0 0 26px;font-size:15px;line-height:1.95;color:var(--muted);max-width:62ch}
+.map{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.map:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+.mtitle{margin:0 0 14px;font-size:16px;font-weight:700;line-height:1.45;color:var(--gold2)}
+.frame{position:relative;width:100%;max-width:640px;margin:0 auto;border:1px solid rgba(245,196,106,.3);
+  border-radius:16px;overflow:hidden;background:#0a1526;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.frame img{display:block;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:#0b1730;border:2px solid var(--gold);color:var(--gold2);
+  font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.fields{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+.field{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:6px 10px}
+.fnum{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  background:rgba(245,196,106,.14);border:1px solid rgba(245,196,106,.4);color:var(--gold);font-size:13px;font-weight:800}
+.fin{width:100%;min-height:46px;padding:0 14px;border:1px solid rgba(245,196,106,.25);border-radius:12px;
+  background:rgba(8,20,40,.85);color:var(--cream);font:inherit;font-size:16px;font-weight:500}
+.fin::placeholder{color:rgba(185,176,163,.7)}
+.fin:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.field.ok .fin{border-color:#43c08a;background:rgba(67,192,138,.10)}
+.field.no .fin{border-color:#e2685a;background:rgba(226,104,90,.10)}
+.mark{grid-column:2;font-size:13px;font-weight:700}
+.field.ok .mark{color:#6fd8a4}
+.field.no .mark{color:#f09084}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.bar .btn{width:auto;padding:0 24px}
+.score{padding:9px 16px;border-radius:999px;background:rgba(245,196,106,.14);border:1px solid rgba(245,196,106,.35);
+  color:var(--gold2);font-size:14px;font-weight:700}
+.score.full{background:rgba(67,192,138,.16);border-color:rgba(67,192,138,.5);color:#8ee3b6}
+.verdict{margin:12px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
+.qbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:0 0 8px;padding:12px 16px;
+  border-radius:14px;background:rgba(245,196,106,.08);border:1px solid var(--line);color:var(--gold2);font-size:14px;font-weight:700}
+.qbar b{color:#fff}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.qt{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;font-size:16px;font-weight:700;line-height:1.75;color:#fff}
+.qn{flex:0 0 28px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:2px;
+  border-radius:50%;background:linear-gradient(180deg,#f7d089,#e0a33c);color:#0b1730;font-size:13px;font-weight:800}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.opt{width:100%;min-height:48px;padding:10px 16px;border:1px solid rgba(245,196,106,.22);border-radius:12px;
+  background:rgba(255,255,255,.03);color:var(--cream);font:inherit;font-size:15px;font-weight:500;line-height:1.6;
+  text-align:start;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.opt:hover{border-color:var(--gold);background:rgba(245,196,106,.10)}
+.opt.right{border-color:#43c08a;background:rgba(67,192,138,.14);color:#c8f4dc;font-weight:700}
+.opt.wrong{border-color:#e2685a;background:rgba(226,104,90,.12);color:#ffd7d1}
+.fb{margin:10px 0 0;font-size:14px;font-weight:700}
+.fb.ok{color:#8ee3b6}
+.fb.no{color:#f09084}
+.why{margin:8px 0 0;font-size:14px;font-weight:500;line-height:1.9;color:var(--muted)}
+.closing{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:rgba(185,176,163,.75)}
+p{font-size:16px;line-height:1.9;color:var(--muted)}
+@media(min-width:768px){
+ .card{padding:36px}
+ .hero{padding:56px 36px 50px;margin-bottom:34px}
+ .logo{width:122px;height:122px}
+ .stages{grid-template-columns:repeat(2,1fr)}
+ .sbody{grid-template-columns:150px 1fr;gap:16px}
+ .pin{width:28px;height:28px;font-size:13px}
+ .fields{grid-template-columns:1fr 1fr;gap:12px 20px}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .opt{min-height:56px}
+ .btn{min-height:46px}
+}
+
+
+/* ---- sidebar ---- */
+.sbToggle{display:none;position:fixed;top:14px;inset-inline-start:14px;z-index:60;font-family:inherit;
+  font-size:14px;font-weight:700;color:#fde3b2;background:rgba(8,21,46,.92);border:1px solid rgba(245,196,106,.45);
+  border-radius:12px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.sb{position:fixed;top:0;inset-inline-start:0;width:250px;height:100vh;z-index:55;overflow-y:auto;
+  background:linear-gradient(180deg,#071228,#050b1a 70%,#03060f);border-inline-end:1px solid rgba(245,196,106,.22);
+  padding:22px 16px 26px}
+.sbBrand{display:flex;align-items:center;gap:10px;padding:0 6px 18px;border-bottom:1px solid rgba(245,196,106,.16)}
+.sbBrand img{width:38px;height:38px;border-radius:10px;background:#f6efe2}
+.sbBrand span{font-size:17px;font-weight:900;color:#f5c46a}
+.sbNav{display:flex;flex-direction:column;gap:4px;margin:16px 0 0}
+.sbNav a{display:block;padding:11px 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:#e7dcc8;
+  text-decoration:none;border:1px solid transparent}
+.sbNav a:hover,.sbNav a.on{background:rgba(245,196,106,.10);border-color:rgba(245,196,106,.28);color:#fff}
+.sbBack{display:block;margin-top:18px;padding:11px 12px;border-radius:12px;font-size:13.5px;font-weight:700;
+  color:#fde3b2;text-decoration:none;border:1px solid rgba(245,196,106,.30);text-align:center}
+.sci{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.sciBtn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:12px;
+  font-size:14px;font-weight:700;text-decoration:none;color:#111;background:#ffd21e;
+  border:1px solid #ffd21e;box-shadow:0 6px 18px rgba(255,210,30,.18)}
+.sciBtn:hover{background:#ffe066}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.pickBtn{width:auto;min-width:200px;padding:0 20px}
+@media(min-width:900px){
+  body{padding-inline-start:250px}
+  .sbToggle{display:none}
+  .sb{transform:none}
+}
+@media(max-width:899px){
+  .sbToggle{display:inline-flex}
+  .sb{transform:translateX(110%);transition:transform .2s ease;box-shadow:0 0 60px rgba(0,0,0,.6);padding-top:66px}
+  .sb.open{transform:none}
+  .card{padding-top:64px}
+}
+</style>
+</head>
+<body>
+
+<button class="sbToggle" id="sbToggle" type="button" aria-controls="sb" aria-expanded="false">☰ القائمة</button>
+<aside class="sb" id="sb">
+  <div class="sbBrand"><img src="logo.png" alt="شعار الزمكان"><span>الزمكان</span></div>
+  <nav class="sbNav">
+    <a href="#" data-sb="home">المراحل الدراسية</a>
+    <a href="#" data-sb="models">المذكرات</a>
+    <a href="#" data-sb="research">الأبحاث</a>
+    <a href="#" data-sb="games">الألعاب</a>
+    <a href="#" data-sb="maps">الخرائط</a>
+    <a href="#" data-sb="coloring">كراسة التلوين والاستيكرات</a>
+    <a href="#" data-sb="contact">تواصل</a>
+  </nav>
+  <a class="sbBack" href="index.html">→ كل المنصات</a>
+</aside>
+<div class="card">
+  <section class="hero">
+    <img class="logo" src="logo.png" alt="شعار الزمكان">
+    <h1 class="title">الزمكان</h1>
+    <p class="tag">شرح ومراجعة <span class="kw">دراسات اجتماعية</span> للابتدائي والإعدادي</p>
+    <div class="cta"><a class="btn primary" href="https://wa.me/201287479146" target="_blank" rel="noreferrer">كلمني على واتساب</a></div>
+  </section>
+
+  <nav class="nav"><a href="#stages">الصفوف</a><a href="#contact">تواصل</a></nav>
+
+  <main id="home">
+    <div class="glabel">الصفوف</div>
+    <h2 class="ghead">اختار <span class="kw">صفك</span></h2>
+    <div class="stages" id="stages"></div>
+
+    <div class="glabel">العلوم</div>
+    <h2 class="ghead">مادة العلوم على <span class="kw">Volt</span></h2>
+    <p class="psub">شرح وأسئلة العلوم بعلامة Volt.</p>
+    <div class="sci">
+      <a class="sciBtn" href="volt.html#equations">المعادلات</a>
+      <a class="sciBtn" href="volt.html#experiments">التجارب</a>
+      <a class="sciBtn" href="volt.html#ideas">أفكار</a>
+    </div>
+
+    <div class="glabel" id="contact">تواصل</div>
+    <h2 class="ghead">كلمني على <span class="kw">واتساب</span></h2>
+    <p>على واتساب، أي وقت. ابعت سؤالك وأنا برد عليك.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://wa.me/201287479146" target="_blank" rel="noreferrer">كلمني على واتساب</a>
+      <a class="btn" href="https://www.facebook.com/thespacetimeeg" target="_blank" rel="noreferrer">صفحة الفيسبوك</a>
+    </div>
+  </main>
+
+  <main id="maps" hidden></main>
+  <main id="games" hidden></main>
+
+  <p class="closing">المحتوى من <span class="kw">الكتاب المدرسي</span>.</p>
+</div>
+
+<script>
+const MINISTRY = 'https://studentbooks.moe.gov.eg';
+const STORE = 'https://thespacetime.basata.shop';
+// الأبحاث: لحد ما تترفع على بساطة الزرار بيودي على واتساب، وبعد كده غيّر الرابط لصفحة المنتج زي المذكرات.
+const RESEARCH_URL = 'https://wa.me/201287479146';
+const COLORING_URL = 'https://wa.me/201287479146';
+
+const STAGES = [
+  {id:'p4', name:'الصف الرابع الابتدائي', cover:'models-p4.jpg', models:STORE+'/p/p4-models-t1', ready:true, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Social_studies_prim4_t1.pdf'},
+  {id:'p5', name:'الصف الخامس الابتدائي', cover:'models-p5.jpg', models:STORE+'/p/p5-models-t1', ready:false, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Social_studies_prim5_t1.pdf'},
+  {id:'p6', name:'الصف السادس الابتدائي', cover:'models-p6.jpg', models:STORE+'/p/p6-models-t1', ready:false, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Social_Studies_Primary6_T1.pdf'},
+  {id:'prep1', name:'الصف الأول الإعدادي', cover:'models-prep1.jpg', models:STORE+'/p/prep1-models-t1', ready:false, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Social_Studies_Prep1_T1.pdf'},
+  {id:'prep2', name:'الصف الثاني الإعدادي', cover:'models-prep2.jpg', models:STORE+'/p/prep2-models-t1', ready:false, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf'},
+  {id:'prep3', name:'الصف الثالث الإعدادي', cover:'models-prep3.jpg', models:STORE+'/p/prep3-models-t1', ready:false, book:'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Social_studies_prep3_t1.pdf'},
+];
+
+const MAPS = {
+  p4: [
+    {title:'خريطة ١: مصر وجيرانها', img:'map-p4-a.jpg', ratio:'1201 / 982', alt:'خريطة مصر من كتاب الوزارة عليها أرقام على الأماكن',
+     points:[
+      {n:1,x:22.98,y:5.6,name:'البحر المتوسط',accept:['البحر المتوسط','البحر الابيض المتوسط','المتوسط']},
+      {n:2,x:82.51,y:56.52,name:'البحر الأحمر',accept:['البحر الأحمر','البحر الاحمر','الأحمر']},
+      {n:3,x:36.72,y:17.82,name:'الدلتا',accept:['الدلتا','دلتا النيل','دلتا نهر النيل','الوجه البحري']},
+      {n:4,x:73.77,y:23.93,name:'شبه جزيرة سيناء',accept:['شبه جزيرة سيناء','سيناء','شبة جزيرة سيناء']},
+      {n:5,x:24.23,y:40.73,name:'الصحراء الغربية',accept:['الصحراء الغربية','الصحراء الغربيه']},
+      {n:6,x:62.53,y:61.1,name:'الصحراء الشرقية',accept:['الصحراء الشرقية','الصحراء الشرقيه']}
+     ]},
+    {title:'خريطة ٢: أشكال سطح الأرض', img:'map-p4-b.jpg', ratio:'816 / 840', alt:'خريطة مستويات الارتفاع في مصر من كتاب الوزارة عليها أرقام على الأماكن',
+     points:[
+      {n:1,x:24.51,y:4.76,name:'البحر المتوسط',accept:['البحر المتوسط','البحر الابيض المتوسط','المتوسط']},
+      {n:2,x:56.37,y:17.86,name:'الدلتا',accept:['الدلتا','دلتا النيل','دلتا نهر النيل','الوجه البحري']},
+      {n:3,x:28.19,y:28.57,name:'منخفض القطارة',accept:['منخفض القطارة','منخفض القطاره','القطارة','القطاره']},
+      {n:4,x:91.3,y:38.33,name:'جبل سانت كاترين',accept:['جبل سانت كاترين','سانت كاترين','جبل سانت كاثرين','سانت كاثرين']},
+      {n:5,x:71.69,y:86.67,name:'بحيرة ناصر',accept:['بحيرة ناصر','بحيره ناصر','ناصر']}
+     ]}
+  ]
+,
+  p5: [
+    {title:'خريطة ١: توزيع بعض المعادن ومصادر الطاقة في مصر', img:'map-p5-a.jpg', ratio:'1760 / 1655',
+     alt:'خريطة توزيع المعادن ومصادر الطاقة في مصر من كتاب الوزارة وعليها أرقام',
+     prompt:'كل رقم واقف جنب رمز على الخريطة. اكتب نوع المعدن أو مصدر الطاقة اللي الرمز بيدل عليه، والرموز مشروحة في مفتاح الخريطة تحت.',
+     ph:'معدن أو مصدر طاقة',
+     points:[
+      {n:1,x:71.61,y:13.91,name:'غاز طبيعي',accept:['غاز طبيعي','غاز طبيعى','الغاز الطبيعي','غاز']},
+      {n:2,x:71.14,y:25.94,name:'فحم',accept:['فحم','الفحم','فحم حجري','فحم حجرى']},
+      {n:3,x:70.19,y:36.66,name:'منجنيز',accept:['منجنيز','منجنيز','المنجنيز','منغنيز']},
+      {n:4,x:43.02,y:57.52,name:'فوسفات',accept:['فوسفات','الفوسفات']},
+      {n:5,x:37.65,y:28.94,name:'حديد',accept:['حديد','الحديد','خام الحديد']},
+      {n:6,x:80.1,y:60.52,name:'ذهب',accept:['ذهب','الذهب']},
+      {n:7,x:62.18,y:6.19,name:'محطة طاقة الرياح',accept:['محطة طاقة الرياح','طاقة الرياح','الرياح','محطة رياح','طاقة رياح']}
+     ]}
+  ]
+};
+
+const QUIZ = {
+  p4: [
+   {q:'عدد قارات العالم', options:['خمس قارات','ست قارات','سبع قارات'], correct:2, why:'الكتاب بيقول إن قارات العالم سبع، وأكبرها آسيا وأصغرها أستراليا.'},
+   {q:'أكبر قارات العالم مساحةً', options:['قارة آسيا','قارة إفريقيا','قارة أوروبا'], correct:0, why:'آسيا هي أكبر القارات مساحة، وده اللي بيفسّر كثافة سكانها وتنوع مناخها.'},
+   {q:'عدد محيطات العالم', options:['ثلاثة محيطات','خمسة محيطات','سبعة محيطات'], correct:1, why:'المحيطات خمسة، وأكبرها الهادي وأصغرها المتجمد الشمالي.'},
+   {q:'أكبر محيطات العالم مساحةً', options:['المحيط الأطلنطي','المحيط الهندي','المحيط الهادي'], correct:2, why:'الهادي أكبر المحيطات، وبيغطي حوالي ثلث سطح الأرض.'},
+   {q:'أصغر محيطات العالم مساحةً', options:['المحيط المتجمد الشمالي','المحيط الهندي','المحيط الهادي'], correct:0, why:'المتجمد الشمالي أصغر المحيطات، وموقعه حول القطب الشمالي.'},
+   {q:'تقع مصر في الركن الشمالي الشرقي من قارة', options:['آسيا','إفريقيا','أوروبا'], correct:1, why:'مصر في الركن الشمالي الشرقي من إفريقيا، وده اللي خلّى موقعها جسر بين قارات العالم القديم.'},
+   {q:'يحد مصر من الغرب دولة', options:['السودان','ليبيا','فلسطين'], correct:1, why:'الحدود الدولية: ليبيا غربًا، السودان جنوبًا، فلسطين شمال شرق، والبحر الأحمر وخليج العقبة شرقًا.'},
+   {q:'يحد مصر من الشمال', options:['البحر الأحمر','البحر المتوسط','خليج العقبة'], correct:1, why:'البحر المتوسط شمال مصر، وبيطل عليه ساحل الدلتا.'},
+   {q:'أعلى قمة جبلية في مصر هي', options:['جبل سانت كاترين','هضبة الجلف الكبير','تلال المقطم'], correct:0, why:'جبل سانت كاترين في جنوب سيناء هو أعلى قمة في مصر.'},
+   {q:'تقع هضبة الجلف الكبير في', options:['شمال سيناء','جنوب غرب مصر','الدلتا'], correct:1, why:'الجلف الكبير هضبة في جنوب غرب مصر داخل الصحراء الغربية.'}
+  ]
+};
+QUIZ.p4 = QUIZ.p4.concat([
+{
+"q": "الشمس بتشرق من جهة…",
+"options": [
+"الشرق",
+"الغرب",
+"الشمال"
+],
+"correct": 0,
+"why": "الشمس بتشرق من الشرق وتغرب في الغرب، وعشان كده نقدر نعرف الاتجاهات من غير أي أداة."
+},
+{
+"q": "لو المسجد بيقع بين الشمال والشرق، نقول إنه في اتجاه…",
+"options": [
+"شمال شرق",
+"شمال غرب",
+"جنوب غرب"
+],
+"correct": 0,
+"why": "الاتجاهات الأصلية أربعة (شمال، جنوب، شرق، غرب)، والفرعية بينهم زي شمال شرق وشمال غرب وجنوب شرق وجنوب غرب."
+},
+{
+"q": "أسهل طريقة توصف بيها تفاصيل مكان زي البيت…",
+"options": [
+"توصفه بالكلام بس",
+"تصوّره من بعيد",
+"ترسم مخطط مصغر ليه كأنك شايفه من فوق"
+],
+"correct": 2,
+"why": "المخطط بيوضح تفاصيل المكان أوضح من الوصف بالكلمات، وده اللي بيمهد لفكرة الخريطة."
+},
+{
+"q": "الأداة اللي بنحدد بيها الاتجاهات بدقة، وليها كمان تطبيق رقمي على الموبايل، هي…",
+"options": [
+"البوصلة",
+"الترمومتر",
+"المسطرة"
+],
+"correct": 0,
+"why": "البوصلة بتحدد الاتجاهات، وفي منها تطبيق رقمي على التليفون، والشمس كمان من أدوات تحديد الاتجاه."
+},
+{
+"q": "الخريطة هي…",
+"options": [
+"قائمة بأسماء المدن",
+"رسم مصغر لسطح الأرض أو جزء منه برموز وألوان ومقياس رسم",
+"صورة فوتوغرافية للمكان"
+],
+"correct": 1,
+"why": "التعريف ده هو اللي بيفرق الخريطة عن الصورة وعن المخطط البسيط: رموز وألوان ومقياس رسم."
+},
+{
+"q": "من عناصر الخريطة الأساسية…",
+"options": [
+"عدد السكان بس",
+"وردة البوصلة ومفتاح الخريطة ومقياس الرسم",
+"اسم الرسام وتاريخ الميلاد"
+],
+"correct": 1,
+"why": "وردة البوصلة بتحدد الاتجاهات، والمفتاح بيفسّر الرموز والألوان، ومقياس الرسم بيحوّل المسافة على الورق لمسافة حقيقية."
+},
+{
+"q": "لو مقياس الرسم على خريطة إن ١ سم = ١٠ كم، والمسافة بين مدينتين على الخريطة ٣ سم، تبقى المسافة الحقيقية…",
+"options": [
+"١٣ كم",
+"٣٠ كم",
+"٣ كم"
+],
+"correct": 1,
+"why": "كل سنتيمتر بيساوي ١٠ كم في الواقع، يبقى ٣ سم × ١٠ = ٣٠ كم. ودي فايدة مقياس الرسم."
+},
+{
+"q": "اللون الأزرق على الخريطة بيدل عادة على…",
+"options": [
+"الطرق",
+"المسطحات المائية",
+"الجبال"
+],
+"correct": 1,
+"why": "الألوان على الخريطة ليها مدلول، والمفتاح هو اللي بيفسّرها: الأزرق للمياه، والبني للجبال والمرتفعات."
+},
+{
+"q": "المصريون القدماء رسموا خرائطهم على…",
+"options": [
+"شاشات الكمبيوتر",
+"ورق البردي وجدران المعابد",
+"ألواح معدنية مستوردة"
+],
+"correct": 1,
+"why": "رسموا مسار نهر النيل ومواقع المناجم على البردي وعلى جدران المعابد، ودي بداية علم رسم الخرائط."
+},
+{
+"q": "العالم العربي اللي رسم خريطة للعالم واشتهر في رسم الخرائط هو…",
+"options": [
+"جمال حمدان",
+"ابن بطوطة",
+"الإدريسي"
+],
+"correct": 2,
+"why": "الإدريسي من أشهر العلماء العرب في رسم الخرائط، ورسم خريطة للعالم."
+},
+{
+"q": "نظام تحديد المواقع العالمي (GPS) بيعتمد على…",
+"options": [
+"خرائط الورق",
+"البوصلة المغناطيسية بس",
+"الأقمار الصناعية"
+],
+"correct": 2,
+"why": "GPS نظام حديث بيعتمد على أقمار صناعية بتحدد المواقع والاتجاهات بدقة، وده تطور كبير عن الخرائط الورقية."
+},
+{
+"q": "الفرق الأساسي بين الصورة الجوية والصورة الفضائية إن الصورة الفضائية…",
+"options": [
+"بتتصور من قمر صناعي وبتغطي مساحات أوسع",
+"مش بتوضح تفاصيل",
+"بتتصور من طيارة"
+],
+"correct": 0,
+"why": "الجوية بتتصور من طيارة أو منطاد وبتوضح تفاصيل منطقة صغيرة، أما الفضائية فمن قمر صناعي وبتغطي مساحات واسعة."
+},
+{
+"q": "المصادر الأولية هي اللي…",
+"options": [
+"بتتناقل على السوشيال ميديا",
+"اتكتبت بعد الحدث بسنين طويلة",
+"اتسجلت في زمن وقوع الحدث نفسه"
+],
+"correct": 2,
+"why": "المصادر الأولية زي الآثار والنقوش والبرديات وكتابات المؤرخين اللي عاصروا الحدث، وبتتميز بالدقة."
+},
+{
+"q": "البرديات والنقوش الأثرية تعتبر من المصادر…",
+"options": [
+"الأولية",
+"الثانوية",
+"غير الموثوقة"
+],
+"correct": 0,
+"why": "دي مصادر اتسجلت في زمن الحدث نفسه، فبتعتبر أولية. أما الكتب المدرسية والمراجع الحديثة فمصادر ثانوية."
+},
+{
+"q": "الحقيقة تختلف عن الشائعة في إن الحقيقة…",
+"options": [
+"يمكن التحقق منها من مصادر موثوقة",
+"محدش بيعرف مصدرها",
+"بتنتشر بسرعة أكتر"
+],
+"correct": 0,
+"why": "الحقيقة قابلة للتحقق، والشائعة معلومة مش مؤكدة بتنتشر بسرعة، وواجبنا نتأكد قبل ما ننشر أي خبر."
+},
+{
+"q": "ليه لازم نجمع المعلومة من أكتر من مصدر موثوق؟",
+"options": [
+"عشان نتأكد من صحتها ونبعد عن الأخبار الزائفة",
+"عشان نكتب موضوع طويل",
+"عشان نطوّل البحث"
+],
+"correct": 0,
+"why": "تعدد المصادر الموثوقة بيقلل احتمال الغلط والتضليل، وده دور مهم في مواجهة الأخبار الزائفة."
+},
+{
+"q": "الفرق الأساسي بين المدينة والقرية إن المدينة…",
+"options": [
+"بتتركز فيها الخدمات والصناعة والتجارة",
+"مفيهاش أحياء",
+"بتتركز فيها الزراعة بس"
+],
+"correct": 0,
+"why": "المدينة تجمع سكني فيه خدمات وصناعة وتجارة وبتتكون من أحياء، أما القرية فبتتركز فيها الزراعة وتربية الحيوانات."
+},
+{
+"q": "العلاقة بين المدينة والقرية إن…",
+"options": [
+"القرية مش محتاجة المدينة",
+"المدينة مش محتاجة القرية",
+"كل واحدة بتستفيد من التانية"
+],
+"correct": 2,
+"why": "المدينة بتاخد المنتجات الزراعية من القرية، والقرية بتاخد الخدمات والمنتجات الصناعية من المدينة."
+},
+{
+"q": "مدينة الغردقة وشرم الشيخ تعتبر من المدن…",
+"options": [
+"اللي على ضفاف النيل",
+"الساحلية",
+"الصحراوية"
+],
+"correct": 1,
+"why": "المدن الساحلية على البحر زي الإسكندرية وبورسعيد والغردقة وشرم الشيخ، والصحراوية زي الخارجة، واللي على النيل زي القاهرة وأسوان."
+},
+{
+"q": "زمان كانت المدن والقرى المصرية…",
+"options": [
+"زي ما هي دلوقتي بالظبط",
+"من غير مساكن خالص",
+"منازل بسيطة وطرق غير ممهدة ومواصلات محدودة"
+],
+"correct": 2,
+"why": "مع الزمن اتبنت مباني حديثة واتمهدت الطرق واتوسّعت، وتنوعت المواصلات وبقت أسهل وأريح."
+},
+{
+"q": "مبادرة (حياة كريمة) بتستهدف…",
+"options": [
+"تطوير الريف المصري وتحسين حياة الناس فيه",
+"توسيع الطرق الدائرية",
+"بناء مدن في الصحرا بس"
+],
+"correct": 0,
+"why": "حياة كريمة من أهم جهود الدولة لتطوير القرى وتحسين الخدمات فيها، ومعاها مشروعات زي تحسين محطات مياه الشرب وشبكات الكهرباء والصرف."
+},
+{
+"q": "إنشاء مدن جديدة في المناطق الصحراوية بيهدف أساسًا لـ…",
+"options": [
+"توسيع الصحاري",
+"تقليل الازدحام",
+"زيادة المساحة الزراعية بس"
+],
+"correct": 1,
+"why": "المدن الجديدة بتخفف الضغط والازدحام عن المدن القديمة وبتفتح مجالات سكن وشغل جديدة."
+},
+{
+"q": "الأماكن الخدمية هي…",
+"options": [
+"أراضي زراعية",
+"منشآت بتقدم خدمات متنوعة للناس",
+"أماكن سكن بس"
+],
+"correct": 1,
+"why": "زي المدارس والمستشفيات وأقسام الشرطة والمحاكم ومكاتب البريد، وكلها لتسهيل حياة الناس وتلبية احتياجاتهم."
+},
+{
+"q": "المستشفى بيقدم خدمة…",
+"options": [
+"تجارية",
+"صحية",
+"تعليمية"
+],
+"correct": 1,
+"why": "المدرسة تعليمية، والمستشفى صحية، وقسم الشرطة أمنية، والسوق تجارية. كل مكان ليه نوع الخدمة اللي بيقدمه."
+},
+{
+"q": "واجبك كمواطن تجاه الأماكن الخدمية إنك…",
+"options": [
+"تحافظ عليها ومتأذيهاش",
+"تبوّظها لو مش عاجبتك",
+"تستخدمها من غير ترتيب"
+],
+"correct": 0,
+"why": "المحافظة على الأماكن الخدمية مسؤولية المواطن، لأنها بتخدم كل الناس وبتموّل من فلوس الدولة."
+},
+{
+"q": "مدينة (أخيتاتون) اللي شيدها الملك إخناتون موجودة حاليًا في…",
+"options": [
+"تل العمارنة بالمنيا",
+"الإسكندرية",
+"سقارة بالجيزة"
+],
+"correct": 0,
+"why": "أخيتاتون اتبنت على الضفة الشرقية للنيل، ومكانها دلوقتي تل العمارنة بالمنيا، وفيها مناطق سكنية ودينية ومراكز حكم."
+},
+{
+"q": "التخطيط لبناء المدن معناه…",
+"options": [
+"رسم خريطة للمدينة بعد ما تخلص",
+"التفكير المسبق لتنظيم استخدام الأرض وتحسين حياة السكان",
+"بناء أكبر عدد من المباني بسرعة"
+],
+"correct": 1,
+"why": "التخطيط بيسبق البناء، وهدفه تنظيم الأرض وتوفير المرافق وحل مشاكل الازدحام والتلوث."
+},
+{
+"q": "من أهم نتايج التخطيط الجيد للمدن…",
+"options": [
+"زيادة الازدحام",
+"قلة الخدمات",
+"توفير المرافق والخدمات وحل مشاكل الازدحام والتلوث"
+],
+"correct": 2,
+"why": "التخطيط الجيد بيوفر مرافق وخدمات للسكان، وبيحل مشاكل الازدحام والتلوث، وبيخلي المدينة منظمة وأجمل."
+},
+{
+"q": "أكبر محافظات مصر مساحةً هي…",
+"options": [
+"دمياط",
+"القاهرة",
+"الوادي الجديد"
+],
+"correct": 2,
+"why": "الوادي الجديد أكبر محافظة مساحة، ودمياط أصغر محافظة، والفرق بينهم كبير جدًا في المساحة."
+},
+{
+"q": "محافظات الوجه البحري بتقع…",
+"options": [
+"في شمال مصر",
+"على الحدود الصحراوية",
+"في جنوب مصر"
+],
+"correct": 0,
+"why": "محافظات الوجه البحري في الشمال زي القاهرة والإسكندرية والشرقية، والوجه القبلي في الجنوب زي الجيزة والفيوم وأسوان، والحدود الصحراوية زي سيناء والبحر الأحمر ومطروح."
+},
+{
+"q": "ليه اتقسمت مصر لمحافظات؟",
+"options": [
+"عشان تقليل عدد السكان",
+"عشان كل محافظة تبقى دولة",
+"لتسهيل إدارة البلاد وتنظيم شؤونها"
+],
+"correct": 2,
+"why": "مساحة مصر واسعة، فالتقسيم الإداري بيسهّل إدارة كل منطقة وتنظيم الخدمات فيها."
+},
+{
+"q": "بيتسمى كوكب الأرض بالكوكب المائي لأن…",
+"options": [
+"اليابس أكبر من المياه",
+"كله مياه",
+"مساحة المياه فيه أكبر من مساحة اليابس"
+],
+"correct": 2,
+"why": "المياه بتغطي حوالي ٧١% من سطح الأرض واليابس ٢٩%، عشان كده اسمه الكوكب المائي."
+},
+{
+"q": "مصر بتطل على بحرين هما…",
+"options": [
+"البحر المتوسط وبحر قزوين",
+"البحر الأسود وبحر قزوين",
+"البحر المتوسط والبحر الأحمر"
+],
+"correct": 2,
+"why": "البحر المتوسط في الشمال والبحر الأحمر في الشرق، وموقع مصر بينهم بيديها أهمية كبيرة في التجارة والنقل."
+},
+{
+"q": "أهمية موقع مصر الجغرافي إنها…",
+"options": [
+"بعيدة عن كل القارات",
+"في أقصى جنوب إفريقيا",
+"ملتقى قارات العالم القديم وبتتحكم في ممر ملاحي عالمي"
+],
+"correct": 2,
+"why": "مصر في الركن الشمالي الشرقي من إفريقيا، وبتوصل بين آسيا وإفريقيا وأوروبا، وقناة السويس ممر ملاحي عالمي."
+},
+{
+"q": "من أشكال التضاريس اللي بتدرسها…",
+"options": [
+"الخرائط والألوان",
+"الجبال والهضاب والسهول والمنخفضات",
+"المدن والقرى"
+],
+"correct": 1,
+"why": "التضاريس هي أشكال سطح الأرض: جبال وهضاب وسهول ومنخفضات ووديان، وكل شكل ليه خصائصه."
+},
+{
+"q": "تنوع التضاريس في مصر أدى لـ…",
+"options": [
+"قلة الموارد",
+"تنوع الأنشطة البشرية زي الزراعة والتعدين والسياحة",
+"توقف الزراعة"
+],
+"correct": 1,
+"why": "السهول والدلتا مناسبة للزراعة، والجبال للتعدين والسياحة، والسواحل للصيد والسياحة، فتنوع التضاريس = تنوع الأنشطة."
+},
+{
+"q": "الموارد الطبيعية هي…",
+"options": [
+"كل ما وهبه الله في الطبيعة دون تدخل من الإنسان",
+"كل ما صنعه الإنسان",
+"المصانع والطرق"
+],
+"correct": 0,
+"why": "زي الماء والهواء والتربة والمعادن، أما الموارد البشرية فهي الإنسان وجهده وعلمه ومهاراته."
+},
+{
+"q": "البترول والغاز الطبيعي بيعتبروا من الموارد…",
+"options": [
+"المتجددة",
+"البشرية",
+"غير المتجددة"
+],
+"correct": 2,
+"why": "الموارد غير المتجددة بتخلص مع الاستخدام زي البترول والغاز والمعادن، أما المتجددة زي الشمس والرياح والماء فبتتجدد باستمرار."
+},
+{
+"q": "هرم زوسر المدرج في سقارة بيعتبر…",
+"options": [
+"آخر بناء في العصر الحديث",
+"قصر ملكي",
+"أول بناء حجري ضخم في التاريخ"
+],
+"correct": 2,
+"why": "هرم زوسر في سقارة أول بناء حجري ضخم في التاريخ، وبيتكون من مصاطب متدرجة، وده اللي بيميزه عن الأهرامات اللي بعده."
+},
+{
+"q": "المعالم التاريخية ثروة قومية لأنها…",
+"options": [
+"مجرد مبانٍ قديمة",
+"بتعلّمنا تاريخ أجدادنا وبتجذب السياحة وبتوفر وظايف",
+"بتأخذ مساحة بس"
+],
+"correct": 1,
+"why": "المعالم بتقوّي انتماءنا للوطن، وبتشهد على إنجازات الأجداد، وبتجذب السوّاح من كل العالم وبتوفر فرص عمل من السياحة."
+}
+]);
+
+Object.assign(QUIZ, {p6: [
+{
+"q": "أكبر الدول العربية مساحةً هي…",
+"options": [
+"مصر",
+"الجزائر",
+"السعودية"
+],
+"correct": 1,
+"why": "الجزائر أكبر الدول العربية مساحة، والبحرين أصغرها، والفرق بينهم بيفسّر تنوع الموارد في الوطن العربي."
+},
+{
+"q": "الموقع الجغرافي معناه موقع الوطن العربي بالنسبة لـ…",
+"options": [
+"الدول المجاورة بس",
+"خطوط الطول ودوائر العرض",
+"اليابس والماء"
+],
+"correct": 2,
+"why": "الموقع الجغرافي = بالنسبة لليابس والماء والحدود الطبيعية، أما الموقع الفلكي = بالنسبة لخطوط الطول ودوائر العرض."
+},
+{
+"q": "من الممرات المائية المهمة في الوطن العربي…",
+"options": [
+"مضيق هرمز وقناة السويس ومضيق جبل طارق",
+"مضيق دوفر",
+"قناة بنما ومضيق ماجلان"
+],
+"correct": 0,
+"why": "دي ممرات مائية بتمثل أهمية إستراتيجية كبيرة للتجارة العالمية، وعشان كده الوطن العربي كان مطمع للمحتلين."
+},
+{
+"q": "الأهمية الدينية للوطن العربي إنه…",
+"options": [
+"مهد الديانات السماوية الثلاث وفيه أماكن مقدسة",
+"أكبر قارة في العالم",
+"أغنى منطقة بالبترول بس"
+],
+"correct": 0,
+"why": "فيه الكعبة المشرفة والمسجد الأقصى وأماكن يقصدها الزائرون من كل العالم، ودي أهمية دينية عالمية."
+},
+{
+"q": "جبال البحر الأحمر نشأت بفعل…",
+"options": [
+"التعرية الهوائية",
+"إرساب الأنهار",
+"حركات انكسارية في القشرة الأرضية"
+],
+"correct": 2,
+"why": "الجبال الانكسارية زي سلاسل جبال البحر الأحمر في مصر والسودان نشأت من حركات انكسارية، ودي من العوامل الباطنية."
+},
+{
+"q": "أكثر مظاهر السطح انتشارًا في الوطن العربي…",
+"options": [
+"الوديان",
+"الهضاب",
+"السهول"
+],
+"correct": 1,
+"why": "الهضاب أكثر مظاهر السطح انتشارًا، وأكبرها هضبة إفريقيا الشمالية اللي بتمتد من البحر الأحمر شرقًا."
+},
+{
+"q": "الواحات هي…",
+"options": [
+"سهول فيضية",
+"أرض منخفضة وسط الصحراء تُزرع بالمياه الجوفية",
+"جبال عالية"
+],
+"correct": 1,
+"why": "زي واحة سيوة في مصر وعين صالح في الجزائر، وزراعتها قايمة على المياه الجوفية عشان كده بيعيش فيها سكان."
+},
+{
+"q": "الأودية الجافة اتكوّنت بفعل…",
+"options": [
+"التعرية المائية",
+"التعرية الهوائية",
+"البراكين"
+],
+"correct": 0,
+"why": "كانت مجاري مياه قديمة وجفت، وبتُستخدم دلوقتي طريقًا للنقل واستخراج المياه الجوفية زي وادي العلاقي في مصر."
+},
+{
+"q": "سهول دجلة والفرات وسهول نهر النيل تعتبر من السهول…",
+"options": [
+"الصحراوية",
+"الفيضية",
+"الساحلية"
+],
+"correct": 1,
+"why": "السهول الفيضية اتكوّنت من إرساب الأنهار للمواد العالقة، وبتتميز بخصوبة التربة وتركز السكان فيها."
+},
+{
+"q": "إقليم البحر المتوسط يمتد في الأجزاء…",
+"options": [
+"الشمالية للوطن العربي",
+"الشرقية بس",
+"الجنوبية"
+],
+"correct": 0,
+"why": "بيتميز بارتفاع الحرارة صيفًا واعتدالها مع سقوط الأمطار شتاءً، وبتنمو فيه الغابات المعتدلة زي الزيتون والأرز."
+},
+{
+"q": "الإقليم المداري بيقع في…",
+"options": [
+"شمال الوطن العربي",
+"وسط الصحراء الكبرى",
+"جنوب الوطن العربي"
+],
+"correct": 2,
+"why": "حار وأمطاره صيفية، وبتنمو فيه الغابات المدارية وأشجار السنط اللي بيُستخرج منها الصمغ العربي."
+},
+{
+"q": "النبات الطبيعي في الوطن العربي بيختلف باختلاف…",
+"options": [
+"كمية المطر",
+"نوع التربة بس",
+"عدد السكان"
+],
+"correct": 0,
+"why": "أعشاب قصيرة في المناطق قليلة المطر، ونباتات شوكية في المناطق نادرة المطر، وده بيدل على العلاقة بين المطر والنبات."
+},
+{
+"q": "المناطق الساحلية أعتدل من المناطق الداخلية لأن…",
+"options": [
+"القرب من المسطحات المائية يعدّل الحرارة",
+"الرياح أقل",
+"السواحل أعلى ارتفاعًا"
+],
+"correct": 0,
+"why": "المسطحات المائية بتعدّل المناخ، والمناطق الداخلية البعيدة عنها شديدة الحرارة صيفًا وشديدة البرودة شتاءً."
+},
+{
+"q": "التصحر معناه…",
+"options": [
+"ارتفاع منسوب المياه",
+"زيادة المساحات الخضراء",
+"تناقص قدرة الأراضي الزراعية على الإنتاج"
+],
+"correct": 2,
+"why": "من أسبابه: قلة الأمطار وقطع الأشجار والرعي الجائر وزحف الكثبان الرملية والتوسع العمراني."
+},
+{
+"q": "من أهم حلول ندرة المياه في الوطن العربي…",
+"options": [
+"الري بالرش والتنقيط وترشيد الاستهلاك",
+"التوسع العمراني",
+"زيادة حرق النفايات"
+],
+"correct": 0,
+"why": "مع ترشيد الاستهلاك وتحسين شبكات المياه والصرف وحملات التوعية، دي أهم الطرق لمواجهة ندرة المياه."
+},
+{
+"q": "حرق النفايات والعواصف الرملية والاعتماد على الطاقة غير المتجددة من أسباب…",
+"options": [
+"التصحر",
+"تلوث الهواء",
+"السيول"
+],
+"correct": 1,
+"why": "والحل: الاعتماد على الطاقة المتجددة وزيادة المساحات الخضراء وتفعيل القوانين."
+},
+{
+"q": "مبادرة زراعة (١٠٠ مليون شجرة) لمواجهة التغير المناخي أطلقتها…",
+"options": [
+"العراق",
+"مصر",
+"المغرب"
+],
+"correct": 1,
+"why": "مصر أطلقت المبادرة لتحسين الهواء وتقليل التلوث وتجميل البيئة، والسعودية ليها مبادرة بزراعة أشجار في الدول العربية وإنشاء مدينة نيوم الخضراء."
+},
+{
+"q": "من الحرف والأنشطة الاقتصادية عند العرب قبل الإسلام…",
+"options": [
+"صناعة السيارات",
+"زراعة القطن",
+"التجارة وصناعة السيوف والأواني الفخارية"
+],
+"correct": 2,
+"why": "برعوا في الصناعات اليدوية والتجارة، وأهل مكة كانوا أعظم مكانة تجارية لأنهم نظموا رحلتي الشتاء والصيف."
+},
+{
+"q": "من العادات الحسنة عند العرب قبل الإسلام…",
+"options": [
+"الكرم والوفاء بالعهد والشجاعة",
+"الأخذ بالثأر",
+"وأد البنات"
+],
+"correct": 0,
+"why": "وأد البنات والأخذ بالثأر وشرب الخمر من العادات السيئة اللي جاء الإسلام لمحاربتها."
+},
+{
+"q": "اشتهر العرب في حياتهم الثقافية بـ…",
+"options": [
+"الشعر والخطابة",
+"المسرح",
+"الرسم والنحت بس"
+],
+"correct": 0,
+"why": "وكانت الأسواق زي سوق عكاظ وذي المجاز مكانًا لتنافس الشعراء والخطباء."
+},
+{
+"q": "كانت شبه الجزيرة العربية قبل الإسلام مهدًا لأنبياء منهم…",
+"options": [
+"هود وصالح وشعيب",
+"يوسف ويعقوب",
+"موسى وعيسى"
+],
+"correct": 0,
+"why": "عرّف أهلها عبادة الله الواحد، لكن مع الوقت ظهرت عبادات غير سماوية زي عبادة الأصنام، فكانوا محتاجين نبي يرشدهم."
+},
+{
+"q": "أول ما فعله النبي ﷺ بعد وصوله المدينة…",
+"options": [
+"حفر الخندق",
+"بناء المسجد",
+"بناء السوق"
+],
+"correct": 1,
+"why": "بناء المسجد كان أول عمل ليكون مركزًا للعبادة، وبعده المؤاخاة بين المهاجرين والأنصار ثم صحيفة المدينة."
+},
+{
+"q": "المهاجرون هم…",
+"options": [
+"المسلمون اللي تركوا ديارهم وأموالهم في مكة وهاجروا للمدينة",
+"تجار قريش",
+"أهل المدينة اللي نصروا المسلمين"
+],
+"correct": 0,
+"why": "أما الأنصار فهم مسلمو المدينة اللي نصروا المهاجرين وشاركوهم أموالهم."
+},
+{
+"q": "اللي اقترح حفر الخندق حول المدينة في غزوة الخندق…",
+"options": [
+"الحباب بن المنذر",
+"سلمان الفارسي",
+"أسامة بن زيد"
+],
+"correct": 1,
+"why": "سلمان الفارسي اقترح الفكرة لمنع قريش وحلفائها من الوصول للمسلمين، ووقتها هبت رياح كشفت الموقف."
+},
+{
+"q": "صحيفة المدينة تُعد…",
+"options": [
+"أول وثيقة سياسية في الإسلام وأول نموذج للتعايش في مجتمع واحد",
+"أول خريطة للمدينة",
+"معاهدة تجارية"
+],
+"correct": 0,
+"why": "نظّمت الحقوق والواجبات بين المسلمين وغير المسلمين، وضمنت حرية العقيدة والدفاع المشترك عن المدينة."
+},
+{
+"q": "أبو بكر الصديق اتولى الخلافة بعد وفاة النبي ﷺ لأنه…",
+"options": [
+"ورّثه النبي ﷺ الخلافة",
+"اختاره المسلمون لإجماع صفاته وصحبته للنبي في الهجرة",
+"كان الأكبر سنًا بس"
+],
+"correct": 1,
+"why": "من أسباب اختياره: أول من آمن من الرجال، صاحب النبي في الهجرة، أنفق ماله في سبيل الله، واختاره النبي للصلاة بالناس في مرضه."
+},
+{
+"q": "من أهم أعمال عثمان بن عفان…",
+"options": [
+"بناء مدينة بغداد",
+"نسخ القرآن الكريم في مصحف واحد وإنشاء أول أسطول بحري إسلامي",
+"سك أول عملة إسلامية"
+],
+"correct": 1,
+"why": "نسخ المصحف وحّد قراءة القرآن في البلدان المفتوحة، والأسطول البحري حمى سواحل مصر والشام من هجمات الروم."
+},
+{
+"q": "الخليفة اللي نقل مقر الخلافة من المدينة إلى الكوفة…",
+"options": [
+"علي بن أبي طالب",
+"أبو بكر الصديق",
+"عمر بن الخطاب"
+],
+"correct": 0,
+"why": "علي بن أبي طالب نقله للكوفة في العراق لتسهيل إدارة شؤون الدولة بعد اتساعها، وكان معروفًا بالعدل والزهد."
+},
+{
+"q": "لُقّب عمر بن الخطاب بـ(الفاروق) بسبب…",
+"options": [
+"كثرة فتوحاته",
+"عدله وتفريقه بين الحق والباطل",
+"قوته في الحرب"
+],
+"correct": 1,
+"why": "العدل أساس القوة، واحترام الناس بيكون بالحق مش بالتمييز، وده اللي خلّى لقبه مرتبط بالعدل."
+},
+{
+"q": "أول خلفاء الدولة الأموية واللي اتخذ دمشق عاصمة…",
+"options": [
+"معاوية بن أبي سفيان",
+"عمر بن عبد العزيز",
+"عبد الملك بن مروان"
+],
+"correct": 0,
+"why": "ومن أعماله: اهتم بالبحرية الإسلامية، أنشأ مدينة القيروان، وأسس ديوان الخاتم لحماية رسائل الدولة من التزوير."
+},
+{
+"q": "الخليفة اللي سك أول عملة إسلامية وعرّب الدواوين…",
+"options": [
+"معاوية بن أبي سفيان",
+"هارون الرشيد",
+"عبد الملك بن مروان"
+],
+"correct": 2,
+"why": "ومن أعماله كمان نقط المصحف لتسهيل القراءة وشيّد مسجد قبة الصخرة في فلسطين."
+},
+{
+"q": "اتلقب عمر بن عبد العزيز بـ(خامس الخلفاء الراشدين) بسبب…",
+"options": [
+"بنائه بغداد",
+"كثرة حروبه",
+"عدله وزهدته وحرصه على مصلحة الأمة"
+],
+"correct": 2,
+"why": "في عهده انتشر العدل لدرجة إن عمال الزكاة لم يجدوا من يستحقها، واهتم بالعلم والعلماء وشيّد المدارس."
+},
+{
+"q": "اللي بنى مدينة بغداد وجعلها عاصمة للدولة العباسية…",
+"options": [
+"أبو جعفر المنصور",
+"المعتصم بالله",
+"أبو العباس عبد الله"
+],
+"correct": 0,
+"why": "أبو جعفر المنصور هو المؤسس الحقيقي للدولة العباسية، أما أبو العباس فنقل العاصمة للأنبار، والمعتصم أنشأ سامراء وفتح عمورية."
+},
+{
+"q": "من أسباب سقوط الدولة العباسية…",
+"options": [
+"الصراع بين الأمراء وسيطرة العناصر غير العربية على نظم الحكم",
+"قلة عدد السكان",
+"انقطاع التجارة"
+],
+"correct": 0,
+"why": "مع ضعف الخلفاء في نهاية العصر العباسي الثاني، سقطت الدولة على يد المغول بعد ما استمرت أكتر من خمسة قرون."
+},
+{
+"q": "من المقومات الطبيعية للزراعة في الوطن العربي…",
+"options": [
+"الأيدي العاملة المدربة",
+"التربة الخصبة وتنوع المناخ وتوافر المياه",
+"رأس المال والأسواق"
+],
+"correct": 1,
+"why": "رأس المال والأيدي العاملة والأسواق والنقل مقومات بشرية، أما التربة والمناخ والمياه فمقومات طبيعية."
+},
+{
+"q": "من المقومات البشرية للزراعة…",
+"options": [
+"تنوع المناخ",
+"رأس المال والأسواق ووسائل النقل",
+"التربة الخصبة"
+],
+"correct": 1,
+"why": "من غير رأس مال وأيدي عاملة مدربة وأسواق ونقل، المحصول ممكن يتلف قبل ما يوصل السوق."
+},
+{
+"q": "من مشكلات الزراعة في الوطن العربي…",
+"options": [
+"كثرة الأيدي العاملة",
+"ندرة المياه والزحف العمراني والتلوث",
+"زيادة الأمطار"
+],
+"correct": 1,
+"why": "مع قلة الأمطار ونقص العمالة المدربة والتغيرات المناخية وضعف الاستثمار الزراعي."
+},
+{
+"q": "مشروع (مستقبل مصر) للزراعة المستدامة بيهدف لـ…",
+"options": [
+"بناء مدن جديدة",
+"استصلاح أكثر من مليون فدان بالري الحديث والطاقة النظيفة",
+"إنشاء موانئ"
+],
+"correct": 1,
+"why": "وهو جزء من مشروع الدلتا الجديدة، وبيساعد في تحقيق الأمن الغذائي وتوفير فرص عمل للشباب."
+},
+{
+"q": "أكثر الدول العربية تربية للأبقار والأغنام والماعز…",
+"options": [
+"مصر",
+"السودان",
+"قطر"
+],
+"correct": 1,
+"why": "بسبب وفرة المراعي الطبيعية فيها، وده بيفسّر انتشار تربية الأغنام عندها."
+},
+{
+"q": "من مشكلات الثروة الحيوانية في الوطن العربي…",
+"options": [
+"نقص الأعلاف وقلة الرعاية البيطرية والإفراط في الرعي",
+"قلة عدد الحيوانات بس",
+"زيادة الأعلاف"
+],
+"correct": 0,
+"why": "والحل: تصنيع أعلاف بأسعار مناسبة وتحسين الرعاية البيطرية وتنظيم الرعي."
+},
+{
+"q": "مصر والسعودية من أكثر الدول العربية إنتاجًا للدواجن بسبب…",
+"options": [
+"وفرة الأعلاف والمزارع الحديثة",
+"قلة السكان",
+"طول السواحل"
+],
+"correct": 0,
+"why": "تربية الدواجن بتعوّض النقص في اللحوم الحمراء، والدولتين عندهم أعلاف ومزارع حديثة."
+},
+{
+"q": "الفرق بين المصايد السمكية والمزارع السمكية إن المزارع…",
+"options": [
+"مصادر طبيعية بيتم الصيد منها مباشرة",
+"بتُربى فيها الأسماك بطريقة حديثة ومنظّمة",
+"بتعتمد على الصيد الجائر"
+],
+"correct": 1,
+"why": "المصايد مصادر طبيعية للصيد المباشر، والمزارع أماكن لتربية الأسماك، ومن مشاكل الثروة السمكية الصيد الجائر وتلوث المياه."
+},
+{
+"q": "من أولى الدول العربية إنتاجًا للحديد…",
+"options": [
+"موريتانيا والجزائر ومصر",
+"قطر والكويت",
+"لبنان والأردن"
+],
+"correct": 0,
+"why": "الحديد بيُستخدم في بناء الكباري وصناعة القطارات والسيارات، والنحاس أولى الدول فيه عُمان والمغرب."
+},
+{
+"q": "الفوسفات اللي بيُستخدم في صناعة الأسمدة الزراعية، من أولى الدول المنتجة له…",
+"options": [
+"العراق والجزائر",
+"السودان وتونس",
+"المغرب ومصر والأردن"
+],
+"correct": 2,
+"why": "أما الكبريت فأولى الدول فيه العراق والجزائر، وبيُستخدم في الأدوية والصناعات الكيميائية."
+},
+{
+"q": "أكثر مصادر الطاقة غير المتجددة تلويثًا للبيئة…",
+"options": [
+"الغاز الطبيعي",
+"الفحم",
+"الطاقة الشمسية"
+],
+"correct": 1,
+"why": "الفحم بيُستخدم في صهر الحديد، ومن أكثر الدول العربية إنتاجًا له المغرب ومصر، وهو الأكثر تلويثًا."
+},
+{
+"q": "طاقة الرياح في الوطن العربي بتُستخدم في توليد الكهرباء، وأكثر الدول إنتاجًا لها…",
+"options": [
+"اليمن والسودان",
+"العراق وسوريا",
+"مصر والمغرب وتونس"
+],
+"correct": 2,
+"why": "عن طريق التوربينات، وهي طاقة نظيفة ومتجددة، زي الطاقة الشمسية اللي مصر والجزائر والسعودية بيعتمدوا عليها."
+},
+{
+"q": "زيارة الأهرامات ومدينة الأقصر وبابل والقيروان تعتبر سياحة…",
+"options": [
+"ثقافية",
+"علاجية",
+"رياضية"
+],
+"correct": 0,
+"why": "السياحة الثقافية زيارة المتاحف والآثار، أما الدينية فللأماكن المقدسة، والعلاجية للمياه المعدنية."
+},
+{
+"q": "عيون موسى والعيون الكبريتية في مصر وعين ماعين في الأردن أماكن سياحة…",
+"options": [
+"ثقافية",
+"علاجية",
+"بيئية"
+],
+"correct": 1,
+"why": "السياحة العلاجية بيعتمد على المياه المعدنية والكبريتية، وبتجذب الناس للاستشفاء."
+},
+{
+"q": "محمية أرز الشوف في لبنان ومحمية علبة في مصر ومحمية ضانا في الأردن أمثلة على سياحة…",
+"options": [
+"رياضية",
+"دينية",
+"بيئية"
+],
+"correct": 2,
+"why": "السياحة البيئية هي زيارة المحميات الطبيعية للاستمتاع بالبيئة من غير الإضرار بيها."
+},
+{
+"q": "من جهود الدول العربية لتنمية السياحة…",
+"options": [
+"إغلاق المطارات",
+"منع المهرجانات",
+"توفير الأمن وتدريب العاملين وتطوير الأماكن السياحية"
+],
+"correct": 2,
+"why": "مع إنشاء مطارات وفنادق حديثة وتنظيم فعاليات، وكل ده بيجذب سياح أكتر وبيوفر فرص عمل."
+}
+]});
+
+Object.assign(QUIZ, {p5: [
+{
+"q": "الموقع الفلكي لمصر هو موقعها بالنسبة لـ…",
+"options": [
+"خطوط الطول ودوائر العرض",
+"البحار والصحاري",
+"الدول اللي حواليها"
+],
+"correct": 0,
+"why": "الموقع الفلكي بيتحدد بشبكة الإحداثيات: خطوط الطول ودوائر العرض، وهي اللي بتحدد المكان بدقة على سطح الأرض."
+},
+{
+"q": "عدد خطوط الطول ٣٦٠ خط، وعدد دوائر العرض ١٨٠ دائرة. اللي تستنتجه من كده إن…",
+"options": [
+"خطوط الطول ضعف دوائر العرض",
+"العددين متساويين",
+"دوائر العرض أكتر من خطوط الطول"
+],
+"correct": 0,
+"why": "٣٦٠ = ١٨٠ × ٢، يعني خطوط الطول ضعف دوائر العرض، وده الفرق اللي بيميّز شبكة الإحداثيات."
+},
+{
+"q": "كل ١٥ خط طول بيفرقوا ساعة في التوقيت. لو مدينة على خط ٤٥ شرق جرينتش وجرينتش الساعة ١٢ الضهر، تبقى الساعة عندها…",
+"options": [
+"٣ العصر",
+"١٢ الضهر",
+"٩ الصبح"
+],
+"correct": 0,
+"why": "٤٥ ÷ ١٥ = ٣ ساعات، والمدن الشرق بتسبق المدن الغربية، يبقى ١٢ + ٣ = ٣ العصر."
+},
+{
+"q": "أهم فرق بين خطوط الطول ودوائر العرض إن دوائر العرض…",
+"options": [
+"رأسية ومتساوية الطول",
+"أفقية وغير متساوية الطول",
+"بتوصل بين القطبين"
+],
+"correct": 1,
+"why": "دوائر العرض أفقية وطولها مش واحد وأطولها دائرة الاستواء، أما خطوط الطول فأنصاف دوائر رأسية بتوصل بين القطبين."
+},
+{
+"q": "مصر بتقع بالنسبة لدائرة الاستواء وخط جرينتش في…",
+"options": [
+"النصف الشمالي الغربي",
+"النصف الجنوبي الشرقي",
+"النصف الشمالي الشرقي"
+],
+"correct": 2,
+"why": "مصر شمال دائرة الاستواء وشرق جرينتش، وده بيفسّر مناخها المعتدل وسبقها في التوقيت للدول الغربية."
+},
+{
+"q": "أصغر أقسام سطح مصر مساحةً هو…",
+"options": [
+"الصحراء الغربية",
+"وادي النيل والدلتا ومنخفض الفيوم",
+"شبه جزيرة سيناء"
+],
+"correct": 1,
+"why": "الوادي والدلتا ومنخفض الفيوم أصغر الأقسام الأربعة، ومع كده هي أكترها سكان وزراعة."
+},
+{
+"q": "أكبر الوحدات التضاريسية في مصر مساحةً هي الصحراء…",
+"options": [
+"الشرقية",
+"سيناء",
+"الغربية"
+],
+"correct": 2,
+"why": "الصحراء الغربية أكبر الوحدات التضاريسية، وبيغلب عليها المظهر الهضبي زي هضبة الجلف الكبير."
+},
+{
+"q": "صحراء بتغلب عليها الجبال والهضاب وفيها الذهب وحقول البترول والغاز الطبيعي، هي الصحراء…",
+"options": [
+"الدلتا",
+"الغربية",
+"الشرقية"
+],
+"correct": 2,
+"why": "دي أوصاف الصحراء الشرقية: جبال البحر الأحمر وهضبة المعازة وأودية جافة زي وادي قنا، وغنية بالمعادن."
+},
+{
+"q": "هضبة التيه بتقع في…",
+"options": [
+"شمال سيناء",
+"جنوب سيناء",
+"وسط سيناء"
+],
+"correct": 2,
+"why": "سيناء: الجنوب جبال وعرة زي سانت كاترين وموسى، الوسط هضاب زي هضبة التيه، والشمال سهول ساحلية وجبل الحلال."
+},
+{
+"q": "الكثبان الرملية في الصحراء الغربية اتكوّنت بفعل…",
+"options": [
+"التعرية المائية",
+"التعرية بفعل الرياح",
+"الانكسارات"
+],
+"correct": 1,
+"why": "الرياح شكّلت الكثبان الرملية زي بحر الرمال العظيم، أما المياه فشكّلت وادي النيل والأودية الجافة."
+},
+{
+"q": "وصف حالة الجو لفترة زمنية طويلة (فصل أو سنة) اسمه…",
+"options": [
+"المناخ",
+"الإقليم",
+"الطقس"
+],
+"correct": 0,
+"why": "الطقس وصف فترة قصيرة (يوم أو أسبوع أو شهر)، والمناخ وصف فترة طويلة، ودي أهم نقطة بيفرق بيها الكتاب بينهم."
+},
+{
+"q": "بيبدأ فصل الشتاء في مصر لما أشعة الشمس تتعامد على…",
+"options": [
+"مدار الجدي",
+"دائرة الاستواء",
+"مدار السرطان"
+],
+"correct": 0,
+"why": "تعامد الشمس على مدار الجدي = الشتاء، وعلى الاستواء = الربيع والخريف، وعلى مدار السرطان = الصيف."
+},
+{
+"q": "رياح الخماسين المحمّلة بالرمال والأتربة بتهب على مصر في فصل…",
+"options": [
+"الربيع",
+"الخريف",
+"الشتاء"
+],
+"correct": 0,
+"why": "الربيع فيه نشاط الرياح ورياح الخماسين، وبتضر المحاصيل وممكن تسبب أمراض للجهاز التنفسي."
+},
+{
+"q": "الزراعة في إقليم مناخ البحر المتوسط بتعتمد بشكل أساسي على…",
+"options": [
+"مياه السيول",
+"مياه التحلية",
+"الأمطار الشتوية"
+],
+"correct": 2,
+"why": "الإقليم ده حار جاف صيفًا ودافئ ممطر شتاءً، عشان كده زراعته قايمة على أمطار الشتاء."
+},
+{
+"q": "المدن الساحلية أعتدل في الحرارة من المناطق الداخلية لأن…",
+"options": [
+"ارتفاعها عن سطح البحر",
+"قربها من المسطحات المائية",
+"بُعدها عن مدار السرطان"
+],
+"correct": 1,
+"why": "المسطحات المائية بتعدّل درجة الحرارة، والمناطق الداخلية البعيدة عنها بتسخن أكتر، وده من عوامل مناخ مصر."
+},
+{
+"q": "نبات البردي استخدمه المصري القديم في صناعة…",
+"options": [
+"الأدوية",
+"الورق",
+"الحصير"
+],
+"correct": 1,
+"why": "البردي نبات مائي بينمو في المستنقعات وعلى ضفاف النيل، والمصري القديم عمل منه الورق. أما البوص فبيتعمل منه الحصير."
+},
+{
+"q": "أشجار المانجروف بتنمو في…",
+"options": [
+"وادي النيل",
+"الصحاري الداخلية",
+"المناطق الساحلية"
+],
+"correct": 2,
+"why": "المانجروف نبات شجيري ساحلي بيتحمل نسبة الأملاح العالية والتربة الرملية."
+},
+{
+"q": "نبات الصبار بيمد جذوره لمسافات طويلة عشان…",
+"options": [
+"يوصل للمياه الجوفية",
+"يخزّن الأملاح",
+"يمسك الرمال"
+],
+"correct": 0,
+"why": "طول الجذور تكيّف مع قلة الأمطار والحرارة العالية، فبتوصل للمياه الجوفية في الصحرا."
+},
+{
+"q": "الصيد الجائر بيهدد الحيوانات البرية بـ…",
+"options": [
+"الهجرة للمدن",
+"زيادة التكاثر",
+"الانقراض"
+],
+"correct": 2,
+"why": "الصيد الجائر مع الرعي الجائر والتوسع العمراني وتغير المناخ من أخطر أسباب اختفاء الحيوانات البرية."
+},
+{
+"q": "الحكومة المركزية والجيش المصري بيعتبروا من عوامل قيام الحضارة…",
+"options": [
+"الطبيعية",
+"البشرية",
+"المناخية"
+],
+"correct": 1,
+"why": "الموقع والمناخ والحدود الطبيعية عوامل طبيعية، أما الحكومة والجيش وكفاح المصريين وإبداعهم فعوامل بشرية."
+},
+{
+"q": "الحدود الطبيعية لمصر (البحرين والصحاري) ساعدت في…",
+"options": [
+"زيادة كمية الأمطار",
+"تسهيل دخول الغزاة",
+"حماية البلاد وتوفير الأمن والاستقرار"
+],
+"correct": 2,
+"why": "البحر المتوسط والأحمر والصحاري الشاسعة كانت درع بيحمي مصر من الغزاة وبيوفر لها الأمن."
+},
+{
+"q": "الجفاف دفع المصري القديم إنه…",
+"options": [
+"يسيب مصر ويهاجر",
+"ينزل على ضفاف النيل ويعرف الزراعة",
+"يفضل على الهضاب"
+],
+"correct": 1,
+"why": "الجفاف خلّاه يتجمع حوالين النيل ويتعلم الزراعة، فانتقل من جامع للغذاء لمنتج له، ودي كانت بداية الاستقرار والحضارة."
+},
+{
+"q": "مفهوم الحضارة معناه…",
+"options": [
+"كل ما أنجزه الإنسان ماديًا وثقافيًا",
+"المباني القديمة بس",
+"الزراعة والصناعة بس"
+],
+"correct": 0,
+"why": "الحضارة أشمل من المباني: عمران وعلوم وفنون ونظم حكم وحياة، وكل اللي ساعد الإنسان على الاستقرار والرقي."
+},
+{
+"q": "عصور ما قبل التاريخ هي العصور اللي سبقت…",
+"options": [
+"اكتشاف النار",
+"معرفة الإنسان للكتابة",
+"معرفة الزراعة"
+],
+"correct": 1,
+"why": "التقسيم مبني على الكتابة: قبل معرفتها = عصور ما قبل التاريخ، وبعدها = العصور التاريخية."
+},
+{
+"q": "في العصر الحجري القديم عاش المصري القديم…",
+"options": [
+"في مدن منظمة",
+"على الهضاب وسكن الكهوف",
+"على ضفاف النيل في قرى"
+],
+"correct": 1,
+"why": "كان بيتنقل ويصطاد ويجمع الثمار ويصنع أدواته من الحجر، واكتشف النار في العصر ده."
+},
+{
+"q": "أهم تحوّل في العصر الحجري الحديث إن الإنسان…",
+"options": [
+"استقر حول وادي النيل وعرف الزراعة",
+"بنى الأهرامات",
+"اخترع الكتابة"
+],
+"correct": 0,
+"why": "بعد جفاف الهضاب نزل لضفاف النيل وزرع وربّى حيوانات وصنع الفخار، فبدأ الاستقرار."
+},
+{
+"q": "شعار مملكة الجنوب (الوجه القبلي) كان…",
+"options": [
+"نبات البردي",
+"زهرة اللوتس",
+"ثعبان الكوبرا"
+],
+"correct": 1,
+"why": "الجنوب: عاصمتها نخب وشعارها اللوتس وتاجها أبيض. الشمال: عاصمتها بوتو وشعارها البردي وتاجها أحمر."
+},
+{
+"q": "اللي وحّد مملكتي الشمال والجنوب وبدأ العصر العتيق هو…",
+"options": [
+"الملك خوفو",
+"الملك مينا (نعرمر)",
+"الملك أحمس"
+],
+"correct": 1,
+"why": "مينا/نعرمر هو موحّد القطرين ومؤسس الأسرة الأولى، وبيبدأ بيه العصر العتيق."
+},
+{
+"q": "عصر الدولة القديمة اتسمى عصر…",
+"options": [
+"بناة الأهرامات",
+"المجد الحربي",
+"الرخاء الاقتصادي"
+],
+"correct": 0,
+"why": "لكثرة الأهرامات اللي اتبنت فيه: هرم زوسر المدرج وخوفو وخفرع. المجد الحربي للدولة الحديثة، والرخاء الاقتصادي للوسطى."
+},
+{
+"q": "الهرم الأكبر وتمثال أبو الهول مرتبطين بالملكين…",
+"options": [
+"تحتمس ورمسيس",
+"خوفو وخفرع",
+"زوسر وسنوسرت"
+],
+"correct": 1,
+"why": "خوفو صاحب الهرم الأكبر، وخفرع صاحب الهرم الأوسط وتمثال أبو الهول، وزوسر صاحب أول هرم مدرج."
+},
+{
+"q": "سد اللاهون اتبنى عشان…",
+"options": [
+"يولّد الكهرباء",
+"يحمي الأراضي الزراعية من الفيضان ويخزن المياه",
+"يربط البحرين"
+],
+"correct": 1,
+"why": "أمنمحات الثالث بناه عند مدخل بحيرة قارون بالفيوم لحماية الزراعة من خطر الفيضانات وتخزين الميه."
+},
+{
+"q": "الملك اللي هزم الهكسوس وطردهم من مصر هو…",
+"options": [
+"أحمس",
+"رمسيس الثاني",
+"تحتمس الثالث"
+],
+"correct": 0,
+"why": "الهكسوس اتخذوا أواريس عاصمة، وأمراء طيبة قادوا حرب التحرير لحد ما أحمس هزمهم وطردهم بره مصر."
+},
+{
+"q": "أول معاهدة سلام موثقة في التاريخ عقدها رمسيس الثاني مع…",
+"options": [
+"الهكسوس",
+"الرومان",
+"الحيثيين"
+],
+"correct": 2,
+"why": "بعد معركة قادش مع الحيثيين، رمسيس الثاني عقد أول معاهدة سلام موثقة في التاريخ."
+},
+{
+"q": "الإسكندر الأكبر تتلمذ على يد الفيلسوف…",
+"options": [
+"سقراط",
+"أفلاطون",
+"أرسطو"
+],
+"correct": 2,
+"why": "اتعلم على يد أرسطو، وزار معبد الإله آمون في سيوة، وخطّط لبناء مدينة الإسكندرية عاصمة لمصر."
+},
+{
+"q": "دولة البطالمة اتأسست في مصر على يد…",
+"options": [
+"بطلميوس الأول",
+"كليوباترا السابعة",
+"الإسكندر الأكبر"
+],
+"correct": 0,
+"why": "بعد تقسيم إمبراطورية الإسكندر بين قواده، مصر كانت من نصيب بطلميوس الأول، وكل ملوكهم اتسموا باسمه."
+},
+{
+"q": "سقوط دولة البطالمة ارتبط بهزيمة كليوباترا السابعة في موقعة…",
+"options": [
+"أكتيوم البحرية",
+"قادش",
+"مجدو"
+],
+"correct": 0,
+"why": "هزيمة أكتيوم البحرية حوّلت مصر لولاية رومانية، ومعاها زيادة الضرائب وضعف الحكام وثورات المصريين."
+},
+{
+"q": "في العهد الروماني بقت الإسكندرية…",
+"options": [
+"عاصمة للإمبراطورية الفارسية",
+"أصغر مدينة في مصر",
+"تاني أكبر مركز تجاري في العالم بعد روما"
+],
+"correct": 2,
+"why": "الرومان اهتموا بالإسكندرية لحد ما بقت تاني أكبر مركز تجاري بعد روما، واستغلوا قمح مصر والبردي."
+},
+{
+"q": "المصريين رحبوا بالفتح الإسلامي لأنهم…",
+"options": [
+"كانوا عايزين مدن جديدة",
+"اتخلصوا من سوء المعاملة والضرائب",
+"كانت زراعتهم وقفت"
+],
+"correct": 1,
+"why": "الفرس والرومان فرضوا ضرائب وساءت معاملتهم للمصريين، فالفتح الإسلامي كان تخفيف عنهم."
+},
+{
+"q": "خام الحديد بيُستخرج من…",
+"options": [
+"الواحات البحرية",
+"أم بجمة",
+"منجم السكري"
+],
+"correct": 0,
+"why": "الحديد من الواحات البحرية بالصحراء الغربية، والسكري للذهب في الصحراء الشرقية، وأم بجمة للمنجنيز في سيناء."
+},
+{
+"q": "الفوسفات اللي بيدخل في صناعة الأسمدة والمبيدات بيُستخرج من…",
+"options": [
+"أبو طرطور",
+"الواحات البحرية",
+"جبل المغارة"
+],
+"correct": 0,
+"why": "الفوسفات من أبو طرطور بالصحراء الغربية، والفحم من جبل المغارة بشمال سيناء."
+},
+{
+"q": "الطاقة المتجددة بتتميز إنها…",
+"options": [
+"بتنفد بسرعة",
+"نظيفة ولا تنفد مع الاستخدام",
+"ملوّثة ورخيصة"
+],
+"correct": 1,
+"why": "المتجددة (شمس ورياح وكهرومائية) نظيفة وصديقة للبيئة ومش بتنفد، عكس الفحم والبترول والغاز."
+},
+{
+"q": "محطتي جبل الزيت والزعفرانة بتولّد الكهرباء من…",
+"options": [
+"المياه",
+"الرياح",
+"الشمس"
+],
+"correct": 1,
+"why": "دول من أضخم مشروعات طاقة الرياح في مصر، وبيقعوا في محافظة البحر الأحمر."
+},
+{
+"q": "محطة بنبان للطاقة الشمسية اتبنت في أسوان لأن…",
+"options": [
+"فيها مساقط مائية",
+"الشمس ساطعة معظم أيام السنة",
+"فيها رياح قوية"
+],
+"correct": 1,
+"why": "أسوان من أكتر المناطق سطوعًا للشمس طول العام، فاختاروها لأكبر مشروع لتوليد الكهرباء من الشمس."
+},
+{
+"q": "المصدر الأساسي للمياه العذبة في مصر هو…",
+"options": [
+"الأمطار الشتوية",
+"نهر النيل",
+"البحيرات الشمالية"
+],
+"correct": 1,
+"why": "نهر النيل وفرعيه دمياط ورشيد هو المصدر الأساسي للمياه العذبة، وعليه بيعتمد معظم الاستهلاك."
+},
+{
+"q": "بحيرة ناصر هي بحيرة…",
+"options": [
+"مالحة طبيعية",
+"في شبه جزيرة سيناء",
+"عذبة صناعية تكوّنت بعد بناء السد العالي"
+],
+"correct": 2,
+"why": "بحيرة ناصر عذبة وصناعية، اتكوّنت بعد السد العالي، وبتُستخدم لتخزين مياه النيل ومن أهم مصايد الأسماك."
+},
+{
+"q": "من البحيرات المالحة في مصر…",
+"options": [
+"ترعة بحر يوسف",
+"بحيرة ناصر",
+"البردويل والمنزلة والبرلس"
+],
+"correct": 2,
+"why": "دي البحيرات الشمالية على البحر المتوسط وكلها مالحة، أما بحر يوسف فترعة مياه عذبة في الفيوم."
+},
+{
+"q": "محطة بحر البقر بتعمل…",
+"options": [
+"تحلية مياه البحر",
+"توليد كهرباء من الرياح",
+"إعادة تدوير مياه الصرف الزراعي"
+],
+"correct": 2,
+"why": "بحر البقر لمعالجة وإعادة استخدام مياه الصرف الزراعي، أما التحلية فزي محطة العين السخنة بالسويس."
+},
+{
+"q": "مشروع الدلتا الجديدة هو مشروع…",
+"options": [
+"زراعي غرب الدلتا",
+"سمكي في كفر الشيخ",
+"سياحي في سيناء"
+],
+"correct": 0,
+"why": "الدلتا الجديدة مشروع زراعي عملاق في الصحراء الغربية غرب الدلتا، وهدفه توسيع الرقعة الزراعية."
+},
+{
+"q": "مشروع بركة غليون في كفر الشيخ هو مشروع…",
+"options": [
+"قطار سريع",
+"طاقة شمسية",
+"استزراع سمكي"
+],
+"correct": 2,
+"why": "بركة غليون من أكبر مشاريع الاستزراع السمكي في العالم، وهدفه زيادة الإنتاج السمكي وتوفير فرص عمل."
+},
+{
+"q": "القطار الكهربائي السريع بيربط بين…",
+"options": [
+"بورسعيد ومطروح",
+"العلمين الجديدة والعين السخنة",
+"أسوان والإسكندرية"
+],
+"correct": 1,
+"why": "بينطلق من العلمين الجديدة للعين السخنة، وبيربط وسائل المواصلات بمحطات تبادلية."
+}
+]});
+
+
+Object.assign(QUIZ, {prep1: [{"q": "قارة إفريقيا بتيجي في المرتبة الثانية بين قارات العالم في المساحة بعد قارة…", "options": ["آسيا", "أمريكا الشمالية", "أوروبا"], "correct": 0, "why": "إفريقيا ثاني أكبر القارات مساحةً بعد آسيا، ومساحتها حوالي ٣٠ مليون كم²."}, {"q": "الدائرة العرضية اللي بتقسم قارة إفريقيا لنصين شمالي وجنوبي هي…", "options": ["مدار السرطان", "دائرة الاستواء", "مدار الجدي"], "correct": 1, "why": "دائرة الاستواء بتمر وسط القارة، وفيها يقع نحو ثلثي مساحة إفريقيا في النصف الشمالي والثلث في النصف الجنوبي."}, {"q": "المضيق اللي عنده تقترب إفريقيا من قارة أوروبا هو مضيق…", "options": ["باب المندب", "موزمبيق", "جبل طارق"], "correct": 2, "why": "مضيق جبل طارق بيقرّب إفريقيا من أوروبا، أما باب المندب فبيقرّبها من آسيا، وموزمبيق بيفصل مدغشقر عن الساحل."}, {"q": "أكبر دول قارة إفريقيا من حيث المساحة هي…", "options": ["الجزائر", "السودان", "مصر"], "correct": 0, "why": "الجزائر أكبر دول القارة مساحةً، وده من حقائق الخريطة السياسية لإفريقيا."}, {"q": "سبب تقسيم إفريقيا لعدد كبير من الدول هو…", "options": ["كثرة الأنهار والهضاب", "تصارع الدول الاستعمارية على خيرات القارة", "تنوع المناخ والموارد"], "correct": 1, "why": "تقسيم القارة لعدد كبير من الدول يرجع لتصارع الدول الاستعمارية على نهب خيراتها، وده سبب معاناة القارة من الفقر رغم ثرواتها."}, {"q": "الرحالة المصري القديم اللي قام بأربع رحلات نحو الجنوب واكتشف أجزاء من إفريقيا في عصر الأسرتين الخامسة والسادسة هو…", "options": ["نخاو الثاني", "محمد علي", "حرخوف"], "correct": 2, "why": "حرخوف من أوائل المصريين اللي اكتشفوا أجزاء من إفريقيا بأربع رحلات جنوبًا في عصر الأسرتين الخامسة والسادسة."}, {"q": "بعثة الملك نخاو الثاني للدوران حول إفريقيا بدأت من البحر الأحمر ورجعت عن طريق…", "options": ["مضيق جبل طارق", "قناة السويس", "مضيق باب المندب"], "correct": 0, "why": "البعثة دارت حول القارة ورجعت عبر مضيق جبل طارق، واستمرت الرحلة ثلاث سنوات."}, {"q": "الرحالة العربي اللي اخترق الصحراء الكبرى من الشمال للجنوب لحد ما وصل مالي هو…", "options": ["هنري الملاح", "ابن بطوطة", "المسعودي"], "correct": 1, "why": "ابن بطوطة قام برحلات مهمة في شمال وغرب إفريقيا ووصل لمالي، أما المسعودي فمن أوائل الرحالة اللي زاروا إفريقيا وكتبوا عنها."}, {"q": "أعلى هضاب قارة إفريقيا هي هضبة…", "options": ["البحيرات الاستوائية", "شمال إفريقيا", "الحبشة"], "correct": 2, "why": "هضبة الحبشة (الإثيوبية) أعلى هضاب القارة، وخصبة بسبب الطفوح البركانية اللي ساعدت على الزراعة."}, {"q": "الأخدود الإفريقي العظيم عبارة عن…", "options": ["مجموعة انكسارات طولية من الجنوب للشمال", "سلسلة جبال التوائية حديثة", "سهل فيضي واسع"], "correct": 0, "why": "الأخدود الإفريقي العظيم مجموعة انكسارات طولية بتتجه من الجنوب للشمال، والبحر الأحمر وخليجا عدن والعقبة أجزاء منه."}, {"q": "رغم وقوع جبل كلمنجارو في المنطقة الاستوائية الحارة، إلا إن الجليد بتكون فوق قمته بسبب…", "options": ["قربه من البحر المتوسط", "ارتفاعه الكبير فهو أعلى قمة جبلية في إفريقيا", "سقوط الأمطار الشتوية الغزيرة"], "correct": 1, "why": "كلمنجارو أعلى قمة جبلية في إفريقيا، وارتفاعه الكبير بيخلي الجليد يتكون فوق قمته رغم حرارة المنطقة الاستوائية."}, {"q": "أكبر جزر قارة إفريقيا، واللي بتفصلها عن الساحل الشرقي مضيق موزمبيق، هي جزيرة…", "options": ["جزر القمر", "فيكتوريا", "مدغشقر"], "correct": 2, "why": "مدغشقر أكبر جزر القارة وتقع في المحيط الهندي، ومضيق موزمبيق بيفصلها عن الساحل الشرقي، أما جزر القمر فشمال غرب مدغشقر."}, {"q": "سهول البحر الأحمر في مصر والسودان ضيقة بسبب…", "options": ["قرب جبال البحر الأحمر من الساحل", "انخفاض منسوب المياه", "كثرة المستنقعات"], "correct": 0, "why": "السهول الساحلية بتتسع أو تضيق حسب قرب المرتفعات من الساحل، وجبال البحر الأحمر قريبة من الساحل فبتخلي السهول ضيقة."}, {"q": "تجمع «الأندوجو» اللي أنشأته دول حوض النيل معناه باللغة السواحيلية…", "options": ["المياه", "الإخاء", "التنمية"], "correct": 1, "why": "الأندوجو معناه «الإخاء» بالسواحيلية، وهدفه التشاور والتنسيق ودعم التعاون بين دول الحوض، ومصر صاحبة فكرة إنشائه."}, {"q": "الحضارة الإفريقية اللي قامت على التجارة ولم ترتبط بنهر النيل، وأسسها الفينيقيون على البحر المتوسط، هي حضارة…", "options": ["أكسوم", "كوش", "قرطاج"], "correct": 2, "why": "قرطاج قامت على الساحل الشمالي (تونس حاليًا) وأسسها الفينيقيون لتأمين تجارتهم، وقامت على التجارة مش على نهر النيل."}, {"q": "حضارة كوش اشتهرت بأهرامات مروي اللي أعلنتها اليونسكو موقعًا للتراث العالمي، وكانت في بدايتها متمركزة في مدينة…", "options": ["نبتة", "قرطاج", "أكسوم"], "correct": 0, "why": "كوش قامت حول النيل في شمال السودان، وبدأت في نبتة ثم انتقلت لمروي، وتأثرت بمظاهر الحضارة المصرية القديمة."}, {"q": "عصر الدولة القديمة يشمل الأسرات من الثالثة لنهاية السادسة، واتسمى بعصر «بناة الأهرام» لأن ملوكه…", "options": ["بنوا أول أسطول حربي في التاريخ", "اهتموا ببناء مقابرهم على شكل أهرامات", "أنشأوا أول إمبراطورية في آسيا"], "correct": 1, "why": "الاسم راجع لاهتمام ملوك الدولة القديمة ببناء مقابرهم على شكل أهرامات، وتطور شكل المقبرة من مصطبة لهرم مدرج لهرم كامل."}, {"q": "هرم زوسر المدرج بسقارة شيده وزيره…", "options": ["إنيني", "أوسر كاف", "إيمحوتب"], "correct": 2, "why": "إيمحوتب وزير زوسر هو اللي شيد الهرم المدرج بسقارة، ويُعد أول بناء حجري ضخم في التاريخ."}, {"q": "الملك اللي أرسل أسطولًا بحريًا من أربعين سفينة لإحضار أخشاب شجر الأرز من فينيقيا هو…", "options": ["سنفرو", "خفرع", "خوفو"], "correct": 0, "why": "سنفرو مؤسس الأسرة الرابعة أرسل أسطولًا من أربعين سفينة لفينيقيا لإحضار خشب الأرز، وازدهرت مصر في عهده اجتماعيًا وتجاريًا."}, {"q": "تمثال أبو الهول، اللي جسمه جسم أسد ورأسه رأس إنسان، أمر بنحته الملك…", "options": ["أوناس", "خفرع", "منتوحتب الثاني"], "correct": 1, "why": "خفرع أمر بنحت أبو الهول: جسم أسد للقوة ورأس إنسان للعقل والحكمة، ووصل فن النحت لقمة تقدمه في عهده."}, {"q": "أول ملك كتب نصوص الأهرام على جدران حجرة الدفن داخل الهرم هو…", "options": ["زوسر", "تحتمس الأول", "أوناس"], "correct": 2, "why": "أوناس آخر ملوك الأسرة الخامسة أول من كتب نصوص الأهرام داخل الهرم لحماية الملك في الحياة الآخرة، وبعدها انتشرت العادة."}, {"q": "عصر الاضمحلال الأول امتد من الأسرة…", "options": ["السابعة حتى العاشرة", "الثالثة حتى السادسة", "الحادية عشرة حتى الثانية عشرة"], "correct": 0, "why": "بدأ بعد تدهور الأحوال في أواخر عهد بيبي الثاني، وامتد من الأسرة السابعة للعاشرة، وانتهى بظهور الأسرة الحادية عشرة اللي أعادت وحدة مصر."}, {"q": "الملك اللي نقل عاصمة البلاد من طيبة إلى «إثيت تاوي» (اللشت حاليًا) عشان تكون في موقع متوسط بين الوجهين هو…", "options": ["سنوسرت الثالث", "أمنمحات الأول", "أحمس الأول"], "correct": 1, "why": "أمنمحات الأول مؤسس الأسرة الثانية عشرة نقل العاصمة لإثيت تاوي ومعناها القابضة على الأرضين، لتكون وسط بين الوجه البحري والقبلي."}, {"q": "الملك اللي بنى حصني «سمنة وقمنة» عند الجندل الثاني وحفر قناة سيزوستريس هو…", "options": ["أمنمحات الثالث", "منتوحتب الثاني", "سنوسرت الثالث"], "correct": 2, "why": "سنوسرت الثالث اهتم بالحدود الجنوبية وبنى حصني سمنة وقمنة، وأمر بحفر قناة سيزوستريس اللي ربطت البحر الأحمر بالمتوسط عن طريق النيل."}, {"q": "سد اللاهون، اللي أقامه أمنمحات الثالث عند مدخل بحيرة موريس، كان هدفه…", "options": ["تخزين مياه الفيضان وحماية البلاد من المجاعة", "تحويل مسار نهر النيل", "توليد الكهرباء للسكان"], "correct": 0, "why": "سد اللاهون خزّن مياه الفيضان، فحمى البلاد من المجاعة اللي ممكن تحصل لو منسوب النيل قلّ، ووسّع مساحات الأراضي الزراعية."}, {"q": "الملكة سبك نفرو كانت أول حاكمة يتم تسميتها على اسم الإله…", "options": ["رع", "شبك رمز القوة", "آمون"], "correct": 1, "why": "سبك نفرو آخر حكام الأسرة الثانية عشرة، وأول حاكمة تتسمى على اسم الإله شبك رمز القوة، واستكملت بناء هرم والدها في هوارة."}, {"q": "حملة الملك كامس المفاجئة على مملكة كوش كان هدفها…", "options": ["ضم كوش للدولة الحديثة", "تأمين طريق التجارة مع بلاد بونت", "قطع الإمدادات اللي كانت بتوصل للهكسوس عن طريق النيل"], "correct": 2, "why": "كامس أمّن الحدود الجنوبية بحملة على كوش وأجبر أميرها على قطع الإمدادات عن الهكسوس، وبعدها اتجه شمالًا وحرر أجزاء كبيرة من مصر الوسطى."}, {"q": "أول معاهدة سلام دولية مسجلة في التاريخ كانت بين رمسيس الثاني وملك…", "options": ["الحيثيين", "الكوشيين", "الهكسوس"], "correct": 0, "why": "بعد معركة قادش طلب ملك الحيثيين الصلح، فاتعملت أول معاهدة سلام دولية مسجلة، تعهد فيها الطرفان بعدم الاعتداء ومساعدة بعض في حالة الهجوم."}, {"q": "بعثة الملكة حتشبسوت التجارية الشهيرة كانت متجهة لـ«بلاد بونت»، وصورتها على جدران معبد…", "options": ["الكرنك", "الدير البحري", "أبو سمبل"], "correct": 1, "why": "حتشبسوت صورت بعثتها التجارية لبلاد بونت على جدران معبد الدير البحري، وده من أشهر الرحلات التجارية في عصر الدولة الحديثة."}, {"q": "تربة الغابات المدارية المطيرة لونها أحمر، والسبب إنها…", "options": ["فقيرة في الحديد وغنية بالأملاح", "غنية بالمواد العضوية المتحللة", "غنية بأكسيد الحديد وفقيرة في الأملاح المعدنية القابلة للذوبان"], "correct": 2, "why": "اللون الأحمر راجع لغناها بأكسيد الحديد، وهي في نفس الوقت فقيرة في الأملاح المعدنية القابلة للذوبان، لكن الأمطار الغزيرة والحرارة العالية بتساعد على نمو النباتات."}, {"q": "غابات حوض نهر الكونغو بتمتص من الكربون…", "options": ["كمية أكبر من اللي بتصدره قارة إفريقيا كلها", "نفس الكمية اللي بتصدرها القارة", "كمية أقل بكتير من انبعاثات القارة"], "correct": 0, "why": "الدراسات الحديثة بتشير إن غابات حوض الكونغو بتمتص كربون أكتر من اللي بتصدره القارة الإفريقية بالكامل، وبتنتج كميات كبيرة من الأكسجين."}, {"q": "فصل النمو الحقيقي للنباتات في نظام غابات البحر المتوسط هو الشتاء، لأن…", "options": ["التربة بتكون أكثر خصوبة في الشتاء", "الأمطار بتسقط والحرارة بتعتدل", "الحرارة بتكون في أعلى معدلاتها"], "correct": 1, "why": "مناخ البحر المتوسط حار جاف صيفًا ودافئ ممطر شتاءً، ففي الشتاء بتسقط الأمطار وبتعتدل الحرارة، وده اللي يخلي الشتاء فصل النمو الحقيقي."}, {"q": "أوراق أشجار غابات البحر المتوسط صغيرة ومغطاة بطبقة شمعية، والهدف من كده…", "options": ["زيادة كمية الضوء الممتص", "حماية الشجرة من الحيوانات", "تقليل الفاقد من الماء عن طريق النتح"], "correct": 2, "why": "الطبقة الشمعية والأوراق الصغيرة بتقلل الفاقد بالنتح، وده تكيّف مع الصيف الحار الجاف، والجذور العميقة بتساعدها كمان على الوصول للمياه."}, {"q": "حشائش السافانا بتقع في منطقة انتقالية بين…", "options": ["الغابات المدارية المطيرة والصحاري الحارة", "غابات البحر المتوسط وحشائش الإستبس", "الأنهار والبحيرات العذبة"], "correct": 0, "why": "السافانا غطاء نباتي من الحشائش بتتداخل معاه أشجار، وبتقع بين الغابات المدارية المطيرة والصحاري الحارة، وبتزداد كثافة الأشجار كلما اقتربنا من الغابات."}, {"q": "درجات الحرارة في السافانا أعلى من الغابات المدارية المطيرة، وده بيرجع لـ…", "options": ["بعدها عن دائرة الاستواء", "انخفاض كثافة النباتات فيها عن الغابات", "قلة سقوط الأمطار الصيفية"], "correct": 1, "why": "كثافة النباتات في السافانا أقل من الغابات المطيرة، فالحرارة أعلى، والشتاء بيميل للاعتدال، وده اللي يخلي المدى الحراري السنوي مرتفع."}, {"q": "النباتات الصحراوية بتتحمل الجفاف الشديد بطرق منها إن…", "options": ["بتنمو بسرعة في موسم الأمطار بس", "أوراقها كبيرة عشان تجمع الندى", "جذورها بتمتد أعماق كبيرة وبعضها بيخزن مياه في سيقانه"], "correct": 2, "why": "نباتات زي الصبار والسيال (الأكاسيا) والتين الشوكي جذورها بتمتد لمسافات كبيرة للوصول للمياه الجوفية، وبعضها أوراقه صغيرة لتقليل النتح وبيخزن مياه في سيقانه."}, {"q": "من الأهميات الاقتصادية لنظام الصحاري الحارة في إفريقيا إنها…", "options": ["بيئة مثالية لتوليد الطاقة الشمسية وفيها ثروات معدنية ونفط وغاز", "أكبر مناطق زراعة الأرز في القارة", "المصدر الرئيسي للأخشاب في القارة"], "correct": 0, "why": "الصحاري بتتلقى أشعة شمس كبيرة طول السنة فبتصلح لتوليد الطاقة الشمسية، وفيها معادن ونفط وغاز، وكمان رعي للإبل والماعز وزراعة في الواحات."}, {"q": "النظم البيئية المائية بتتقسم لنوعين رئيسيين حسب…", "options": ["عمق المياه", "نسبة الأملاح في المياه", "درجة حرارة المياه"], "correct": 1, "why": "التقسيم حسب نسبة الأملاح لنظم مياه عذبة (أنهار وبحيرات عذبة وبرك ومستنقعات) ونظم مياه مالحة (البحار والمحيطات)."}, {"q": "المعبر البري الوحيد اللي بيربط شبه الجزيرة العربية بقارة إفريقيا هو…", "options": ["مضيق باب المندب", "البحر الأحمر", "شبه جزيرة سيناء"], "correct": 2, "why": "سيناء هي المعبر البري الوحيد بين الجزيرة العربية وإفريقيا، ومنها عبرت جيوش المسلمين لفتح شمال إفريقيا."}, {"q": "أول محطة وصلها الإسلام خارج شبه الجزيرة العربية كانت…", "options": ["بلاد الحبشة", "شمال إفريقيا", "غرب إفريقيا"], "correct": 0, "why": "بلاد الحبشة أولى المحطات اللي وصلها الإسلام خارج الجزيرة العربية، لما أشار النبي ﷺ لأصحابه بالهجرة إليها."}, {"q": "من أساليب انتشار الإسلام في إفريقيا إن التجار المسلمين حوّلوا مواني ومراكز تجارية لمراكز ثقافية وعلمية زي مدينتي…", "options": ["سبيطلة وبرقة", "كانو وتمبكتو", "نبتة ومروي"], "correct": 1, "why": "كانو في نيجيريا وتمبكتو في مالي اتحولوا لمراكز ثقافية وعلمية لنشر الإسلام بفضل التجار المسلمين."}, {"q": "فتح مصر كان على يد عمرو بن العاص في عهد الخليفة…", "options": ["عبد الملك بن مروان", "عثمان بن عفان", "عمر بن الخطاب"], "correct": 2, "why": "مصر أولى الدول الإفريقية اللي اتفتحت على يد عمرو بن العاص في عهد الخليفة عمر بن الخطاب رضي الله عنه."}, {"q": "أهل برقة رحبوا بالفتح الإسلامي زي المصريين لأنهم…", "options": ["كانوا يعانون من حكم الروم", "كانوا عايزين يدخلوا في جيش المسلمين", "كانوا بيشتغلوا بالتجارة مع العرب"], "correct": 0, "why": "أهل برقة رحبوا بالفتح الإسلامي لأنهم كانوا بيعانوا من حكم الروم، وده اللي سهّل الفتح السريع."}, {"q": "الخطة اللي استخدمها عمرو بن العاص لفتح طرابلس كانت…", "options": ["قطع المياه عن المدينة", "محاصرة المدينة شهر ثم مهاجمة الروم من جهة الساحل بعد انحسار المياه", "فتح المدينة من جهة الصحراء ليلًا"], "correct": 1, "why": "طرابلس كانت محاطة بأسوار إلا من جهة البحر، فحاصرها عمرو شهر واستنى انحسار المياه وفاجأ الروم من الساحل."}, {"q": "فتح مدينة سبيطلة (إفريقية — تونس حاليًا) كان على يد عبد الله بن أبي السرح في عهد الخليفة…", "options": ["أبو بكر الصديق", "علي بن أبي طالب", "عثمان بن عفان"], "correct": 2, "why": "عبد الله بن أبي السرح استأذن عثمان بن عفان في فتح إفريقية واتجه ساحليًا لحد ما انتصر عند سبيطلة."}, {"q": "من القادة المسلمين اللي أكملوا فتح بلاد المغرب في العصر الأموي…", "options": ["عقبة بن نافع وموسى بن نصير", "عمرو بن العاص وحرخوف", "عبد الله بن أبي السرح فقط"], "correct": 0, "why": "بعد فتح سبيطلة مهد الطريق لفتح بلاد المغرب في العصر الأموي بقيادة عقبة بن نافع وموسى بن نصير."}, {"q": "اللغة العربية بقت اللغة الرسمية في بعض الدول الإفريقية زي…", "options": ["نيجيريا وغانا", "الصومال وموريتانيا", "كينيا وتنزانيا"], "correct": 1, "why": "انتشار الإسلام ارتبط بانتشار اللغة العربية، وبقت رسمية في دول زي الصومال وموريتانيا، ولغة رئيسية في دول زي مالي."}, {"q": "الجامع اللي كان من أهم مساجد إفريقيا اللي اتلقيت فيه دروس كل العلوم الإسلامية، وبقى مقر جامعة حاليًا، هو…", "options": ["جامع كانو في نيجيريا", "جامع الأزهر في القاهرة", "جامع سنكوري في تمبكتو"], "correct": 2, "why": "جامع سنكوري في تمبكتو (مالي) اتلقيت فيه دروس في كل العلوم الإسلامية، وفي الوقت الحاضر هو مقر جامعة سنكوري."}, {"q": "تولت مصر خلال العصور الوسطى مسؤولية حماية…", "options": ["الحرمين الشريفين والأماكن المقدسة", "الكنيسة الحبشية فقط", "طرق التجارة في غرب إفريقيا"], "correct": 0, "why": "في العصور الوسطى تولت مصر مسؤولية حماية الحرمين الشريفين والأماكن المقدسة في ظل حكم الخلافة العباسية."}, {"q": "كانت مصر الوسيط الوحيد في استيراد سلع الشرق ونقلها لإفريقيا، وكانت بتستورد من إفريقيا…", "options": ["الأواني النحاسية وأدوات الزينة", "العاج وريش النعام والصمغ والجلود", "الأقمشة والمنسوجات والسجاد"], "correct": 1, "why": "مصر كانت بتستورد من إفريقيا العاج وريش النعام والصمغ وبعض الجلود، وبتصدّر لها المصنوعات والأقمشة والتحف."}]});
+Object.assign(QUIZ, {prep2: [{"q": "تُعد قارة آسيا أكبر قارات العالم من حيث المساحة. فما مساحتها التقريبية؟", "options": ["نحو 44,7 مليون كم²", "نحو 20 مليون كم²", "نحو 10 ملايين كم²"], "correct": 0, "why": "الكتاب يذكر أن مساحة آسيا نحو 44,7 مليون كم²، أي نحو ثلث مساحة اليابس، وهي بذلك أكبر القارات."}, {"q": "يُطلق على قارتي آسيا وأوروبا معًا مصطلح…", "options": ["الشرق الأقصى", "أوراسيا", "الأنجلوسكسونية"], "correct": 1, "why": "لأن أوروبا تبدو كأنها امتداد طبيعي لآسيا من جهة الغرب، فسُميت القارتان معًا «أوراسيا»."}, {"q": "ما ترتيب قارة أوروبا بين قارات العالم من حيث المساحة؟", "options": ["الرابعة", "الثانية", "السادسة"], "correct": 2, "why": "مساحة أوروبا نحو 10 ملايين كم²، وهي بذلك سادس قارات العالم مساحةً."}, {"q": "توجد أعلى قمة جبلية في العالم (قمة إفرست) ضمن سلاسل جبال…", "options": ["الهيمالايا في آسيا", "الألب في أوروبا", "أطلس في إفريقيا"], "correct": 0, "why": "جبال الهيمالايا أعلى وأضخم السلاسل الجبلية في العالم، وبها قمة إفرست أعلى قمة (نحو 8850م)."}, {"q": "أشهر سلاسل جبال قارة أوروبا هي سلسلة…", "options": ["الهيمالايا", "الألب", "الأورال"], "correct": 1, "why": "الدرس يحدد جبال الألب أشهر سلاسل أوروبا، وأعلى قمة فيها «مون بلان»."}, {"q": "لماذا تتجمد مياه أنهار سيبيريا مثل أوب وينسي ولينا في فصل الشتاء؟", "options": ["لأنها أنهار قصيرة جدًا", "لأنها تنبع من الصحاري الحارة", "لوقوعها في نطاق مناخي بارد شديد البرودة"], "correct": 2, "why": "سهول سيبريا شمال القارة شديدة البرودة شتاءً، فتتجمد مياه أنهارها."}, {"q": "ما أطول أنهار قارة آسيا؟", "options": ["نهر اليانجتسي", "نهر الفولجا", "نهر السند"], "correct": 0, "why": "اليانجتسي أطول أنهار آسيا والثالث عالميًا، ويجري في سهل الصين."}, {"q": "ما أطول أنهار قارة أوروبا؟", "options": ["نهر السين", "نهر الفولجا", "نهر الدانوب"], "correct": 1, "why": "الفولجا أطول أنهار أوروبا ويجري في السهل الأوروبي العظيم، والدانوب من أنهاره أيضًا."}, {"q": "أكبر السهول الفيضية في قارة أوروبا هو…", "options": ["سهل نهر السند", "سهل منشوريا", "السهل الأوروبي العظيم"], "correct": 2, "why": "السهل الأوروبي العظيم أكبر السهول الفيضية في أوروبا وتجري فيه أنهار مثل الفولجا والدانوب."}, {"q": "في أي سهل يجري نهر آمور؟", "options": ["سهل منشوريا", "سهل الصين", "سهول سيبريا"], "correct": 0, "why": "الدرس يذكر أن سهل منشوريا شرق القارة يجري فيه نهر آمور."}, {"q": "تنتج قارة آسيا أكثر من ثلثي الإنتاج العالمي من الحديد، ومع ذلك تستورد الصين كميات ضخمة منه. فما تفسير ذلك؟", "options": ["لأنها تعيد تصديره لأوروبا دون استخدام", "لتغطية استهلاكها الضخم من الحديد", "لأن خام الحديد الصيني غير صالح للصناعة"], "correct": 1, "why": "الصين أولى دول آسيا إنتاجًا للحديد، لكن استهلاكها أكبر من إنتاجها فتستورد كميات ضخمة لتغطيته."}, {"q": "أكثر من نصف إنتاج قارة أوروبا من النحاس يأتي من دولة…", "options": ["ألمانيا", "فرنسا", "روسيا"], "correct": 2, "why": "الدرس يذكر أن أكثر من نصف إنتاج أوروبا من النحاس يأتي من روسيا."}, {"q": "أي مما يلي يُعد من مشكلات النشاط التعديني في قارتي آسيا وأوروبا؟", "options": ["انبعاث غاز ثاني أكسيد الكربون واختلاط المواد الكيميائية بمياه الأمطار", "انخفاض تكاليف العمالة في أوروبا", "زيادة مساحة الغابات حول المناجم"], "correct": 0, "why": "النشاط التعديني يسبب تغيرات مناخية بانبعاث ثاني أكسيد الكربون، والمواد الكيميائية قد تختلط بمياه الأمطار وتصل للأنهار والمياه الجوفية."}, {"q": "ارتبط موقع معظم الحضارات القديمة في قارة آسيا بتوافر…", "options": ["الصحاري الواسعة", "المياه العذبة والتربة الخصبة", "الثلوج الدائمة على مدار العام"], "correct": 1, "why": "توافر المياه العذبة والتربة الخصبة ساعد على قيام الزراعة وازدهارها، وهو أول عوامل قيام هذه الحضارات."}, {"q": "تُعد حضارات بلاد العراق القديم من…", "options": ["أحدث الحضارات في آسيا", "أقدم حضارات قارة أوروبا", "أقدم الحضارات في العالم"], "correct": 2, "why": "الدرس يصف حضارات بلاد العراق القديم (بلاد الرافدين) بأنها من أقدم الحضارات."}, {"q": "اتخذ الآشوريون من مدينة… عاصمة لهم.", "options": ["آشور", "قرطاج", "بابل"], "correct": 0, "why": "استقر الآشوريون شمال بلاد العراق القديم واتخذوا مدينة آشور عاصمة لهم."}, {"q": "ما النتيجة التي ترتبت على سياسة العنف التي اتبعها الآشوريون ضد الشعوب التي احتلوها؟", "options": ["استقرار طويل في المنطقة", "ثورات متكررة أضعفت دولتهم", "تحالف دائم مع الفينيقيين"], "correct": 1, "why": "سياسة العنف أشعلت ثورات متكررة أضعفت الدولة الآشورية."}, {"q": "صنع الفينيقيون سفنهم من أخشاب…", "options": ["النخيل", "السنط", "الأرز"], "correct": 2, "why": "الدرس يذكر براعتهم في صناعة الزجاج الملون والسفن من أخشاب الأرز."}, {"q": "أسس الفينيقيون مراكز تجارية في البحر المتوسط مثل…", "options": ["قرطاج", "أثينا", "الإسكندرية"], "correct": 0, "why": "اشتهر الفينيقيون بالملاحة وأسسوا مراكز تجارية مثل قرطاج، واستخدموا المقايضة ثم سكّوا النقود من الذهب."}, {"q": "ما الذي مكّن بلاد اليمن القديمة من السيطرة على طرق التجارة القديمة؟", "options": ["موقعها على البحر المتوسط", "إشرافها على البحر الأحمر والمحيط الهندي وتحكمها في مضيق باب المندب", "سيطرتها على مضيق جبل طارق"], "correct": 1, "why": "الموقع الجغرافي لليمن وإشرافها على البحر الأحمر والمحيط الهندي وتحكمها في باب المندب مكّنها من السيطرة على طرق التجارة."}, {"q": "الخط المسند هو…", "options": ["لغة تجارية فينيقية", "نظام ري اشتهر في الصين", "الأبجدية الحميرية التي استخدمها اليمنيون"], "correct": 2, "why": "استخدم اليمنيون الأبجدية الحميرية المعروفة بالخط المسند، ونقشوها على جدران المباني والمعابد."}, {"q": "استخدم اليمنيون التقويم السبئي في…", "options": ["تحديد الفصول الزراعية", "حساب أبعاد السفن", "قياس ارتفاع الجبال"], "correct": 0, "why": "وضع اليمنيون التقويم السبئي واعتمدوا عليه في تحديد الفصول الزراعية، واستخدموا حركة النجوم في تحديد الاتجاهات."}, {"q": "نشأت الحضارة الهندية القديمة على طول وادي نهر…", "options": ["اليانجتسي", "السند", "الفرات"], "correct": 1, "why": "قامت الحضارة الهندية القديمة على وادي نهر السند في شمال غرب الهند وباكستان الحاليتين."}, {"q": "اهتم الصينيون قديمًا بتربية دودة القز من أجل…", "options": ["استخراج العسل", "صناعة الورق", "إنتاج خيوط الحرير"], "correct": 2, "why": "تربية دودة القز كانت لإنتاج خيوط الحرير التي اشتهرت بها الصين في العالم القديم."}, {"q": "من أهم إنجازات العباسيين في الحياة الفكرية…", "options": ["نشاط حركة الترجمة التي أثرت في الفكر الإسلامي", "وقف بناء المكتبات", "إلغاء العلوم الطبيعية"], "correct": 0, "why": "الدرس يذكر التقدم في العلوم والفنون والآداب ونشاط حركة الترجمة التي أثرت في الفكر الإسلامي."}, {"q": "بيت الحكمة في بغداد أسسه الخليفة العباسي…", "options": ["المنصور", "هارون الرشيد", "المأمون"], "correct": 1, "why": "الدرس ينسب تأسيس بيت الحكمة في بغداد إلى الخليفة العباسي هارون الرشيد."}, {"q": "أين تنتشر الغابات المدارية المطيرة في قارة آسيا؟", "options": ["شمال سيبريا", "جنوب أوروبا", "جزر إندونيسيا والفلبين والساحل الغربي للهند"], "correct": 2, "why": "تنتشر في جزر جنوب شرق آسيا مثل إندونيسيا والفلبين وعلى الساحل الغربي للهند، ولا توجد في أوروبا."}, {"q": "لماذا لا توجد الغابات المدارية المطيرة في قارة أوروبا؟", "options": ["لأن مناخ أوروبا لا يوفر الحرارة والرطوبة المدارية اللازمة لها", "لأن مساحة أوروبا كبيرة جدًا", "لأن تربتها بركانية"], "correct": 0, "why": "هذه الغابات تحتاج مناخًا مداريًا حارًا ورطبًا، وهو ما لا يتوافر في أوروبا."}, {"q": "كيف تسهم الغابات المدارية المطيرة في تقليل الاحتباس الحراري؟", "options": ["بمنع سقوط الأمطار", "بامتصاص كميات كبيرة من ثاني أكسيد الكربون", "بزيادة انبعاثات الكربون"], "correct": 1, "why": "الغابات تمتص كميات كبيرة من ثاني أكسيد الكربون فتنظم المناخ وتقلل الاحتباس الحراري."}, {"q": "لماذا تناقصت أعداد الدب الأسود الآسيوي؟", "options": ["بسبب جفاف الأنهار", "بسبب هجرة الدببة إلى أوروبا", "بسبب الصيد الجائر"], "correct": 2, "why": "الدرس يذكر أن بعض حيوانات الغابات النفضية تتعرض للصيد الجائر، ومنها الدب الأسود الآسيوي."}, {"q": "ما الذي حل محل مساحات كبيرة من أشجار الغابات النفضية؟", "options": ["زراعة القمح والتفاح والكتان", "بناء المدن الصناعية فقط", "تحولها إلى صحاري ملحية"], "correct": 0, "why": "أُزيلت مساحات كبيرة من الغابات النفضية لتحل محلها زراعة القمح والتفاح والكتان."}, {"q": "أين يمتد نظام حشائش السافانا في قارة آسيا؟", "options": ["في جزر الفلبين", "في الهند وباكستان", "في سيبريا"], "correct": 1, "why": "يمتد نظام السافانا في الهند وباكستان بآسيا، ويختفي من قارة أوروبا."}, {"q": "لماذا تكون أشجار السافانا في آسيا أطول وأكثر كثافة من نظيرتها في إفريقيا؟", "options": ["لأن حرارة آسيا أقل", "لأن تربة آسيا مالحة", "لأن كمية الأمطار في آسيا أكبر منها في إفريقيا"], "correct": 2, "why": "زيادة كمية الأمطار في آسيا تجعل أشجار السافانا أطول وأكثر كثافة من السافانا الإفريقية."}, {"q": "توجد صحراء جوبي في…", "options": ["منغوليا وشمال الصين", "شمال إفريقيا", "وسط أوروبا"], "correct": 0, "why": "صحراء جوبي مثال الصحاري المعتدلة في آسيا، وتقع في منغوليا وشمال الصين."}, {"q": "يرجع قلة الأمطار في نظام الصحاري المعتدلة إلى…", "options": ["ارتفاع درجة الحرارة صيفًا", "وقوعها خلف سلاسل جبلية تمنع وصول الأمطار الموسمية", "قربها من البحر"], "correct": 1, "why": "وقوع هذه الصحاري خلف سلاسل جبلية يحجب عنها الأمطار الموسمية، فتقِل أمطارها."}, {"q": "يُعد نهر ميكونج في آسيا ثالث أنهار العالم من حيث…", "options": ["عمق المياه", "الطول", "التنوع البيولوجي"], "correct": 2, "why": "الدرس يذكر أن ميكونج ثالث أنهار العالم في التنوع البيولوجي، وأن الدانوب نهر أوروبا الأهم في هذا الجانب."}, {"q": "ما أكبر خليج في العالم وأحد أهم النظم البيئية البحرية المدارية؟", "options": ["خليج البنغال", "خليج المكسيك", "خليج فنلندا"], "correct": 0, "why": "خليج البنغال أكبر خليج في العالم، وفيه ثدييات بحرية وثروة سمكية هائلة."}, {"q": "لماذا تختفي الشعاب المرجانية من سواحل أوروبا وتظهر في جنوب وجنوب شرق آسيا؟", "options": ["لأن أوروبا لا تطل على بحار", "لأنها تنمو في المياه الدافئة بالمدارات ولا تلائمها برودة مياه أوروبا", "لأن مياه آسيا أقل ملوحة فقط"], "correct": 1, "why": "الشعاب المرجانية تحتاج مياهًا مدارية دافئة، لذلك تنمو قرب خط الاستواء في آسيا ولا توجد في مياه أوروبا الباردة."}, {"q": "تقع بلاد اليونان في…", "options": ["شمال غرب إفريقيا", "شرق قارة آسيا", "جنوب شرق قارة أوروبا"], "correct": 2, "why": "الدرس يحدد موقع اليونان جنوب شرق أوروبا، وتُطل على بحار مهمة ساعدت تجارتها البحرية."}, {"q": "لماذا وُصفت اليونان بأنها «البوابة الشرقية لأوروبا»؟", "options": ["لأن إنجازات حضارات الشرق القديم انتقلت من خلالها إلى أوروبا", "لأنها أقصى دولة في شمال أوروبا", "لأنها سيطرت على البحر المتوسط كله"], "correct": 0, "why": "موقعها المتميز جعلها معبرًا انتقلت عبره إنجازات حضارات الشرق القديم إلى القارة الأوروبية، فأثرت في ثقافتها."}, {"q": "كم استمر حكم البطالمة لمصر؟", "options": ["قرابة ألف عام", "قرابة ثلاثة قرون", "قرابة عشر سنوات"], "correct": 1, "why": "استمر حكم البطالمة لمصر قرابة ثلاثة قرون، واعتمدوا فيه على النظام الملكي الوراثي."}, {"q": "أي ملوك البطالمة أكمل بناء مكتبة الإسكندرية؟", "options": ["كليوباترا", "بطلميوس الأول", "بطلميوس الثاني"], "correct": 2, "why": "الدرس يصف بطلميوس الثاني بأنه كان محبًا للثقافة فأكمل بناء مكتبة الإسكندرية."}, {"q": "ما الذي منح روما أهمية كمركز للحضارة والتفاعل التجاري؟", "options": ["موقعها على البحر المتوسط كنقطة التقاء بين أوروبا وشمال إفريقيا والشرق الأدنى", "وقوعها على المحيط الأطلسي فقط", "وجودها في وسط الصحراء"], "correct": 0, "why": "موقع روما على البحر المتوسط جعلها ملتقى أوروبا وشمال إفريقيا والشرق الأدنى، فصارت مركزًا للحضارة والتبادل."}, {"q": "كيف سيطرت روما على جزر البحر المتوسط؟", "options": ["بعد تحالفها مع اليونان", "بعد هزيمتها لقرطاج", "بعد ضمها لمصر"], "correct": 1, "why": "الدرس يذكر أن روما سيطرت على جزر البحر المتوسط بعد هزيمتها لقرطاج، ثم على مقدونيا وسوريا."}, {"q": "لماذا عُرف البحر المتوسط في عهد الرومان بـ«البحيرة الرومانية»؟", "options": ["لأنه كان مغلقًا أمام التجارة", "لأنه جفّ في ذلك الوقت", "لأن روما سيطرت على سواحله حتى صارت مصر آخر دولة ضمتها"], "correct": 2, "why": "بعد ضم روما لمصر كانت قد بسطت سيطرتها على البحر المتوسط كله فعُرف بالبحيرة الرومانية."}, {"q": "دخلت المسيحية إلى مصر في منتصف القرن الأول الميلادي على يد…", "options": ["القديس مرقس في الإسكندرية", "القديس أنطونيوس في الصحراء الشرقية", "بطلميوس الثالث في منف"], "correct": 0, "why": "الدرس يذكر أن القديس مرقس نشر تعاليم المسيحية بالإسكندرية في منتصف القرن الأول الميلادي."}, {"q": "ما المؤسسة الدينية التي أنشأها القديس مرقس بالإسكندرية؟", "options": ["بيت الحكمة", "مدرسة الإسكندرية اللاهوتية وأول كنيسة بالمدينة", "مكتبة الإسكندرية"], "correct": 1, "why": "أسس القديس مرقس مدرسة الإسكندرية اللاهوتية وأنشأ أول كنيسة بالإسكندرية."}, {"q": "متى نشأت الرهبنة في مصر وعلى يد من؟", "options": ["منذ القرن العاشر الميلادي على يد الرومان", "منذ القرن الأول الميلادي على يد القديس مرقس", "منذ القرن الثالث الميلادي على يد القديس أنطونيوس"], "correct": 2, "why": "نشأت الرهبنة في مصر منذ القرن الثالث الميلادي على يد القديس أنطونيوس الذي اتجه إلى الصحراء، ومنها ظهرت الأديرة."}, {"q": "لماذا تعرض المسيحيون الأوائل في مصر للاضطهاد من الرومان؟", "options": ["بسبب تمسكهم بعقيدتهم", "بسبب رفضهم دفع الضرائب فقط", "بسبب تحالفهم مع قرطاج"], "correct": 0, "why": "الدرس يذكر أن اضطهاد الرومان للمسيحيين الأوائل كان بسبب تمسكهم بعقيدتهم."}, {"q": "اشتهرت بلاد اليونان القديمة بإنجازاتها في…", "options": ["استخراج البترول", "الفلسفة والعلوم والفنون", "صناعة الحرير والسفن"], "correct": 1, "why": "الدرس يذكر أن اليونان من أقدم البلاد التي ظهرت فيها الحضارات بأوروبا، واشتهرت بإنجازاتها في الفلسفة والعلوم والفنون."}]});
+Object.assign(QUIZ, {prep3: [{"q": "ما ترتيب قارة أمريكا الشمالية بين قارات العالم من حيث المساحة؟", "options": ["الثالثة بعد آسيا وإفريقيا", "الخامسة بعد أوروبا", "الأولى"], "correct": 0, "why": "الدرس يذكر أن أمريكا الشمالية ثالث قارات العالم مساحةً بعد آسيا وإفريقيا، وتليها أمريكا الجنوبية ثم أستراليا."}, {"q": "أطول سلسلة جبلية في العالم هي جبال…", "options": ["الهيمالايا في آسيا", "الإنديز في أمريكا الجنوبية", "الألب في أوروبا"], "correct": 1, "why": "جبال الإنديز تمتد في الجزء الغربي من أمريكا الجنوبية، وهي أطول سلسلة جبلية في العالم، وفيها مخزون عالمي من النحاس والقصدير."}, {"q": "تشغل هضبة غرب أستراليا نحو… من مساحة القارة.", "options": ["كل المساحة تقريبًا", "ربع المساحة ويغلب عليها الطابع الزراعي", "ثلثي المساحة ويغلب عليها الطابع الصحراوي"], "correct": 2, "why": "هضبة غرب أستراليا تشغل نحو ثلثي مساحة القارة، ويغلب عليها الطابع الصحراوي."}, {"q": "لماذا توجد في أستراليا مساحات محدودة من السهول الفيضية؟", "options": ["لقلة الأنهار الدائمة فمعظم أنهارها موسمية الجريان", "لأن سطحها كله جبال", "لأن أمطارها غزيرة طول العام"], "correct": 0, "why": "قلة الأنهار الدائمة في أستراليا وكثرة الأنهار الموسمية الجريان يفسران قلة سهولها الفيضية."}, {"q": "أهم نهرين في قارة أستراليا هما…", "options": ["الأمازون والبارانا", "مري ودارلنج", "المسيسيبي وكولورادو"], "correct": 1, "why": "الدرس يذكر نهرَي مري ودارلنج أهم أنهار القارة، وأنهما موسميا الجريان."}, {"q": "تمتلك قارات العالم الجديد احتياطيات كبيرة من معادن مثل…", "options": ["الفحم فقط", "الألماس في القطب الجنوبي", "اليورانيوم والحديد في أستراليا"], "correct": 2, "why": "الدرس يذكر احتياطيات كبيرة من معادن مثل اليورانيوم والحديد في أستراليا، ومصادر طاقة أحفورية في الأمريكتين."}, {"q": "كيف أدى الموقع الفلكي للأمريكتين إلى تنوع نظمهما البيئية؟", "options": ["لاتساع امتدادهما من دوائر العرض الباردة إلى الحارة", "لقربهما من القارة القطبية الجنوبية", "لأنهما تقعان على خط الاستواء فقط"], "correct": 0, "why": "امتداد الأمريكتين عبر نطاقات عرضية متباينة جعل نظمهما البيئية متنوعة."}, {"q": "نشأت حضارة المايا في…", "options": ["غرب أمريكا الجنوبية", "أقصى جنوب أمريكا الشمالية", "وسط أستراليا"], "correct": 1, "why": "الدرس يحدد نشأة حضارة المايا في أقصى جنوب أمريكا الشمالية، وكانت مؤلفة من مدن مستقلة تتحالف عند الحاجة."}, {"q": "في حضارة المايا كان الملك…", "options": ["يُختار بالانتخاب كل عام", "قائدًا عسكريًا فقط", "يجمع بين السلطتين السياسية والدينية"], "correct": 2, "why": "كان لكل مدينة ملك يجمع السلطتين السياسية والدينية، وكان يُنظر إليه كممثل للآلهة على الأرض."}, {"q": "مدينة «ماتشو بيتشو» الأثرية في بيرو شاهدة على تقدم حضارة…", "options": ["الإنكا في فن العمارة", "المايا في الفلك", "الأزتك في الزراعة"], "correct": 0, "why": "برعت حضارة الإنكا في العمارة، وشيّدت معابد وقصورًا من كتل حجرية ضخمة، ومن بقاياها مدينة ماتشو بيتشو في بيرو."}, {"q": "من الدوافع الاقتصادية للكشوف الجغرافية البحث عن طرق تجارية جديدة للوصول إلى…", "options": ["شمال أوروبا", "الهند وشرق آسيا دون المرور بطريق الحرير أو أراضي العثمانيين والمماليك", "أستراليا فقط"], "correct": 1, "why": "أراد الأوروبيون الوصول إلى الهند وشرق آسيا دون المرور بطريق الحرير البري أو الأراضي الخاضعة للعثمانيين والمماليك."}, {"q": "كانت أولى الرحلات الأوروبية الموثقة إلى أستراليا في القرن السابع عشر الميلادي لبحارة…", "options": ["إسبان", "بريطانيين", "هولنديين"], "correct": 2, "why": "الدرس ينسب أولى الرحلات الأوروبية الموثقة إلى أستراليا للبحارة الهولنديين في القرن السابع عشر."}, {"q": "المستكشف الذي وصل إلى الساحل الشرقي لأستراليا ورسم له خرائط تفصيلية وأعلن تبعيته لبريطانيا هو…", "options": ["جيمس كوك", "ماجلان", "كولومبوس"], "correct": 0, "why": "جيمس كوك وصل إلى الساحل الشرقي لأستراليا ورسم خرائط تفصيلية له وأعلن تبعيته لبريطانيا."}, {"q": "من الآثار السلبية للكشوف الجغرافية على السكان الأصليين…", "options": ["تحسن أحوالهم المعيشية فورًا", "تعرضهم للإبادة وانتشار أمراض وافدة لم تكن لديهم مناعة ضدها", "زيادة أعدادهم بسبب الهجرة الأوروبية"], "correct": 1, "why": "تعرض السكان الأصليون للإبادة، كما توفي كثير منهم بأمراض وافدة مثل الجدري والإنفلونزا لعدم وجود مناعة طبيعية لديهم."}, {"q": "لماذا لم تكن لدى سكان الأمريكتين الأصليين مناعة ضد الجدري والإنفلونزا؟", "options": ["لأنهم كانوا يعيشون في جبال عالية", "لأنهم لم يتناولوا الطعام الكافي", "لأن هذه الأمراض جاءت مع الأوروبيين ولم يعرفوها قبل ذلك"], "correct": 2, "why": "الأمراض الوافدة جاءت مع الأوروبيين، فلم يكن لدى السكان الأصليين مناعة طبيعية ضدها."}, {"q": "تشمل قارات العالم الجديد…", "options": ["الأمريكتين وأستراليا", "إفريقيا والقارة القطبية الجنوبية", "آسيا وأوروبا"], "correct": 0, "why": "مصطلح قارات العالم الجديد يشير إلى الأمريكتين (الشمالية والجنوبية) وقارة أستراليا."}, {"q": "تتكون حضارة المايا من…", "options": ["إمبراطورية واحدة مركزية", "عدد من المدن المستقلة تتحالف بينها عند الحاجة", "قبائل رحّل بلا مدن"], "correct": 1, "why": "تكونت حضارة المايا من مدن مستقلة، لكل مدينة جيشها الخاص وملكها، وكانت تتحالف معًا عند الحاجة."}, {"q": "من العوامل التي جعلت حكم محمد علي لمصر يتطلب تثبيت الدعائم…", "options": ["استقرار الأحوال الاقتصادية تمامًا", "قلة عدد سكان مصر", "تأخر الدولة العثمانية في إرسال مرتبات الحامية واضطراب أحوال البلاد"], "correct": 2, "why": "تأخر الدولة العثمانية في إرسال المرتبات كان يدفع الوالي لإرهاق المصريين بالضرائب فيثورون، أو يتأخر في دفع مرتبات الجنود فيثورون عليه."}, {"q": "ما القطاع الذي اعتبره محمد علي من أهم ركائز الدولة المصرية واستقلالها؟", "options": ["الجيش", "التعدين", "السياحة"], "correct": 0, "why": "أدرك محمد علي أهمية الجيش بوصفه درع الوطن وركيزة لاستقلال مصر وحماية حدودها."}, {"q": "من الصناعات التي أنشأها محمد علي…", "options": ["صناعة الطائرات", "غزل ونسج القطن والحرير وصناعة السكر ومضارب الأرز", "صناعة أجهزة الحاسوب"], "correct": 1, "why": "أنشأ مصانع غزل ونسج القطن والحرير، ومصانع السكر ومضارب الأرز ومصانع الأسلحة والملابس ومدابغ الجلود."}, {"q": "لماذا ازدهرت التجارة الداخلية والخارجية لمصر في عصر محمد علي؟", "options": ["بسبب انخفاض عدد السكان", "بسبب إلغاء الجيش", "بسبب ازدهار الزراعة والصناعة واستقرار الأمن الداخلي"], "correct": 2, "why": "ازدهار الزراعة والصناعة واستقرار الأمن الداخلي وتمهيد الطرق أدت إلى ازدهار التجارة الداخلية والخارجية."}, {"q": "ما سبب إرسال محمد علي حملة إلى الشام بعد معركة نافارين؟", "options": ["امتناع عبد الله باشا عن إرسال الأخشاب اللازمة لإعادة بناء الأسطول المصري", "رغبته في ضم أوروبا", "طلب من الدولة العثمانية بالتنازل عن مصر"], "correct": 0, "why": "تحطم الأسطول المصري في نافارين، وامتنع عبد الله باشا عن إرسال أخشاب إعادة بنائه، فأرسل محمد علي حملة برية وأخرى بحرية سيطرت على مدن الشام."}, {"q": "بعد وفاة عباس حلمي الأول تولى حكم مصر…", "options": ["إسماعيل باشا", "محمد سعيد باشا", "محمد علي باشا"], "correct": 1, "why": "محمد سعيد بن محمد علي تولى الحكم بعد وفاة عباس حلمي باشا الأول."}, {"q": "ما الذي حققته اللائحة السعيدية للفلاح؟", "options": ["إلغاء الزراعة", "إجباره على العمل في المصانع", "حق توريث الأرض لأبنائه وحرية تصريف محاصيله"], "correct": 2, "why": "اللائحة السعيدية جعلت للفلاح حق توريث الأرض لأبنائه وحرية تصريف محاصيله، وخففت عنه الضرائب."}, {"q": "من أعمال عصر سعيد باشا في المواصلات…", "options": ["إنشاء خطوط للسكك الحديدية ومد الخطوط التلغرافية حتى السودان", "حفر قناة السويس", "إنشاء مطارات دولية"], "correct": 0, "why": "أُنشئت خطوط سكك حديدية، ومدت التلغراف بين محافظات مصر وامتدت إلى السودان، وأنشئت مصلحة البريد."}, {"q": "«أريد أن تكون القناة ملكًا لمصر، لا أن تكون مصر ملكًا للقناة». هذه المقولة للخديو…", "options": ["عباس الأول", "إسماعيل", "سعيد"], "correct": 1, "why": "المقولة للخديو إسماعيل، وكان معترضًا على بعض شروط امتياز قناة السويس خوفًا من أن تصبح القناة دولة داخل الدولة."}, {"q": "ما الذي كان يخشاه الخديو إسماعيل من امتيازات قناة السويس؟", "options": ["أن تجف القناة", "أن تقل حركة الملاحة", "أن تصبح القناة دولة داخل الدولة وتتحكم في مصر"], "correct": 2, "why": "كان يخشى أن تصبح القناة كيانًا له امتيازات أجنبية يتحكم في مصر بدلًا من أن تكون ملكًا لها."}, {"q": "نظام «المراقبة الثنائية» الذي فُرض على مصر في عهد إسماعيل كان…", "options": ["مراقبًا ماليًا إنجليزيًا للإيرادات وآخر فرنسيًا للمصروفات", "مراقبين عثمانيين للجيش", "لجنة من علماء الأزهر"], "correct": 0, "why": "عُيّن مراقبان ماليان: إنجليزي لمراقبة الإيرادات وفرنسي لمراقبة المصروفات، وهو ما عُرف بالمراقبة الثنائية."}, {"q": "ما مهمة لجنة التحقيق العليا الأوروبية التي شُكلت في عهد إسماعيل؟", "options": ["تنظيم التعليم", "دراسة أسباب العجز المستمر في إيرادات الدولة المصرية", "الإشراف على الجيش"], "correct": 1, "why": "شُكلت لدراسة أسباب العجز المستمر في إيرادات الدولة، وجاء تقريرها بضرورة تنازل الخديو إسماعيل عن أملاكه."}, {"q": "ما الهدف من بناء الدولة الحديثة في عصر محمد علي؟", "options": ["تقليل عدد العاملين بالدولة", "الاعتماد على التجارة الخارجية فقط", "إقامة مؤسسات وجيش وتعليم وصناعة تُقوّي مصر"], "correct": 2, "why": "اتجه محمد علي إلى بناء مؤسسات الدولة الحديثة: جيش نظامي وتعليم وصناعة وزراعة وتجارة، لتقوية مصر واستقلالها."}, {"q": "أي مما يلي يُعد من مظاهر اهتمام محمد علي بالتعليم؟", "options": ["إرسال البعثات العلمية إلى أوروبا وإنشاء المدارس", "إغلاق المدارس", "الاعتماد على التعليم الديني فقط"], "correct": 0, "why": "من مظاهر نهضته التعليمية إرسال البعثات وإنشاء المدارس المتخصصة لتخريج الكوادر التي تحتاجها الدولة."}, {"q": "لماذا عُدّت سياسة محمد علي الخارجية محل تقييم في الكتاب؟", "options": ["لأنها كانت داخلية فقط", "لأنها حققت مكاسب لمصر في بعض المراحل وأرهقتها في مراحل أخرى", "لأنها لم تحدث أبدًا"], "correct": 1, "why": "الكتاب يطلب تقييم السياسة الخارجية بذكر إيجابياتها وسلبياتها، ومن سلبياتها استنزاف موارد مصر في حروب خارجية."}, {"q": "أي الخلفاء التاليين جاء ترتيبه بعد محمد علي مباشرة في سلسلة الحكم التي يدرسها الدرس؟", "options": ["إسماعيل ثم سعيد ثم عباس", "سعيد ثم عباس ثم إسماعيل", "عباس حلمي الأول ثم سعيد ثم إسماعيل"], "correct": 2, "why": "الدرس يتتبع خلفاء محمد علي بالترتيب: عباس حلمي الأول، ثم محمد سعيد، ثم الخديو إسماعيل."}, {"q": "«مصلحة البريد المصرية ومكاتبها الفرعية» أُنشئت في عصر…", "options": ["سعيد باشا", "محمد علي", "إسماعيل فقط"], "correct": 0, "why": "الدرس يذكر إنشاء مصلحة البريد ومكاتبها الفرعية ضمن أعمال عصر سعيد باشا في المواصلات."}, {"q": "تتشكل النظم البيئية في قارات العالم الجديد نتيجة…", "options": ["تشابه المناخ في كل القارات", "تنوع الموقع الفلكي وامتداد القارات بين نطاقات عرضية مختلفة", "قلة الأمطار في كل القارات"], "correct": 1, "why": "تنوع النظم البيئية في قارات العالم الجديد يرجع إلى اتساع امتدادها وتنوع مناخها وموقعها الفلكي."}, {"q": "حين يحوّل الإنسان نظامًا بيئيًا طبيعيًا إلى نظام يسيطر عليه، فإن أول ما يتأثر…", "options": ["درجة حرارة الشمس", "طول السنة", "خصائص النظام الأصلي وتنوعه الحيوي"], "correct": 2, "why": "سيطرة الإنسان على النظام البيئي تُغيّر خصائصه الأصلية وتقلل تنوعه الحيوي."}, {"q": "نظام الحشائش الباردة (الإستبس) يُستثمر اقتصاديًا في…", "options": ["الرعي وزراعة الحبوب", "زراعة الأرز الاستوائي", "جمع المطاط"], "correct": 0, "why": "نظام الحشائش الباردة يصلح للرعي وزراعة الحبوب، وهو من أكثر النظم استغلالًا اقتصاديًا."}, {"q": "من مقترحات الحد من تأثير الإنسان على نظام الحشائش المعتدلة…", "options": ["حرق الأعشاب كل عام", "ترشيد الرعي والزراعة والحفاظ على الغطاء النباتي", "زيادة الرعي الجائر"], "correct": 1, "why": "ترشيد الاستغلال والرعي وتنظيم الزراعة يحافظ على الغطاء النباتي ويحد من تدهور النظام."}, {"q": "من النظم البيئية المائية في قارات العالم الجديد…", "options": ["نظم الغابات الصنوبرية فقط", "الأنهار الجليدية فقط", "النظم النهرية والأراضي الرطبة العذبة والنظم البحرية"], "correct": 2, "why": "النظم المائية تشمل نظم المياه العذبة (نهرية وأراضي رطبة عذبة) ونظم المياه المالحة (بحرية وشعاب مرجانية ومانجروف)."}, {"q": "نظام «المانجروف» نظام بيئي…", "options": ["مالح ينمو على سواحل المناطق المدارية", "عذب في وسط الصحاري", "جليدي في القطب"], "correct": 0, "why": "المانجروف من نظم المياه المالحة التي تنمو على السواحل المدارية وتحميها من التآكل."}, {"q": "الشعاب المرجانية من النظم…", "options": ["الصحراوية", "البحرية المالحة", "العذبة النهرية"], "correct": 1, "why": "الشعاب المرجانية نظام بحري (مالح) ينمو في المياه المدارية الدافئة."}, {"q": "الغازات الدفيئة مثل ثاني أكسيد الكربون والميثان…", "options": ["تبرد الغلاف الجوي", "تمنع وصول ضوء الشمس تمامًا", "تحبس جزءًا من حرارة الشمس داخل الأرض"], "correct": 2, "why": "خلق الله هذه الغازات بنسب محددة لتحبس جزءًا من حرارة الشمس وتمنع تسربها إلى الفضاء، فيعتدل مناخ الأرض."}, {"q": "زيادة انبعاث الغازات الدفيئة بسبب النشاط البشري تؤدي إلى…", "options": ["ارتفاع درجة حرارة الأرض وتغير المناخ", "توقف الرياح", "انخفاض درجة حرارة الأرض"], "correct": 0, "why": "زيادة الغازات الدفيئة تحبس حرارة أكثر من اللازم فيرتفع متوسط حرارة الأرض وتحدث التغيرات المناخية."}, {"q": "من العوامل البشرية المؤثرة في النظم البيئية…", "options": ["دوران الأرض حول الشمس", "التوسع العمراني وإزالة الغابات", "الزلازل"], "correct": 1, "why": "التوسع العمراني وإزالة الغابات والأنشطة الصناعية من العوامل البشرية التي تغير النظم البيئية."}, {"q": "«أسبوع المياه الإقليمي» مبادرة تهدف إلى…", "options": ["زيادة صيد الأسماك بلا قيود", "بناء سدود جديدة فقط", "إدارة الموارد المائية والتعاون في الحفاظ عليها"], "correct": 2, "why": "المبادرة تدور حول إدارة المياه والتعاون الإقليمي في ترشيدها والحفاظ عليها، وقد اقترح الدرس تطبيقها في مصر والشرق الأوسط."}, {"q": "تبذل أستراليا جهودًا لإدارة نظمها المائية من خلال…", "options": ["تنظيم استخدام المياه والحفاظ على الأنهار والبحيرات", "تجفيف كل المستنقعات", "زيادة ضخ المياه الجوفية بلا حدود"], "correct": 0, "why": "إدارة النظم المائية في أستراليا تعتمد على تنظيم الاستهلاك وحماية النظم الطبيعية من التدهور."}, {"q": "أي مما يلي يعد من نتائج التغير المناخي على النظم البيئية؟", "options": ["زيادة خصوبة كل التربة", "تغير توزيع الكائنات وتهديد الشعاب المرجانية", "ثبات كل النظم كما هي"], "correct": 1, "why": "ارتفاع الحرارة يغير توزيع الكائنات ويضر بالشعاب المرجانية والحياة البحرية والنباتية."}, {"q": "الحفاظ على النظم البيئية يتطلب…", "options": ["تجفيف الأراضي الرطبة", "زيادة إزالة الغابات", "ترشيد استهلاك الموارد والحد من التلوث"], "correct": 2, "why": "الترشيد والحد من التلوث وحماية الموارد من أسس الحفاظ على النظم البيئية واستدامتها."}, {"q": "الأراضي الرطبة العذبة نظام بيئي…", "options": ["مائي عذب له أهمية في تنقية المياه وتخزينها", "صحراوي جاف", "جبلي شديد البرودة"], "correct": 0, "why": "الأراضي الرطبة العذبة من النظم المائية العذبة، ولها دور في تنقية المياه وتخزينها وحماية التنوع الحيوي."}, {"q": "لماذا تُعد قارات العالم الجديد مجالًا مهمًا لدراسة النظم البيئية؟", "options": ["لأن مناخها واحد لا يتغير", "لأنها تضم نماذج متنوعة من الغابات والحشائش والصحاري والنظم المائية", "لأنها كلها صحراء"], "correct": 1, "why": "اتساع هذه القارات وتنوع مناخها جعلها تضم نظمًا بيئية متعددة: غابات وحشائش وصحاري ونظم مائية."}]});
+
+const AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar=n=>String(n).split('').map(d=>AR[+d]||d).join('');
+
+function tidy(v){
+  return v.replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[^\u0621-\u064A\s]/g,' ').replace(/\s+/g,' ').trim().replace(/^ال/,'');
+}
+
+
+/* ---- sidebar nav ---- */
+const sbEl=document.getElementById('sb'), sbToggle=document.getElementById('sbToggle');
+function closeSb(){ if(sbEl){ sbEl.classList.remove('open'); if(sbToggle) sbToggle.setAttribute('aria-expanded','false'); if(sbToggle) sbToggle.textContent='☰ القائمة'; } }
+function sbLabel(open){ if(sbToggle) sbToggle.textContent = open ? '✕ إغلاق' : '☰ القائمة'; }
+if(sbToggle){ sbToggle.addEventListener('click',()=>{ const open=sbEl.classList.toggle('open'); sbToggle.setAttribute('aria-expanded',open?'true':'false'); sbLabel(open); }); }
+function renderPicker(mode){
+  const el = mode==='games'?gamesEl:mapsEl;
+  el.innerHTML = backbar(mode==='games'?'الألعاب':'الخرائط')
+    + '<h2 class="page">'+(mode==='games'?'الألعاب':'الخرائط')+'</h2>'
+    + '<p class="psub">اختار الصف الأول.</p>'
+    + '<div class="pick">'+STAGES.filter(s=>mode==='games' ? (QUIZ[s.id]&&QUIZ[s.id].length) : (MAPS[s.id]&&MAPS[s.id].length))
+        .map(s=>'<button type="button" class="btn live pickBtn" data-pick="'+s.id+'" data-mode="'+mode+'">'+s.name+'</button>').join('')+'</div>';
+  show(mode);
+}
+function sbGo(what){
+  closeSb();
+  document.querySelectorAll('.sbNav a').forEach(a=>a.classList.toggle('on', a.dataset.sb===what));
+  if(what==='games'||what==='maps'){ renderPicker(what); return; }
+  show('home');
+  const sel = what==='research'?'.rescard' : what==='coloring'?'.ccard' : what==='contact'?'#contact' : '#stages';
+  const el=document.querySelector(sel);
+  if(el) el.scrollIntoView({block:'start'});
+}
+document.querySelectorAll('[data-sb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sbGo(a.dataset.sb);}));
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]');
+  if(p){ const st=STAGES.find(x=>x.id===p.dataset.pick); if(st){ p.dataset.mode==='maps'?renderMaps(st):renderGames(st); } }
+});
+
+document.getElementById('stages').innerHTML = STAGES.map(s=>{
+  const hasMaps = !!(MAPS[s.id]&&MAPS[s.id].length), hasQuiz = !!(QUIZ[s.id]&&QUIZ[s.id].length);
+  const maps = (hasMaps
+      ? '<button type="button" class="btn live" data-go="maps" data-stage="'+s.id+'">الخرائط</button>'
+      : '<span class="btn off">الخرائط</span>')
+    + (hasQuiz
+      ? '<button type="button" class="btn live" data-go="games" data-stage="'+s.id+'">الألعاب</button>'
+      : '<span class="btn off">الألعاب</span>');
+  return '<article class="stage"><h3 class="sname">'+s.name+'</h3><div class="sbody">'
+    + '<div class="cover"><img src="'+s.cover+'" alt="غلاف نماذج امتحانات '+s.name+'"></div>'
+    + '<div class="acts">'
+    + '<a class="btn" href="'+s.book+'" target="_blank" rel="noreferrer">منهج الوزارة</a>'
+    + '<a class="btn" href="ask.html?b=social-'+s.id+'">اسأل الكتاب</a>'
+    + '<a class="btn" href="'+s.models+'" target="_blank" rel="noreferrer">النماذج</a>'
+    + maps + '</div></div></article>';
+}).join('')
+  + '<article class="stage rescard"><h3 class="sname">أبحاث <span class="kw">التاريخ الوطني</span> — تانية بكالوريا</h3>'
+  + '<div class="cbody"><div class="cover"><img src="research.jpg" alt="غلاف أبحاث التاريخ الوطني — تانية بكالوريا"></div>'
+  + '<div class="ctext"><p class="cnote">الأبحاث جاهزة للطلب على واتساب. ابعتلي وأنا برد عليك بالتفاصيل.</p>'
+  + '<div class="cchips"><span class="chip">أبحاث جاهزة للتقديم</span><span class="chip">تانية بكالوريا</span><span class="chip">تسليم على واتساب</span></div>'
+  + '<a class="btn live" href="'+RESEARCH_URL+'" target="_blank" rel="noreferrer">الأبحاث</a></div></div></article>'
+  + '<article class="stage ccard"><h3 class="sname">باك <span class="kw">كراسة التلوين</span> + الستيكرات</h3>'
+  + '<div class="cbody"><div class="cover"><img src="coloring.jpg" alt="غلاف باك كراسة التلوين"></div>'
+  + '<div class="ctext"><p class="cnote">باك لوحده: كراسة ١٠٠ صفحة تلوين وأنشطة تغذّي الذاكرة، ومعاها باك ستيكرات من المناهج التلاتة. جاهز للطلب على واتساب — ابعتلي وأنا برد عليك بالتفاصيل.</p>'
+  + '<div class="cchips"><span class="chip">١٠٠ صفحة</span><span class="chip">باك ستيكرات</span><span class="chip">تغذّي الذاكرة</span></div>'
+  + '<a class="btn live" href="'+COLORING_URL+'" target="_blank" rel="noreferrer">اطلب الباك</a></div></div></article>';
+
+const home=document.getElementById('home'), mapsEl=document.getElementById('maps'), gamesEl=document.getElementById('games');
+function show(which){
+  home.hidden = which!=='home';
+  mapsEl.hidden = which!=='maps';
+  gamesEl.hidden = which!=='games';
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){ const s=STAGES.find(x=>x.id===go.dataset.stage)||STAGES.find(x=>x.ready); go.dataset.go==='maps'?renderMaps(s):renderGames(s); }
+  const back=e.target.closest('[data-home]');
+  if(back) show('home');
+});
+
+function backbar(label){
+  return '<div class="backbar"><button type="button" class="back" data-home>→ رجوع للصفوف</button><span>'+label+'</span></div>';
+}
+
+function renderMaps(stage){
+  const list=MAPS[stage.id]||[]; currentMaps=list;
+  mapsEl.innerHTML = backbar('خرائط '+stage.name)
+    + '<h2 class="page">خرائط '+stage.name+'</h2>'
+    + (list.every(m=>m.prompt) ? '' : '<p class="psub">اكتب <span class="kw">اسم المكان</span> اللي عند كل رقم في الخانة اللي جنبه، وبعدين دوس «صحّح» وتشوف الصح والغلط والنتيجة.</p>')
+    + list.map((m,mi)=>'<section class="map"><h3 class="mtitle">'+m.title+'</h3>'
+        + (m.prompt ? '<p class="psub">'+m.prompt+'</p>' : '')
+        + '<div class="frame" style="aspect-ratio:'+m.ratio+'"><img src="'+m.img+'" alt="'+m.alt+'">'
+        + m.points.map(p=>'<span class="pin" style="left:'+p.x+'%;top:'+p.y+'%">'+ar(p.n)+'</span>').join('')
+        + '</div><div class="fields" data-map="'+mi+'">'
+        + m.points.map(p=>'<label class="field"><span class="fnum">'+ar(p.n)+'</span>'
+            + '<input class="fin" type="text" placeholder="'+(m.ph||'اسم المكان')+'" autocomplete="off" data-n="'+p.n+'"><em class="mark"></em></label>').join('')
+        + '</div><div class="bar"><button type="button" class="btn primary" data-check="'+mi+'">صحّح</button>'
+        + '<button type="button" class="btn" data-reset="'+mi+'">جرّب تاني</button>'
+        + '<span class="score" hidden></span></div><p class="verdict" hidden></p></section>').join('')
+    + '<p class="closing">الخرائط من كتاب الدراسات الاجتماعية، '+stage.name+'.</p>';
+  show('maps');
+  mapsEl.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>checkMap(+b.dataset.check));
+  mapsEl.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>resetMap(+b.dataset.reset));
+  mapsEl.querySelectorAll('.fin').forEach(inp=>inp.addEventListener('input',()=>{
+    const sec=inp.closest('section'); sec.querySelector('.score').hidden=true; sec.querySelector('.verdict').hidden=true;
+    inp.closest('.field').className='field';
+    inp.closest('.field').querySelector('.mark').textContent='';
+  }));
+}
+
+function checkMap(mi){
+  const m=(currentMaps||[])[mi]; const sec=mapsEl.querySelectorAll('.map')[mi];
+  let score=0;
+  sec.querySelectorAll('.field').forEach((f,i)=>{
+    const p=m.points[i]; const v=f.querySelector('.fin').value;
+    const ok=v.trim() && p.accept.some(a=>tidy(a)===tidy(v));
+    if(ok) score++;
+    f.className='field '+(ok?'ok':'no');
+    f.querySelector('.mark').textContent = ok?'صح':'الصح: '+p.name;
+  });
+  const sc=sec.querySelector('.score');
+  sc.textContent = ar(score)+' من '+ar(m.points.length)+' صح';
+  sc.className='score'+(score===m.points.length?' full':'');
+  sc.hidden=false;
+  const vd=sec.querySelector('.verdict');
+  vd.textContent = score===m.points.length ? 'كل الإجابات صح، ممتاز.' : 'شوف الغلط اللي بالأحمر، واكتب الاسم الصح وجرّب تاني.';
+  vd.hidden=false;
+}
+
+function resetMap(mi){
+  const sec=mapsEl.querySelectorAll('.map')[mi];
+  sec.querySelectorAll('.field').forEach(f=>{ f.className='field'; f.querySelector('.fin').value=''; f.querySelector('.mark').textContent=''; });
+  sec.querySelector('.score').hidden=true; sec.querySelector('.verdict').hidden=true;
+}
+
+function renderGames(stage){
+  const qs=QUIZ[stage.id]||[]; currentQuiz=qs; answered={};
+  gamesEl.innerHTML = backbar('ألعاب '+stage.name)
+    + '<h2 class="page">ألعاب '+stage.name+'</h2>'
+    + '<p class="psub">'+ar(qs.length)+' أسئلة اختيار من متعدد من منهج الصف. اختار إجابة واعرف على طول صح ولا غلط، ومعاها تفسير الإجابة.</p>'
+    + '<div class="qbar"><span>جاوبت <b class="done">٠</b> من '+ar(qs.length)+'</span><span>صح <b class="okcount">٠</b></span></div>'
+    + qs.map((q,i)=>'<section class="q"><p class="qt"><span class="qn">'+ar(i+1)+'</span>'+q.q+'</p>'
+        + '<div class="opts">'+q.options.map((o,oi)=>'<button type="button" class="opt" data-q="'+i+'" data-o="'+oi+'">'+o+'</button>').join('')+'</div>'
+        + '<p class="fb" hidden></p><p class="why" hidden></p></section>').join('')
+    + '<div class="bar"><button type="button" class="btn primary" id="resetQuiz">جرّب تاني</button><span class="score" id="quizScore" hidden></span></div>'
+    + '<p class="closing">الأسئلة من كتاب الدراسات الاجتماعية، '+stage.name+'.</p>';
+  show('games');
+  gamesEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.q,+b.dataset.o));
+  document.getElementById('resetQuiz').onclick=()=>renderGames(stage);
+}
+
+/* deep links: ?g=prep1&v=games  |  ?g=prep1&v=maps */
+window.addEventListener('load', function(){
+  try{
+    const q=new URLSearchParams(location.search), g=q.get('g'), v=q.get('v');
+    if(!g) return;
+    const st=STAGES.find(x=>x.id===g);
+    if(!st) return;
+    if(v==='maps' && MAPS[g]&&MAPS[g].length) renderMaps(st);
+    else if(v==='games' && QUIZ[g]&&QUIZ[g].length) renderGames(st);
+  }catch(e){}
+});
+
+let answered={};
+let currentMaps=[];
+let currentQuiz=[];
+function answer(qi,oi){
+  const qs=currentQuiz; const q=qs[qi]; if(answered[qi]) return;
+  answered[qi]=oi;
+  const sec=gamesEl.querySelectorAll('.q')[qi];
+  sec.querySelectorAll('.opt').forEach((b,bi)=>{
+    if(bi===q.correct) b.classList.add('right');
+    if(bi===oi && oi!==q.correct) b.classList.add('wrong');
+  });
+  const fb=sec.querySelector('.fb'); const ok=oi===q.correct;
+  fb.textContent = ok ? 'إجابة صح.' : 'إجابة غلط. الصح: '+q.options[q.correct];
+  fb.className='fb '+(ok?'ok':'no'); fb.hidden=false;
+  const why=sec.querySelector('.why'); why.textContent='التفسير: '+q.why; why.hidden=false;
+  const done=Object.keys(answered).length;
+  const okc=Object.keys(answered).filter(k=>answered[k]===qs[k].correct).length;
+  gamesEl.querySelector('.done').textContent=ar(done);
+  gamesEl.querySelector('.okcount').textContent=ar(okc);
+  const sc=document.getElementById('quizScore');
+  if(done===qs.length){ sc.textContent='نتيجتك '+ar(okc)+' من '+ar(qs.length); sc.className='score'+(okc===qs.length?' full':''); sc.hidden=false; }
+}
+</script>
+</body>
+</html>
