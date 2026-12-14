@@ -109,8 +109,9 @@ h1 span{color:var(--accent)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:900;color:var(--muted);
   background:0;border:0;font-family:inherit;cursor:pointer;padding:6px 0}
 .tab.on{color:var(--accent)}
-.tab i{width:20px;height:20px;border-radius:6px;background:currentColor;opacity:.16}
-.tab.on i{opacity:.85}
+.tab i{width:23px;height:23px;display:grid;place-items:center;background:none;opacity:1}
+.tab i svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on i svg{stroke-width:2.3}
 .note{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.8}
 .ltx{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .lsub{font-size:10.5px;font-weight:700;color:#8C3A12;opacity:.85}
@@ -137,7 +138,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٢.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٣.</div>
 
   <header>
     <div class="brand">
@@ -149,7 +150,7 @@ h1 span{color:var(--accent)}
 
   <!-- الرئيسية -->
   <section class="screen on" id="s-home">
-    <h1>أهلاً يا <span>محمد</span></h1>
+    <h1>أهلًا يا <span>محمد</span></h1>
     <div class="dates" id="dates">…</div>
 
     <div class="card dua">
@@ -158,14 +159,14 @@ h1 span{color:var(--accent)}
       <div class="src">بيتغيّر كل يوم</div>
     </div>
 
-    <div class="sect"><h2>منصاتك</h2><a href="../index.html">كل المنصات ←</a></div>
-    <div class="plats">
+    <div class="sect" id="platsHead"><h2>منصاتك</h2><a href="../index.html">كل المنصات ←</a></div>
+    <div class="plats" id="plats">
       <div class="card plat"><div class="logo-tile"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><ellipse cx="32" cy="33" rx="21" ry="9" transform="rotate(-22 32 33)" fill="none" stroke="#E4692A" stroke-width="4"/><path d="M32 20 L43 39 L21 39 Z" fill="#fff"/></svg></div><div class="ptxt"><b>الزمكان</b><span>دراسات اجتماعية</span></div><a class="go" href="../spacetime.html">ادخل</a></div>
       <div class="card plat"><div class="logo-tile"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><path d="M37 11 L19 37 h10 l-3 16 18-26 H34 Z" fill="#E4692A"/></svg></div><div class="ptxt"><b>Volt</b><span>علوم، كل المراحل</span></div><a class="go" href="../volt.html">ادخل</a></div>
       <div class="card plat"><div class="logo-tile"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#22252B"/><path d="M25 17 v30 M25 17 h7 a15 15 0 0 1 0 30 h-7" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="52" width="26" height="4" rx="2" fill="#E4692A"/></svg></div><div class="ptxt"><b>Deutsch Academy</b><span>لغة ألمانية</span></div><a class="go" href="../deutsch.html">ادخل</a></div>
     </div>
 
-    <div class="sect"><h2>مهامي</h2><a href="#plan">الجدول ←</a></div>
+    <div class="sect"><h2>مهامي</h2><a href="#plan">جدولي ←</a></div>
     <div class="card plat"><div class="pico" style="background:linear-gradient(140deg,#EE7A38,#BC5218)">✓</div>
       <div class="ptxt"><b>جدولي ومهامي</b><span id="planHome">لسه مفيش مهام</span></div>
       <button class="go" onclick="go('plan')">افتح</button></div>
@@ -176,7 +177,6 @@ h1 span{color:var(--accent)}
   <!-- اختبر نفسك -->
   <section class="screen" id="s-quiz">
     <div class="hdr"><button class="back" onclick="go('home')">→</button><div><h2>اختبر نفسك</h2><p>مرحلة ← ترم ← درس ← نوع الأسئلة</p></div></div>
-    <div class="steps"><div class="step on" id="st1"></div><div class="step" id="st2"></div><div class="step" id="st3"></div><div class="step" id="st4"></div></div>
 
     <div class="card block">
       <div class="blabel"><span>المادة</span><b id="pickSubject">الدراسات الاجتماعية</b></div>
@@ -207,7 +207,6 @@ h1 span{color:var(--accent)}
   <section class="screen" id="s-exam">
     <div class="hdr"><button class="back" onclick="go('quiz')">→</button><div><h2 id="examTitle">امتحان تجريبي</h2><p>الأسئلة دي أمثلة للعرض بس</p></div></div>
     <div class="qhead"><div class="pill" id="qcount">سؤال ١ من ٥</div><div class="timer" id="timer">الوقت ٠٠:٠٠</div></div>
-    <div class="bar"><i id="qbar" style="width:20%"></i></div>
     <div class="card">
       <div class="qtext" id="qtext"></div>
       <div id="answers"></div>
@@ -234,7 +233,7 @@ h1 span{color:var(--accent)}
       <div class="blabel"><span>مهامي</span><b id="planCount">٠</b></div>
       <div class="plan" id="planList"></div>
       <div class="padd"><input id="planInput" placeholder="اكتب مهمة… مثال: مراجعة الدرس الأول ٢٠ دقيقة" maxlength="120"><button onclick="addTask()">إضافة</button></div>
-      <div class="note">بيتخزن محليًا على جهازك (localStorage). المزامنة بين الأجهزة وتذكير المواعيد في مرحلة جاية.</div>
+      <div class="note">بيتخزن على جهازك. المزامنة بين الأجهزة وتذكير المواعيد في مرحلة جاية.</div>
     </div>
     <div class="card block" style="margin-top:10px">
       <div class="blabel"><span>ملاحظة</span></div>
@@ -260,11 +259,11 @@ h1 span{color:var(--accent)}
   </section>
 
   <nav class="tabbar">
-    <button class="tab on" data-t="home" onclick="go('home')"><i></i>الرئيسية</button>
-    <button class="tab" data-t="plat" onclick="go('home')"><i></i>المنصات</button>
-    <button class="tab" data-t="quiz" onclick="go('quiz')"><i></i>اختبر نفسك</button>
-    <button class="tab" data-t="plan" onclick="go('plan')"><i></i>جدولي</button>
-    <button class="tab" data-t="account" onclick="go('account')"><i></i>حسابي</button>
+    <button class="tab on" data-t="home" onclick="go('home')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.6 12 3.4l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></svg></i>الرئيسية</button>
+    <button class="tab" data-t="plat" onclick="goPlats()"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="2.2"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="2.2"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="2.2"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="2.2"/></svg></i>المنصات</button>
+    <button class="tab" data-t="quiz" onclick="go('quiz')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.2h6a2 2 0 0 1 2 2V20a1.6 1.6 0 0 1-1.6 1.6H8.6A1.6 1.6 0 0 1 7 20V5.2a2 2 0 0 1 2-2z"/><path d="M9.6 8.4h4.8"/><path d="M9.7 14.3l1.9 1.9 3.6-3.8"/></svg></i>اختبر نفسك</button>
+    <button class="tab" data-t="plan" onclick="go('plan')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4.2M16 2.8v4.2M3.2 10h17.6"/><path d="M7.8 14.2h3M7.8 17.6h6"/></svg></i>جدولي</button>
+    <button class="tab" data-t="account" onclick="go('account')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.4 20.6c1.3-3.9 4.1-5.8 7.6-5.8s6.3 1.9 7.6 5.8"/></svg></i>حسابي</button>
   </nav>
 </div>
 
@@ -308,10 +307,16 @@ function go(name){
   });
   window.scrollTo(0,0);
 }
+function goPlats(){
+  go('home');
+  var el = document.getElementById('platsHead');
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.dataset.t === 'plat'); });
+}
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v12-2026-12-14';
+var BUILD = 'v13-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -337,12 +342,6 @@ function opts(container, list, currentId, onPick){
     box.appendChild(b);
   });
 }
-function setSteps(termReady, lessonPicked){
-  document.getElementById('st1').classList.add('on');
-  document.getElementById('st2').classList.add('on');
-  document.getElementById('st3').classList.toggle('on', !!termReady);
-  document.getElementById('st4').classList.toggle('on', !!lessonPicked);
-}
 function renderQuiz(){
   var S=curSubj();
   document.getElementById('pickSubject').textContent=S.name_ar;
@@ -361,7 +360,6 @@ function renderQuiz(){
       + '<div class="note" style="font-size:11px">'+(S.reason_ar||'المنهج لسه مش منشور من الوزارة.')+'</div>';
     document.getElementById('pickStage').textContent='';
     startBtn.disabled=true; startBtn.hidden=true;
-    setSteps(false,false);
     return;
   }
   soonBox.hidden=true;
@@ -392,7 +390,6 @@ function renderQuiz(){
     lb.innerHTML='<div class="soonbox"><b class="soon">قريبًا</b><span>'+(T.reason_ar||'المنهج لسه مش منشور من الوزارة.')+'</span></div>';
     note.textContent='';
     startBtn.disabled=true; startBtn.hidden=true;
-    setSteps(false,false);
     return;
   }
   var units=T.units||[], byUnit={};
@@ -411,14 +408,13 @@ function renderQuiz(){
     });
   });
   document.getElementById('pickLesson').textContent = state.lesson ? lessonTitle(state.lesson) : 'اختار درس';
-  note.textContent = (S.id==='german') ? 'أسماء الدروس زي ما هي مكتوبة في المصدر الرسمي.' : 'أسماء الدروس متقروءة من فهرس كتاب الوزارة.';
+  note.textContent = (S.id==='german') ? 'أسماء الدروس زي ما هي مكتوبة في المصدر الرسمي.' : 'أسماء الدروس مأخوذة من فهرس كتاب الوزارة.';
 
   var qt=S.qtypes||[];
   if(!qt.some(function(q){return q.id===state.qtype;})) state.qtype=(qt[0]||{}).id;
   opts('qtypes', qt.map(function(q){return {id:q.id,label:q.label_ar};}), state.qtype, function(v){ state.qtype=v; renderQuiz(); });
   document.getElementById('qcount').textContent='٥ أسئلة';
   startBtn.disabled=!state.lesson; startBtn.hidden=false;
-  setSteps(true, !!state.lesson);
 }
 renderQuiz();
 
@@ -433,7 +429,7 @@ var BANK = [
 var exam = {i:0, score:0, picked:null};
 
 function startExam(){
-  if (!state.lesson){ alert('اختار درس الأول من القايمة'); return; }
+  if (!state.lesson){ alert('اختار الدرس الأول من القايمة'); return; }
   exam = {i:0, score:0, picked:null};
   document.getElementById('examTitle').textContent = lessonTitle(state.lesson) || 'امتحان تجريبي';
   go('exam');
@@ -451,7 +447,6 @@ function startExam(){
 function paintQ(){
   var q = BANK[exam.i];
   document.getElementById('qcount').textContent = 'سؤال ' + (exam.i+1) + ' من ' + BANK.length;
-  document.getElementById('qbar').style.width = Math.round((exam.i/BANK.length)*100) + '%';
   document.getElementById('qtext').textContent = q.q;
   var box = document.getElementById('answers');
   box.innerHTML = '';
@@ -478,7 +473,7 @@ function nextQ(){
     var sc = document.getElementById('score');
     sc.textContent = toAr(exam.score) + ' / ' + toAr(BANK.length);
     document.getElementById('scoreNote').textContent =
-      exam.score >= 4 ? 'ممتاز! كمل كده' : exam.score >= 3 ? 'كويس، محتاج مراجعة بسيطة' : 'محتاج تراجع الدرس تاني';
+      exam.score >= 4 ? 'ممتاز! كمّل كده' : exam.score >= 3 ? 'كويس، محتاج مراجعة بسيطة' : 'محتاج تراجع الدرس تاني';
     go('result');
     return;
   }
@@ -554,7 +549,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v12-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v13-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
