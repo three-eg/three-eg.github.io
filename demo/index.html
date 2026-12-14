@@ -454,7 +454,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v21-2026-12-14';
+var BUILD = 'v22-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -715,7 +715,7 @@ function signOut(){ sessSet(''); paintUser(); renderPlan(); authShow(true); go('
 /* أكواد المدرسين: الكود ← اسم المدرس ← صلاحية مدرس. مكان واحد بس، ويتعدل من هنا. */
 var TEACHER_CODES = [
   { code: '655660', name: 'محمد أشرف', active: true },
-  { code: '938383', name: 'كريم محسن', active: false }
+  { code: '938383', name: 'كريم محسن', active: true }
 ];
 function teacherByCode(c){ c = String(c || '').replace(/\s/g, ''); for (var i=0;i<TEACHER_CODES.length;i++){ if (TEACHER_CODES[i].code === c) return TEACHER_CODES[i]; } return null; }
 
@@ -965,7 +965,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v21-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v22-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
