@@ -137,7 +137,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١١.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٢.</div>
 
   <header>
     <div class="brand">
@@ -311,7 +311,7 @@ function go(name){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v11-2026-12-14';
+var BUILD = 'v12-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -554,7 +554,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v11-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v12-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
