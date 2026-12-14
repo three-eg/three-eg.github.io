@@ -134,7 +134,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٦.</div>
 
   <header>
     <div class="brand">
@@ -534,7 +534,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v5-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v6-2026-12-14';
 document.getElementById('verText').textContent = APP_VER;
 function showUpdBar(){ var b=document.getElementById('updBar'); if(b) b.hidden=false; }
 function dismissUpdate(){ var b=document.getElementById('updBar'); if(b) b.hidden=true; }
