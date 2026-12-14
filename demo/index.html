@@ -157,6 +157,44 @@ body.authon{overflow:hidden}
 .aextx span{font-size:11px;font-weight:800;color:var(--muted)}
 .tlink{display:block;width:100%;margin-top:12px;border:0;background:transparent;color:#8C3A12;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;text-decoration:underline;padding:6px 0}
 .tback{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;padding:0 0 12px}
+.tcard{display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer}
+.tci{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#EE7A38,#BC5218);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:0 0 auto}
+.tct{flex:1;min-width:0}
+.tct b{display:block;font-size:14px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.tct span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.7}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbtn{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 12px;text-align:right;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.pbtn b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.pbtn span{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.7}
+.pdrop{margin-bottom:6px}
+.pfile{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed rgba(228,105,42,.55);border-radius:14px;background:#FDF3E8;color:#8C3A12;font-size:12.5px;font-weight:900;cursor:pointer;text-align:center;padding:8px}
+.pfile input{display:none}
+.pnote{font-size:11px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:8px}
+.pmsg{margin-top:10px;font-size:12px;font-weight:800;color:#3C4048;background:#F6F2EC;border:1px solid var(--line);border-radius:12px;padding:9px 11px;line-height:1.8;word-break:break-word}
+.pres{margin-top:10px}
+.scards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.scard span{display:block;font-size:10.5px;font-weight:900;color:var(--muted);margin-bottom:4px}
+.scard b{font-size:15px;font-weight:900;color:var(--ink)}
+.scard.hl{background:linear-gradient(140deg,#EE7A38,#BC5218);border-color:transparent}
+.scard.hl span{color:rgba(255,255,255,.85)}
+.scard.hl b{color:#fff}
+.sgroup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.sghead{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.sgt{flex:1;min-width:0}
+.sgt b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.sgt span{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.7}
+.sdel{border:0;background:transparent;color:#B0453F;font-size:14px;cursor:pointer;font-family:inherit;padding:0 2px;flex:0 0 auto}
+.srow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.srow input{border:1px solid var(--line);border-radius:11px;padding:8px 9px;font-family:inherit;font-size:12px;background:#F7F3ED;color:var(--ink);outline:0;min-width:0}
+.sname{flex:1.4}
+.sphone{flex:1}
+.spaid{flex:0 0 78px;text-align:center}
+.sadd{display:flex;gap:6px;margin-top:8px}
+.sadd input{flex:1;border:1px solid var(--line);border-radius:11px;padding:9px;font-family:inherit;font-size:12px;background:#F7F3ED;color:var(--ink);outline:0;min-width:0}
+.sadd button{border:0;border-radius:11px;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:12px;padding:0 14px;cursor:pointer;box-shadow:0 3px 0 var(--accent-dark)}
+.sheetfoot{display:grid;gap:8px;margin-top:12px}
+.sheetfoot .cta{margin-top:0;height:46px;font-size:13px}
 .rolechip{font-size:10px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px solid rgba(228,105,42,.5);border-radius:999px;padding:3px 8px;margin-inline-end:8px}
 .logo-tile{width:42px;height:42px;flex:0 0 auto;border-radius:13px;overflow:hidden;box-shadow:0 6px 14px rgba(34,37,43,.16)}
 .logo-tile svg{display:block;width:100%;height:100%}
@@ -188,6 +226,14 @@ body.authon{overflow:hidden}
       <button class="cta" type="button" onclick="teacherSignIn()">دخول كمدرس</button>
     </div>
 
+    <div id="aPass" hidden>
+      <button class="tback" type="button" onclick="teacherClose()">→ رجوع</button>
+      <div class="afield"><label for="pPass">الباسورد</label><input id="pPass" type="password" maxlength="60" autocomplete="new-password" placeholder="اكتب باسورد"></div>
+      <div class="afield" id="pPass2Wrap"><label for="pPass2">تأكيد الباسورد</label><input id="pPass2" type="password" maxlength="60" autocomplete="new-password" placeholder="اكتبه تاني"></div>
+      <button class="cta" type="button" id="pBtn" onclick="passSubmit()">احفظ الباسورد</button>
+      <div class="anote" id="pNote"></div>
+      <button class="tlink" type="button" id="pForget" hidden onclick="passForget()">نسيت الباسورد؟</button>
+    </div>
     <div class="aerr" id="aErr" hidden></div>
     <div class="anote">بيتحفظ على الجهاز ده. تقدر تسجل خروج وتدخل بحساب تاني في أي وقت.</div>
     <div class="aexist" id="aExist" hidden></div>
@@ -195,7 +241,6 @@ body.authon{overflow:hidden}
 </div>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٢٠.</div>
 
   <header>
     <div class="brand">
@@ -319,16 +364,46 @@ body.authon{overflow:hidden}
     </div>
   </section>
 
+  <!-- المدرس -->
+  <section class="screen" id="s-teacher">
+    <div class="hdr"><button class="back" onclick="go('home')">→</button><div><h2>المدرس</h2><p>أدواتك وشيت طلبتك — على الجهاز ده</p></div></div>
+    <div class="card block tcard" onclick="go('pdf')"><div class="tci">PDF</div><div class="tct"><b>أدوات PDF</b><span>دمج، استخراج، حذف صفحات، تدوير، صور وسكان ← PDF</span></div><span class="go">افتح</span></div>
+    <div class="card block tcard" onclick="go('sheet')"><div class="tci">ش</div><div class="tct"><b>شيت الطلبة والدخل</b><span>المجموعات، الطلبة، المتحصل، المصاريف، والصافي</span></div><span class="go">افتح</span></div>
+    <div class="card block"><div class="note">كل حاجة هنا على جهازك: الملفات مبتترفعش لأي سيرفر، والشيت مش بيتزامن لوحده بين الموبايل واللابتوب. تقدر تنزّل نسخة احتياطية وترجعها على الجهاز التاني.</div></div>
+  </section>
+
+  <!-- أدوات PDF -->
+  <section class="screen" id="s-pdf">
+    <div class="hdr"><button class="back" onclick="go('teacher')">→</button><div><h2>أدوات PDF</h2><p>بتشتغل على الجهاز من غير رفع</p></div></div>
+    <div class="pgrid">
+      <button class="pbtn" onclick="pdfPick('merge')"><b>دمج</b><span>أكتر ملفات في ملف واحد</span></button>
+      <button class="pbtn" onclick="pdfPick('extract')"><b>استخراج صفحات</b><span>تطلع صفحات معيّنة في ملف</span></button>
+      <button class="pbtn" onclick="pdfPick('del')"><b>حذف صفحات</b><span>تشيل صفحات من الملف</span></button>
+      <button class="pbtn" onclick="pdfPick('rotate')"><b>تدوير</b><span>تعدّل اتجاه الصفحات</span></button>
+      <button class="pbtn" onclick="pdfPick('images')"><b>صور ← PDF</b><span>تحوّل صور لملف PDF</span></button>
+      <button class="pbtn" onclick="pdfPick('scan')"><b>سكان بالكاميرا</b><span>تصوّر وتطلع PDF</span></button>
+    </div>
+    <div id="pdfPanelWrap" hidden style="margin-top:14px"><div class="card" id="pdfPanel"></div></div>
+  </section>
+
+  <!-- الشيت -->
+  <section class="screen" id="s-sheet">
+    <div class="hdr"><button class="back" onclick="go('teacher')">→</button><div><h2>شيت الطلبة والدخل</h2><p>بيتحفظ في حسابك على الجهاز</p></div></div>
+    <div id="sheetBody"></div>
+  </section>
+
   <nav class="tabbar">
     <button class="tab on" data-t="home" onclick="go('home')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.6 12 3.4l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></svg></i>الرئيسية</button>
     <button class="tab" data-t="plat" onclick="goPlats()"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="2.2"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="2.2"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="2.2"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="2.2"/></svg></i>المنصات</button>
     <button class="tab" data-t="quiz" onclick="go('quiz')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.2h6a2 2 0 0 1 2 2V20a1.6 1.6 0 0 1-1.6 1.6H8.6A1.6 1.6 0 0 1 7 20V5.2a2 2 0 0 1 2-2z"/><path d="M9.6 8.4h4.8"/><path d="M9.7 14.3l1.9 1.9 3.6-3.8"/></svg></i>اختبر نفسك</button>
     <button class="tab" data-t="plan" onclick="go('plan')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5" width="17.6" height="16" rx="3"/><path d="M8 2.8v4.2M16 2.8v4.2M3.2 10h17.6"/><path d="M7.8 14.2h3M7.8 17.6h6"/></svg></i>جدولي</button>
+    <button class="tab" id="tabTeacher" data-t="teacher" onclick="go('teacher')" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h9M4 17h6"/><circle cx="17.5" cy="15.5" r="3.2"/><path d="M20 18.2l2 2"/></svg></i>المدرس</button>
     <button class="tab" data-t="account" onclick="go('account')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.4 20.6c1.3-3.9 4.1-5.8 7.6-5.8s6.3 1.9 7.6 5.8"/></svg></i>حسابي</button>
   </nav>
 </div>
 
 <script src="curriculum.js"></script>
+<script src="teacher.js"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -343,7 +418,7 @@ body.authon{overflow:hidden}
 /* ---------- دعاء اليوم ---------- */
 var DUAS = [
   ['اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبَّلًا', ''],
-  ['ربِّ زدني علمًا', 'سورة طه'],
+  ['وَقُل رَّبِّ زِدْنِي عِلْمًا', 'سورة طه · الآية ١١٤'],
   ['اللهم لا سهل إلا ما جعلته سهلًا', ''],
   ['اللهم انفعني بما علمتني، وعلّمني ما ينفعني', ''],
   ['حسبي الله ونعم الوكيل', ''],
@@ -358,15 +433,17 @@ var DUAS = [
 
 /* ---------- التنقل ---------- */
 function go(name){
-  ['home','quiz','exam','result','account','plan'].forEach(function(s){
+  ['home','quiz','exam','result','account','plan','teacher','pdf','sheet'].forEach(function(s){
     var el = document.getElementById('s-' + s);
     if (el) el.classList.toggle('on', s === name);
   });
-  var map = {home:'home', quiz:'quiz', exam:'quiz', result:'quiz', account:'account', plan:'plan'};
+  var map = {home:'home', quiz:'quiz', exam:'quiz', result:'quiz', account:'account', plan:'plan', teacher:'teacher', pdf:'teacher', sheet:'teacher'};
   document.querySelectorAll('.tab').forEach(function(t){
     t.classList.toggle('on', t.dataset.t === map[name]);
   });
   window.scrollTo(0,0);
+  if (name === 'sheet' && window.sheetRender) sheetRender();
+  if (name === 'pdf') { var w = document.getElementById('pdfPanelWrap'); if (w) w.hidden = true; }
 }
 function goPlats(){
   go('home');
@@ -377,7 +454,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v20-2026-12-14';
+var BUILD = 'v21-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -592,6 +669,11 @@ function paintUser(){
   }
   var rc = document.getElementById('roleChip');
   if (rc) rc.hidden = !(a && a.role === 'teacher');
+  var tt = document.getElementById('tabTeacher');
+  if (tt) tt.hidden = !(a && a.role === 'teacher');
+  if (!(a && a.role === 'teacher')) {
+    ['s-teacher','s-pdf','s-sheet'].forEach(function(id){ var el = document.getElementById(id); if (el) el.classList.remove('on'); });
+  }
   paintProgress();
 }
 
@@ -667,12 +749,18 @@ function teacherOpen(){
   if (i) setTimeout(function(){ try{ i.focus(); }catch(e){} }, 120);
 }
 function teacherClose(){
-  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher');
+  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher'), p = document.getElementById('aPass');
   if (t) t.hidden = true;
+  if (p) p.hidden = true;
   if (m) m.hidden = false;
+  pendingTeacher = null;
   aerr('');
   var c = document.getElementById('tCode'); if (c) c.value = '';
+  var q = document.getElementById('pPass'); if (q) q.value = '';
+  var q2 = document.getElementById('pPass2'); if (q2) q2.value = '';
 }
+var pendingTeacher = null, passMode = 'set';
+
 function teacherSignIn(){
   var c = (document.getElementById('tCode').value || '').replace(/\s/g, '');
   if (!c) { aerr('اكتب كود المدرس.'); return; }
@@ -681,9 +769,91 @@ function teacherSignIn(){
   if (!t.active) { aerr('الكود ده لسه مش مفعّل. كلم إدارة المنصة.'); return; }
   var a = accAll();
   var ex = a.filter(function(x){ return x.role === 'teacher' && x.tcode === t.code; })[0];
-  if (ex) { sessSet(ex.id); afterLogin(); return; }
-  var acc = { id: uid(), name: t.name, provider: 'teacher', role: 'teacher', tcode: t.code, created: Date.now() };
-  a.push(acc); accSave(a); sessSet(acc.id); afterLogin();
+  pendingTeacher = { code: t.code, name: t.name, accId: ex ? ex.id : null, hasPass: !!(ex && ex.passHash) };
+  passShow(pendingTeacher.hasPass ? 'enter' : 'set');
+}
+
+function passShow(mode){
+  passMode = mode;
+  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher'), p = document.getElementById('aPass');
+  if (m) m.hidden = true;
+  if (t) t.hidden = true;
+  if (p) p.hidden = false;
+  aerr('');
+  document.getElementById('pPass').value = '';
+  document.getElementById('pPass2').value = '';
+  var w2 = document.getElementById('pPass2Wrap'), btn = document.getElementById('pBtn'),
+      note = document.getElementById('pNote'), fg = document.getElementById('pForget');
+  if (mode === 'set'){
+    if (w2) w2.hidden = false;
+    if (btn) btn.textContent = 'احفظ الباسورد';
+    if (fg) fg.hidden = true;
+    if (note) note.textContent = 'ده أول دخول للمدرس، اختار باسورد لنفسك. الباسورد بيتحفظ مشفّر (هاش) على الجهاز، ومحدش يقدر يقراه — لا إدارة المنصة ولا أي حد. لو نسيته مفيش استرجاع، بس تقدر تمسح حساب المدرس من الجهاز وتدخل تاني بالكود.';
+  } else {
+    if (w2) w2.hidden = true;
+    if (btn) btn.textContent = 'دخول';
+    if (fg) fg.hidden = false;
+    if (note) note.textContent = 'اكتب باسورد حسابك.';
+  }
+  var i = document.getElementById('pPass');
+  if (i) setTimeout(function(){ try{ i.focus(); }catch(e){} }, 120);
+}
+
+function tB64(buf){ var b = new Uint8Array(buf), s = ''; for (var i=0;i<b.length;i++) s += String.fromCharCode(b[i]); return btoa(s); }
+function tSalt(){ var b = new Uint8Array(16); crypto.getRandomValues(b); return tB64(b); }
+function tHash(pass, saltB64, iter){
+  var enc = new TextEncoder();
+  var raw = Uint8Array.from(atob(saltB64), function(c){ return c.charCodeAt(0); });
+  return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']).then(function(k){
+    return crypto.subtle.deriveBits({ name:'PBKDF2', salt: raw, iterations: iter, hash:'SHA-256' }, k, 256);
+  }).then(function(bits){ return tB64(bits); });
+}
+
+function passSubmit(){
+  var pass = (document.getElementById('pPass').value || '');
+  if (!pendingTeacher) { aerr('ابدأ من كود المدرس.'); return; }
+  if (passMode === 'set'){
+    var p2 = (document.getElementById('pPass2').value || '');
+    if (pass.length < 6) { aerr('الباسورد ٦ حروف أو أرقام على الأقل.'); return; }
+    if (pass !== p2) { aerr('الباسوردين مش زي بعض.'); return; }
+    var salt = tSalt(), iter = 150000;
+    tHash(pass, salt, iter).then(function(h){
+      var a = accAll();
+      var ex = a.filter(function(x){ return x.id === pendingTeacher.accId; })[0];
+      if (ex){
+        ex.passHash = h; ex.passSalt = salt; ex.passIter = iter;
+      } else {
+        ex = { id: uid(), name: pendingTeacher.name, provider: 'teacher', role: 'teacher',
+               tcode: pendingTeacher.code, passHash: h, passSalt: salt, passIter: iter, created: Date.now() };
+        a.push(ex);
+      }
+      accSave(a); sessSet(ex.id); pendingTeacher = null; afterLogin();
+    }).catch(function(){ aerr('مش قادر أحفظ الباسورد على الجهاز ده. جرّب تاني.'); });
+    return;
+  }
+  var acc = accAll().filter(function(x){ return x.id === pendingTeacher.accId; })[0];
+  if (!acc) { aerr('الحساب مش موجود على الجهاز.'); return; }
+  tHash(pass, acc.passSalt, acc.passIter || 150000).then(function(h){
+    if (h !== acc.passHash) { aerr('الباسورد غلط.'); return; }
+    sessSet(acc.id); pendingTeacher = null; afterLogin();
+  }).catch(function(){ aerr('حصلت مشكلة. جرّب تاني.'); });
+}
+
+function passForget(){
+  if (!pendingTeacher || !pendingTeacher.accId) return;
+  var ok = confirm('مفيش استرجاع للباسورد. لو تمسح حساب المدرس ده من الجهاز، هتتحذف معاه بيانات الشيت والملفات المرتبطة بيه على الجهاز، وتدخل تاني بالكود وتعمل باسورد جديد. تكمل؟');
+  if (!ok) return;
+  var id = pendingTeacher.accId;
+  try { localStorage.removeItem('three_sheet_v1__' + id); localStorage.removeItem('three_plan_v1__' + id); localStorage.removeItem('three_prog_v1__' + id); } catch(e){}
+  accSave(accAll().filter(function(x){ return x.id !== id; }));
+  pendingTeacher = null;
+  aerr('');
+  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher'), p = document.getElementById('aPass');
+  if (p) p.hidden = true;
+  if (t) t.hidden = false;
+  if (m) m.hidden = true;
+  var c = document.getElementById('tCode'); if (c) c.value = '';
+  paintExisting();
 }
 
 /* تسجيل جوجل: بيشتغل أول ما يتحط معرّف عميل جوجل (Google OAuth Client ID) */
@@ -795,7 +965,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v20-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v21-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
