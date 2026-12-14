@@ -130,27 +130,85 @@ h1 span{color:var(--accent)}
 .padd input{flex:1;border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-family:inherit;font-size:12.5px;background:#F7F3ED;color:var(--ink);outline:0;min-width:0}
 .padd button{border:0;border-radius:13px;background:var(--accent);color:#fff;font-family:inherit;font-weight:900;font-size:12.5px;padding:0 15px;cursor:pointer;box-shadow:0 4px 0 var(--accent-dark)}
 .soon{font-size:9.5px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px dashed rgba(228,105,42,.5);border-radius:999px;padding:2px 7px;margin-inline-start:6px}
+.auth{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#FBF7F1,#F1E8DC);display:flex;align-items:center;justify-content:center;padding:22px 16px;overflow:auto}
+.auth[hidden]{display:none}
+body.authon{overflow:hidden}
+.acard{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px 18px;box-shadow:0 18px 44px rgba(34,37,43,.14)}
+.amark{width:54px;height:54px;border-radius:16px;background:#22252B;display:grid;place-items:center;margin:0 auto 12px}
+.amark svg{width:34px;height:34px}
+.acard h1{margin:0;text-align:center;font-size:22px;font-weight:900;color:var(--ink)}
+.asub{margin:8px 0 16px;text-align:center;font-size:12.5px;line-height:1.9;color:var(--muted);font-weight:700}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:14px;border:1px solid #DAD5CC;background:#fff;color:#22252B;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.gbtn:active{background:#F6F2EC}
+.gico{width:20px;height:20px;flex:0 0 auto}
+.ordiv{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:11.5px;font-weight:800}
+.ordiv:before,.ordiv:after{content:'';height:1px;background:var(--line);flex:1}
+.afield{margin-bottom:10px}
+.afield label{display:block;font-size:12px;font-weight:900;color:var(--muted);margin-bottom:6px}
+.afield input{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-family:inherit;font-size:14px;background:#F7F3ED;color:var(--ink);outline:0;box-sizing:border-box}
+.aerr{margin-top:10px;font-size:12px;font-weight:800;color:#8C3A12;background:#FDF3E8;border:1px dashed rgba(228,105,42,.5);border-radius:12px;padding:9px 11px;line-height:1.8}
+.anote{margin-top:10px;font-size:11px;line-height:1.8;color:var(--muted);font-weight:700;text-align:center}
+.aexist{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.aexhead{font-size:11.5px;font-weight:900;color:var(--muted);margin-bottom:8px}
+.aex{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#FBF7F1;border-radius:13px;padding:9px 11px;margin-bottom:7px;font-family:inherit;cursor:pointer;text-align:right}
+.aexav{width:34px;height:34px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;flex:0 0 auto}
+.aextx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aextx b{font-size:13px;font-weight:900;color:var(--ink)}
+.aextx span{font-size:11px;font-weight:800;color:var(--muted)}
+.tlink{display:block;width:100%;margin-top:12px;border:0;background:transparent;color:#8C3A12;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;text-decoration:underline;padding:6px 0}
+.tback{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;padding:0 0 12px}
+.rolechip{font-size:10px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px solid rgba(228,105,42,.5);border-radius:999px;padding:3px 8px;margin-inline-end:8px}
 .logo-tile{width:42px;height:42px;flex:0 0 auto;border-radius:13px;overflow:hidden;box-shadow:0 6px 14px rgba(34,37,43,.16)}
 .logo-tile svg{display:block;width:100%;height:100%}
 
 </style>
 </head>
 <body>
+<div class="auth" id="auth" hidden>
+  <div class="acard">
+    <div class="amark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 50 L70 26 L74 38 L23 52 Z" fill="#fff"/><circle cx="72" cy="32" r="6" fill="#fff"/><path d="M22 50 L82 44 L82 56 L22 52 Z" fill="#E4692A"/><circle cx="82" cy="50" r="6" fill="#E4692A"/><path d="M23 48 L74 62 L70 74 L22 50 Z" fill="#fff"/></svg></div>
+    <h1 id="aTitle">سجّل حسابك</h1>
+    <p class="asub" id="aSub">حسابك لوحده على الجهاز ده. بياناتك وتقدمك مش بيتشاركوا مع حد.</p>
+
+    <div id="aMain">
+      <button class="gbtn" id="gbtn" type="button" onclick="googleSignIn()">
+        <svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.2 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v7.8h12.6c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.5-10.2 6.5-16.9z"/><path fill="#FBBC05" d="M10.3 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.5 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.6-5.5l-7.6-5.9c-2.1 1.4-4.8 2.4-8 2.4-6.4 0-11.8-3.9-13.7-9.4l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+        <span>سجّل بحساب جوجل</span>
+      </button>
+      <div class="ordiv"><span>أو</span></div>
+      <div class="afield"><label for="aName">اسمك</label><input id="aName" type="text" placeholder="اكتب اسمك" maxlength="40" autocomplete="name"></div>
+      <div class="afield"><label for="aId">الجيميل أو رقم الموبايل</label><input id="aId" type="text" placeholder="name@gmail.com أو 01xxxxxxxxx" maxlength="60" autocomplete="username" dir="auto"></div>
+      <button class="cta" type="button" onclick="studentSignUp()">كمّل كطالب</button>
+      <button class="tlink" type="button" onclick="teacherOpen()">أنا مدرس · دخول بكود المدرس</button>
+    </div>
+
+    <div id="aTeacher" hidden>
+      <button class="tback" type="button" onclick="teacherClose()">→ رجوع لتسجيل الطالب</button>
+      <div class="afield"><label for="tName">اسم المدرس</label><input id="tName" type="text" placeholder="اكتب اسمك" maxlength="40"></div>
+      <div class="afield"><label for="tCode">كود المدرس</label><input id="tCode" type="password" inputmode="numeric" placeholder="اكتب الكود" maxlength="20" autocomplete="off"></div>
+      <button class="cta" type="button" onclick="teacherSignIn()">دخول كمدرس</button>
+    </div>
+
+    <div class="aerr" id="aErr" hidden></div>
+    <div class="anote">بيتحفظ على الجهاز ده. تقدر تسجل خروج وتدخل بحساب تاني في أي وقت.</div>
+    <div class="aexist" id="aExist" hidden></div>
+  </div>
+</div>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٨.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٩.</div>
 
   <header>
     <div class="brand">
       <div class="mark"><svg viewBox="0 0 100 100"><path d="M22 50 L70 26 L74 38 L23 52 Z" fill="#22252B"/><circle cx="72" cy="32" r="6" fill="#22252B"/><path d="M22 50 L82 44 L82 56 L22 52 Z" fill="#E4692A"/><circle cx="82" cy="50" r="6" fill="#E4692A"/><path d="M23 48 L74 62 L70 74 L22 50 Z" fill="#22252B"/></svg></div>
       <div class="bname">Three<small>THREE</small></div>
     </div>
-    <div class="avatar">م</div>
+    <span class="rolechip" id="roleChip" hidden>مدرس</span><div class="avatar" id="avatar" onclick="go('account')" style="cursor:pointer">·</div>
   </header>
 
   <!-- الرئيسية -->
   <section class="screen on" id="s-home">
-    <h1>أهلًا يا <span>محمد</span></h1>
+    <h1>أهلًا يا <span id="hname">…</span></h1>
     <div class="dates" id="dates">…</div>
 
     <div class="card dua">
@@ -243,13 +301,17 @@ h1 span{color:var(--accent)}
 
   <!-- حسابي -->
   <section class="screen" id="s-account">
-    <div class="hdr"><button class="back" onclick="go('home')">→</button><div><h2>حسابي</h2><p>لسه مش مبني، دي شاشة عرض</p></div></div>
-    <div class="card block"><div class="blabel"><span>الاسم</span><b>محمد أشرف</b></div><div class="note">تسجيل الدخول للطالب والمدرس هيتبني في مرحلة جاية.</div></div>
-    <div class="card block"><div class="blabel"><span>تقدّمي</span><b>٠ امتحان</b></div><div class="note">لسه مفيش امتحانات محفوظة.</div></div>
+    <div class="hdr"><button class="back" onclick="go('home')">→</button><div><h2>حسابي</h2><p>حسابك على الجهاز ده</p></div></div>
+    <div class="card block"><div class="blabel"><span>الاسم</span><b id="accName">—</b></div><div class="note" id="accMeta">—</div></div>
+    <div class="card block"><div class="blabel"><span>تقدّمي</span><b id="accProg">٠ امتحان</b></div><div class="note" id="accProgNote">لسه مفيش امتحانات محفوظة.</div></div>
     <div class="card block"><div class="blabel"><span>جدولي</span><b id="planAcct">٠ مهمة</b></div><div class="note">بتتحفظ على الجهاز. <a href="#plan" style="color:#E4692A;font-weight:900;text-decoration:none">افتح الجدول ←</a></div></div>
     <div class="card block" id="appCard"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
       <div class="note" style="margin-top:0">يتثبت على الشاشة الرئيسية ويتحدث لوحده.</div>
       <a class="cta" href="./" style="display:flex;align-items:center;justify-content:center;text-decoration:none">افتح الأبليكيشن</a>
+    </div>
+    <div class="card block"><div class="blabel"><span>الحساب</span><b>مستخدم عادي</b></div>
+      <div class="note" style="margin-top:0">كل حساب بياناته لوحده على الجهاز. مفيش حساب حد بيتفتح لوحده.</div>
+      <button class="cta ghost" style="margin-top:10px" onclick="signOut()">تسجيل الخروج</button>
     </div>
     <div class="card block"><div class="blabel"><span>التحديثات</span><b>تلقائي</b></div>
       <div class="note">الأبليكيشن بيدوّر على أي تحديث لوحده أول ما يفتح وكل ما ترجع له.</div>
@@ -316,7 +378,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v18-2026-12-14';
+var BUILD = 'v19-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -472,6 +534,7 @@ function nextQ(){
     if (window._t) clearInterval(window._t);
     var sc = document.getElementById('score');
     sc.textContent = toAr(exam.score) + ' / ' + toAr(BANK.length);
+    progAdd(state.lesson, exam.score, BANK.length);
     document.getElementById('scoreNote').textContent =
       exam.score >= 4 ? 'ممتاز! كمّل كده' : exam.score >= 3 ? 'كويس، محتاج مراجعة بسيطة' : 'محتاج تراجع الدرس تاني';
     go('result');
@@ -482,10 +545,182 @@ function nextQ(){
 }
 function toAr(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
 
+/* ---------- حسابات على الجهاز ---------- */
+var ACC_KEY = 'three_accounts_v1', SES_KEY = 'three_session_v1';
+function accAll(){ try{ var a = JSON.parse(localStorage.getItem(ACC_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function accSave(a){ try{ localStorage.setItem(ACC_KEY, JSON.stringify(a)); }catch(e){} }
+function sessGet(){ try{ return localStorage.getItem(SES_KEY) || ''; }catch(e){ return ''; } }
+function sessSet(id){ try{ if(id) localStorage.setItem(SES_KEY, id); else localStorage.removeItem(SES_KEY); }catch(e){} }
+function curAcc(){ var id = sessGet(); if(!id) return null; var a = accAll().filter(function(x){ return x.id === id; })[0]; return a || null; }
+function uid(){ return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function initials(n){ n = String(n || '').trim(); return n ? n.charAt(0) : '·'; }
+function esc2(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function progKey(){ var a = curAcc(); return 'three_prog_v1__' + (a ? a.id : 'guest'); }
+function progLoad(){ try{ var o = JSON.parse(localStorage.getItem(progKey()) || '{}'); if(!o || typeof o !== 'object') o = {}; if(!Array.isArray(o.exams)) o.exams = []; return o; }catch(e){ return {exams:[]}; } }
+function progSave(o){ try{ localStorage.setItem(progKey(), JSON.stringify(o)); }catch(e){} }
+function progAdd(lesson, score, total){
+  var o = progLoad();
+  o.exams.unshift({ lesson: lesson || '', score: score, total: total, ts: Date.now() });
+  o.exams = o.exams.slice(0, 50);
+  progSave(o); paintProgress();
+}
+
+function paintProgress(){
+  var o = progLoad(), n = o.exams.length;
+  var b = document.getElementById('accProg');
+  if (b) b.textContent = toAr(n) + ' امتحان';
+  var note = document.getElementById('accProgNote');
+  if (note) note.textContent = n ? ('آخر نتيجة: ' + toAr(o.exams[0].score) + ' / ' + toAr(o.exams[0].total)) : 'لسه مفيش امتحانات محفوظة.';
+}
+
+function paintUser(){
+  var a = curAcc(), n = a ? a.name : '';
+  var h = document.getElementById('hname'); if (h) h.textContent = n || '…';
+  var av = document.getElementById('avatar'); if (av) av.textContent = initials(n);
+  var an = document.getElementById('accName'); if (an) an.textContent = n || '—';
+  var am = document.getElementById('accMeta');
+  if (am) {
+    if (!a) { am.textContent = '—'; }
+    else {
+      var kind = a.role === 'teacher' ? 'حساب مدرس' : 'حساب طالب';
+      var how = a.provider === 'google' ? ('جوجل · ' + (a.email || ''))
+        : a.provider === 'email' ? (a.email || '')
+        : a.provider === 'teacher' ? 'دخول بكود المدرس'
+        : ('موبايل · ' + (a.phone || ''));
+      am.textContent = kind + ' · ' + how;
+    }
+  }
+  var rc = document.getElementById('roleChip');
+  if (rc) rc.hidden = !(a && a.role === 'teacher');
+  paintProgress();
+}
+
+function aerr(t){
+  var e = document.getElementById('aErr'); if (!e) return;
+  if (!t) { e.hidden = true; e.textContent = ''; return; }
+  e.hidden = false; e.textContent = t;
+}
+
+function paintExisting(){
+  var box = document.getElementById('aExist'); if (!box) return;
+  var a = accAll();
+  if (!a.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = '<div class="aexhead">حسابات على الجهاز ده</div>' + a.map(function(x){
+    return '<button class="aex" type="button" data-id="' + esc2(x.id) + '">'
+      + '<span class="aexav">' + esc2(initials(x.name)) + '</span>'
+      + '<span class="aextx"><b>' + esc2(x.name) + '</b><span>' + (x.role === 'teacher' ? 'مدرس' : (x.provider === 'google' ? 'طالب · جوجل' : 'طالب')) + '</span></span></button>';
+  }).join('');
+  box.querySelectorAll('.aex').forEach(function(b){ b.onclick = function(){ loginById(b.getAttribute('data-id')); }; });
+}
+
+function authShow(on){
+  var el = document.getElementById('auth'); if (!el) return;
+  el.hidden = !on;
+  document.body.classList.toggle('authon', !!on);
+  if (on) { aerr(''); teacherClose(); paintExisting(); var i = document.getElementById('aName'); if (i) setTimeout(function(){ try{ i.focus(); }catch(e){} }, 150); }
+}
+
+function afterLogin(){
+  authShow(false);
+  paintUser();
+  renderPlan();
+  go('home');
+}
+function loginById(id){ var a = accAll().filter(function(x){ return x.id === id; })[0]; if (!a) return; sessSet(a.id); afterLogin(); }
+function signOut(){ sessSet(''); paintUser(); renderPlan(); authShow(true); go('home'); }
+
+var TEACHER_CODE = '938383';
+function studentSignUp(){
+  var n = (document.getElementById('aName').value || '').trim();
+  var idv = (document.getElementById('aId').value || '').trim();
+  if (n.length < 2) { aerr('اكتب اسمك الأول.'); return; }
+  if (!idv) { aerr('اكتب جيميلك أو رقم موبايلك.'); return; }
+  var a = accAll(), acc = null, ex = null;
+  if (idv.indexOf('@') >= 0) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idv)) { aerr('الجيميل مش مكتوب صح.'); return; }
+    ex = a.filter(function(x){ return x.email && x.email.toLowerCase() === idv.toLowerCase(); })[0];
+    if (ex) { sessSet(ex.id); afterLogin(); return; }
+    acc = { id: uid(), name: n, email: idv, provider: 'email', role: 'student', created: Date.now() };
+  } else {
+    var d = idv.replace(/\D/g, '');
+    if (d.length < 8) { aerr('رقم الموبايل مش مكتوب صح.'); return; }
+    ex = a.filter(function(x){ return x.phone && x.phone.replace(/\D/g,'') === d; })[0];
+    if (ex) { sessSet(ex.id); afterLogin(); return; }
+    acc = { id: uid(), name: n, phone: idv, provider: 'phone', role: 'student', created: Date.now() };
+  }
+  a.push(acc); accSave(a); sessSet(acc.id); afterLogin();
+}
+
+function teacherOpen(){
+  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher');
+  if (m) m.hidden = true;
+  if (t) t.hidden = false;
+  aerr('');
+  var i = document.getElementById('tName');
+  if (i) setTimeout(function(){ try{ i.focus(); }catch(e){} }, 120);
+}
+function teacherClose(){
+  var m = document.getElementById('aMain'), t = document.getElementById('aTeacher');
+  if (t) t.hidden = true;
+  if (m) m.hidden = false;
+  aerr('');
+  var c = document.getElementById('tCode'); if (c) c.value = '';
+}
+function teacherSignIn(){
+  var n = (document.getElementById('tName').value || '').trim();
+  var c = (document.getElementById('tCode').value || '').replace(/\s/g, '');
+  if (n.length < 2) { aerr('اكتب اسمك الأول.'); return; }
+  if (!c) { aerr('اكتب كود المدرس.'); return; }
+  if (c !== TEACHER_CODE) { aerr('الكود غلط. راجع الكود مع إدارة المنصة وجرب تاني.'); return; }
+  var a = accAll();
+  var ex = a.filter(function(x){ return x.role === 'teacher' && String(x.name||'').trim() === n; })[0];
+  if (ex) { sessSet(ex.id); afterLogin(); return; }
+  var acc = { id: uid(), name: n, provider: 'teacher', role: 'teacher', created: Date.now() };
+  a.push(acc); accSave(a); sessSet(acc.id); afterLogin();
+}
+
+/* تسجيل جوجل: بيشتغل أول ما يتحط معرّف عميل جوجل (Google OAuth Client ID) */
+var GOOGLE_CLIENT_ID = '';
+function gisLoad(cb){
+  if (window.google && window.google.accounts && window.google.accounts.id) { cb(); return; }
+  var s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
+  s.onload = function(){ cb(); };
+  s.onerror = function(){ aerr('مش قادر أوصل لجوجل دلوقتي. جرّب تاني أو كمّل برقمك تحت.'); };
+  document.head.appendChild(s);
+}
+function googleSignIn(){
+  if (!GOOGLE_CLIENT_ID) {
+    aerr('الدخول بجوجل بيتفعّل حالًا. كمّل باسمك ورقمك تحت دلوقتي، وأول ما يتفعّل هتدخل بجوجل بضغطة.');
+    return;
+  }
+  gisLoad(function(){
+    try {
+      window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
+      window.google.accounts.id.prompt();
+    } catch(e) { aerr('حصلت مشكلة في تسجيل الدخول بجوجل. جرّب تاني.'); }
+  });
+}
+function onGoogleCredential(resp){
+  try {
+    var part = resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    var p = JSON.parse(decodeURIComponent(escape(atob(part))));
+    var email = p.email || '';
+    var name = p.name || p.given_name || email.split('@')[0];
+    var a = accAll();
+    var ex = a.filter(function(x){ return x.email && x.email.toLowerCase() === email.toLowerCase(); })[0];
+    if (ex) { sessSet(ex.id); afterLogin(); return; }
+    var acc = { id: uid(), name: name, email: email, provider: 'google', role: 'student', created: Date.now() };
+    a.push(acc); accSave(a); sessSet(acc.id); afterLogin();
+  } catch(e) { aerr('حصلت مشكلة في تسجيل الدخول بجوجل. جرّب تاني.'); }
+}
+
 /* ---------- جدولي ومهامي (محلي) ---------- */
-var PLAN_KEY = 'three_plan_v1';
-function planLoad(){ try{ return JSON.parse(localStorage.getItem(PLAN_KEY) || '[]'); }catch(e){ return []; } }
-function planSave(a){ try{ localStorage.setItem(PLAN_KEY, JSON.stringify(a)); }catch(e){} }
+function planKey(){ var a=curAcc(); return 'three_plan_v1__' + (a ? a.id : 'guest'); }
+function planLoad(){ try{ return JSON.parse(localStorage.getItem(planKey()) || '[]'); }catch(e){ return []; } }
+function planSave(a){ try{ localStorage.setItem(planKey(), JSON.stringify(a)); }catch(e){} }
 function renderPlan(){
   var a = planLoad();
   var list = document.getElementById('planList');
@@ -548,8 +783,14 @@ renderPlan();
   }
 })();
 
+/* ---------- تشغيل الحساب ---------- */
+(function(){
+  if (curAcc()) { authShow(false); } else { authShow(true); }
+  paintUser();
+})();
+
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v18-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v19-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
