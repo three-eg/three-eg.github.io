@@ -137,7 +137,7 @@ h1 span{color:var(--accent)}
 <body>
 <div id="updBar" hidden><span>تحديث متاح · <b>نسخة جديدة جاهزة</b></span><span style="display:flex;gap:6px;align-items:center"><button class="u" onclick="applyUpdate()">تحديث</button><button class="x" onclick="dismissUpdate()">×</button></span></div>
 <div class="wrap">
-  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ٩.</div>
+  <div class="demo-note">⚙ نسخة تجريبية للمعاينة: الشاشات بتشتغل، والامتحانات بمحتوى تجريبي · إصدار ١٠.</div>
 
   <header>
     <div class="brand">
@@ -311,6 +311,7 @@ function go(name){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
+var BUILD = 'v10-2026-12-14';
 var state = {subject:'social', stage:'', term:'t1', lesson:'', qtype:''};
 
 function curSubj(){ return CUR.subjects.filter(function(s){return s.id===state.subject;})[0] || CUR.subjects[0]; }
@@ -359,6 +360,9 @@ function renderQuiz(){
   cards.forEach(function(c){ c.hidden=false; });
 
   var G=curGrade();
+  /* المرحلة لازم تكون من صفوف المادة نفسها؛ أي صف من مادة تانية يتشال */
+  if(!S.grades.some(function(g){return g.id===state.stage;})) state.stage=S.grades[0].id;
+  G=curGrade();
   state.stage=G.id;
   document.getElementById('pickStage').textContent=G.name_ar;
   opts('stages', S.grades.map(function(g){return {id:g.id,label:g.name_ar};}), G.id, function(v){
@@ -542,7 +546,17 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v9-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v10-2026-12-14';
+/* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
+(function(){
+  try{
+    if(sessionStorage.getItem('three_stamp')==='1') return;
+    fetch('index.html?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+      var m=t.match(/var BUILD = '([^']+)'/);
+      if(m && m[1] && m[1]!==BUILD){ sessionStorage.setItem('three_stamp','1'); location.reload(); }
+    }).catch(function(){});
+  }catch(e){}
+})();
 document.getElementById('verText').textContent = APP_VER;
 function showUpdBar(){ var b=document.getElementById('updBar'); if(b) b.hidden=false; }
 function dismissUpdate(){ var b=document.getElementById('updBar'); if(b) b.hidden=true; }
