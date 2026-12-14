@@ -2,3 +2,5 @@ images/*
 !images/volt-*.jpg
 !images/deutsch-*.jpg
 src.html
+!images/maps/
+!images/maps/*.jpg
