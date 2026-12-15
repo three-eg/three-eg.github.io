@@ -458,7 +458,7 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=33"></script>
+<script src="teacher.js?v=34"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -509,7 +509,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v33-2026-12-14';
+var BUILD = 'v34-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -995,7 +995,7 @@ function gisMount(){
   if (!host || host.getAttribute('data-on') === '1') return;
   gisLoad(function(){
     try {
-      window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential, ux_mode: 'redirect', login_uri: (location.origin + location.pathname) });
+      window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
       window.google.accounts.id.renderButton(host, { type:'standard', theme:'outline', size:'large', text:'continue_with', shape:'pill', logo_alignment:'center', locale:'ar', width: 320 });
       host.setAttribute('data-on','1');
       var g = document.getElementById('gbtn'); if (g) g.hidden = true;
@@ -1126,7 +1126,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v33-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v34-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
