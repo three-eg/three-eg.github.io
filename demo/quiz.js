@@ -202,6 +202,23 @@ function paperMeta(){
   };
 }
 
+
+function wmItem(pos){
+  return '<span class="wmi ' + pos + '">'
+    + '<span class="wmlogo">' + LOGO + '</span>'
+    + '<b>الزمكان · The Spacetime</b>'
+    + '<i>نسخة الطالب — مش للطباعة أو التوزيع</i>'
+    + '</span>';
+}
+function wmHtml(){
+  var pos = ['tl','tr','ml','mr','bl','br'];
+  return '<div class="wm back">' + pos.map(wmItem).join('') + '</div>';
+}
+function wmFront(){
+  var pos = ['tl','tr','ml','mr','bl','br'];
+  return '<div class="wm front">' + pos.map(wmItem).join('') + '</div>';
+}
+
 function renderPaper(){
   var P = Q.paper; if (!P) return;
   var m = paperMeta();
@@ -229,9 +246,13 @@ function renderPaper(){
 
   var sheet = el('pqSheet');
   if (!sheet) return;
-  sheet.innerHTML = head + table
+  sheet.innerHTML = wmHtml()
+    + '<div class="sheetIn">'
+    + head + table
     + '<div class="pqbody">' + body + '</div>'
-    + '<div class="pfoot"><span>الزمكان · thespacetime</span><span>' + (P.mode === 'exam' ? 'وضع الامتحان' : 'وضع التدريب') + '</span></div>';
+    + '<div class="pfoot"><span>الزمكان · thespacetime</span><span>' + (P.mode === 'exam' ? 'وضع الامتحان' : 'وضع التدريب') + '</span></div>'
+    + '</div>'
+    + wmFront();
 
   var st = el('pStatus');
   if (st) st.textContent = (P.mode === 'exam' ? 'وضع الامتحان' : 'وضع التدريب') + ' · ' + tAr(P.qs.length) + ' أسئلة · ' + tAr(total) + ' درجة';
