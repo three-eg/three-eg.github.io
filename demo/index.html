@@ -385,8 +385,8 @@ body.authon{overflow:hidden}
     <div class="card block"><div class="blabel"><span>تقدّمي</span><b id="accProg">٠ امتحان</b></div><div class="note" id="accProgNote">لسه مفيش امتحانات محفوظة.</div></div>
     <div class="card block"><div class="blabel"><span>جدولي</span><b id="planAcct">٠ مهمة</b></div><div class="note">بتتحفظ على الجهاز. <a href="#plan" style="color:#E4692A;font-weight:900;text-decoration:none">افتح الجدول ←</a></div></div>
     <div class="card block" id="appCard"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
-      <div class="note" style="margin-top:0">يتثبت على الشاشة الرئيسية ويتحدث لوحده.</div>
-      <a class="cta" href="./" style="display:flex;align-items:center;justify-content:center;text-decoration:none">افتح الأبليكيشن</a>
+      <div class="note" style="margin-top:0">نزّل ملف الأبليكيشن وثبته على الموبايل. التحديثات بتوصل لوحدها.</div>
+      <a class="cta" href="Three-1.0.1.apk" download style="display:flex;align-items:center;justify-content:center;text-decoration:none">نزّل الأبليكيشن (APK)</a>
     </div>
     <div class="card block"><div class="blabel"><span>الحساب</span><b>مستخدم عادي</b></div>
       <div class="note" style="margin-top:0">كل حساب بياناته لوحده على الجهاز. مفيش حساب حد بيتفتح لوحده.</div>
@@ -438,7 +438,7 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=29"></script>
+<script src="teacher.js?v=30"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -489,7 +489,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v29-2026-12-14';
+var BUILD = 'v30-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -1025,6 +1025,20 @@ renderPlan();
   }
 })();
 
+
+/* ---------- حماية الرجوع: يفضل جوه الأبليكيشن ---------- */
+(function(){
+  try{
+    if (location.hash !== '#app') { history.replaceState({threeApp:1}, '', location.pathname + location.search + '#app'); }
+    history.pushState({threeApp:1}, '', location.pathname + location.search + '#app');
+    window.addEventListener('popstate', function(){
+      history.pushState({threeApp:1}, '', location.pathname + location.search + '#app');
+      var h = document.getElementById('s-home');
+      if (h) go('home');
+    });
+  }catch(e){}
+})();
+
 /* ---------- تشغيل الحساب ---------- */
 (function(){
   if (curAcc()) { authShow(false); } else { authShow(true); }
@@ -1032,7 +1046,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v29-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v30-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
