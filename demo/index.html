@@ -257,10 +257,10 @@ body.authon{overflow:hidden}
 .pqbody{margin-top:12px}
 .qitem{padding:10px 0;border-bottom:1px dashed #E6E0D6}
 .qitem:last-child{border-bottom:0}
-.qh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .qn{width:22px;height:22px;border-radius:7px;background:#22252B;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto}
 .qtype{font-size:10.5px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px solid rgba(228,105,42,.35);border-radius:999px;padding:2px 8px}
-.qm{margin-inline-start:auto;font-size:10.5px;font-weight:900;color:#6E675D}
+.qm{font-size:10.5px;font-weight:900;color:#6E675D}
 .qtx{font-size:13.5px;font-weight:900;line-height:1.95;margin:2px 0 8px}
 .pchoices{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
 .pchoice{display:flex;align-items:flex-start;gap:7px;border:1px solid #E6E0D6;background:#FCFAF7;border-radius:10px;padding:7px 9px;font-family:inherit;font-size:12.5px;font-weight:700;text-align:right;cursor:pointer;color:#1F2226}
@@ -305,7 +305,8 @@ body.authon{overflow:hidden}
 @media print{
   @page{size:A4;margin:0}
   html,body{background:#fff!important}
-  .tabbar,.hdr,.pbar,.ptoa,.cta,#pReview,#pFinish,.auth,#splash,.updbar{display:none!important}
+  header,#updBar,.tabbar,.hdr,.pbar,.ptoa,.cta,#pReview,#pFinish,.auth,#splash,.updbar{display:none!important}
+  .wrap{max-width:none!important;padding:0!important}
   .screen{display:none!important}
   #s-paper{display:block!important}
   #s-paper .paperwrap{overflow:visible;padding:0}
@@ -326,8 +327,8 @@ body.authon{overflow:hidden}
 .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .wm.front{z-index:2;mix-blend-mode:multiply}
 .wmi{position:absolute;display:flex;align-items:center;gap:6px;transform:rotate(-19deg);white-space:nowrap;color:#8C3A12;font-weight:900;line-height:1.15}
-.wm.back .wmi{opacity:.16}
-.wm.front .wmi{opacity:.09}
+.wm.back .wmi{opacity:.19}
+.wm.front .wmi{opacity:.10}
 .wmi .wmlogo{width:18px;height:18px;border-radius:6px;background:#22252B;display:grid;place-items:center;flex:0 0 auto}
 .wmi .wmlogo svg{width:11px;height:11px}
 .wmi b{font-size:12px;letter-spacing:.02em}
@@ -341,8 +342,8 @@ body.authon{overflow:hidden}
 .wmi.br{bottom:4%;left:3%}
 @media print{
   .wmi{color:#7A3310}
-  .wm.back .wmi{opacity:.20}
-  .wm.front .wmi{opacity:.11}
+  .wm.back .wmi{opacity:.22}
+  .wm.front .wmi{opacity:.12}
   .wm.front .wmi i{display:block}
 }
 </style>
@@ -594,8 +595,8 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=38"></script>
-<script src="quiz.js?v=38"></script>
+<script src="teacher.js?v=40"></script>
+<script src="quiz.js?v=40"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -646,7 +647,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v38-2026-12-14';
+var BUILD = 'v40-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -1261,7 +1262,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v38-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v40-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
