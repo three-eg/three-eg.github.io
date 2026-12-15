@@ -229,6 +229,96 @@ body.authon{overflow:hidden}
 .logo-tile{width:42px;height:42px;flex:0 0 auto;border-radius:13px;overflow:hidden;box-shadow:0 6px 14px rgba(34,37,43,.16)}
 .logo-tile svg{display:block;width:100%;height:100%}
 
+
+/* ---------- ورقة الامتحان ---------- */
+.pbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pbtn{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:9px 14px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)}
+.pbtn.small{padding:7px 12px;font-size:11.5px;margin-top:8px}
+.pchip{margin-inline-start:auto;font-size:11px;font-weight:900;color:var(--accent);background:var(--accent-soft);padding:6px 11px;border-radius:999px}
+.ptoa{font-size:11.5px;font-weight:800;color:#8C3A12;background:#FDF3E8;border:1px dashed rgba(228,105,42,.5);border-radius:12px;padding:9px 11px;margin-bottom:10px;line-height:1.8}
+.paperwrap{overflow-x:auto;padding-bottom:6px}
+.sheet{width:210mm;min-height:297mm;box-sizing:border-box;padding:14mm 13mm;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:#1F2226;margin:0 auto;font-size:13px;line-height:1.95}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2.5px solid #22252B;padding-bottom:10px}
+.pbrand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pmark{width:36px;height:36px;border-radius:11px;background:#22252B;display:grid;place-items:center}
+.pmark svg{width:22px;height:22px}
+.pname{display:flex;flex-direction:column;line-height:1.25}
+.pname b{font-size:13px;font-weight:900}
+.pname i{font-size:9px;font-style:normal;letter-spacing:.14em;color:#8A8378;font-weight:800}
+.pttl{flex:1;text-align:center}
+.pttl h1{font-size:16px;font-weight:900;line-height:1.6}
+.pttl p{font-size:11.5px;font-weight:800;color:#3C3A36}
+.pttl .psmall{font-size:10.5px;color:#8A8378}
+.pfields{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#3C3A36;margin-top:10px}
+.pmarks{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px;font-weight:900;table-layout:fixed}
+.pmarks th,.pmarks td{border:1px solid #C9C2B7;padding:4px 2px;text-align:center}
+.pmarks th{background:#F6F2EC}
+.pmarks .ptot{background:#FDF3E8;color:#8C3A12}
+.pqbody{margin-top:12px}
+.qitem{padding:10px 0;border-bottom:1px dashed #E6E0D6}
+.qitem:last-child{border-bottom:0}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.qn{width:22px;height:22px;border-radius:7px;background:#22252B;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto}
+.qtype{font-size:10.5px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px solid rgba(228,105,42,.35);border-radius:999px;padding:2px 8px}
+.qm{margin-inline-start:auto;font-size:10.5px;font-weight:900;color:#6E675D}
+.qtx{font-size:13.5px;font-weight:900;line-height:1.95;margin:2px 0 8px}
+.pchoices{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.pchoice{display:flex;align-items:flex-start;gap:7px;border:1px solid #E6E0D6;background:#FCFAF7;border-radius:10px;padding:7px 9px;font-family:inherit;font-size:12.5px;font-weight:700;text-align:right;cursor:pointer;color:#1F2226}
+.pchoice .pc{width:18px;height:18px;border-radius:50%;border:1.5px solid #C9C2B7;display:grid;place-items:center;font-size:10px;font-weight:900;flex:0 0 auto;color:#6E675D}
+.pchoice.sel{background:#FDF3E8;border-color:var(--accent)}
+.pchoice.right{background:#EAF6EE;border-color:#3E9B62}
+.pchoice.wrong{background:#FBECEC;border-color:#C0453F}
+.pchoice.right .pc{border-color:#3E9B62;color:#3E9B62}
+.pchoice.wrong .pc{border-color:#C0453F;color:#C0453F}
+.plines{display:none}
+.pans{width:100%;box-sizing:border-box;border:0;border-bottom:1px dotted #C9C2B7;border-radius:0;background:transparent;font-family:inherit;font-size:13px;line-height:1.95;padding:4px 2px;resize:vertical;color:#1F2226}
+.pans:focus{outline:none;border-bottom-color:var(--accent)}
+.pmatch{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0 2px}
+.pmatch th,.pmatch td{border:1px solid #D9D3C8;padding:6px 8px;text-align:right;font-weight:800}
+.pmatch th{background:#F6F2EC;font-size:10.5px}
+.pmatch .pl{width:58px;text-align:center;color:#8A8378}
+.pfb{margin-top:8px;font-size:12px;line-height:1.9}
+.pfb.on{background:#FDF7EF;border:1px dashed rgba(228,105,42,.45);border-radius:11px;padding:9px 11px}
+.pfb.on.ok{background:#EFF8F1;border-color:rgba(62,155,98,.5)}
+.pfb.on.no{background:#FDF0EF;border-color:rgba(192,69,63,.45)}
+.pfb b{display:block;font-size:11px;font-weight:900;color:#8C3A12;margin-top:4px}
+.pfb b:first-child{margin-top:0}
+.pfb.on.ok b{color:#2E7A4B}.pfb.on.no b{color:#A33A35}
+.pfb span{display:block;white-space:pre-line}
+.pselfbox{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;font-weight:900}
+.pself{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.pselfdone{font-weight:900;color:#2E7A4B}
+.pfoot{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#8A8378;border-top:1px solid #E6E0D6;margin-top:14px;padding-top:7px}
+.rcard{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;text-align:center;margin-top:12px}
+.rscore{font-size:38px;font-weight:900;color:var(--accent)}
+.rnote{font-size:11.5px;color:var(--muted);font-weight:800;margin-top:4px}
+.rrow{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 13px;margin-top:8px;font-size:12.5px;line-height:1.9;border-inline-start:4px solid transparent}
+.rrow.ok{border-inline-start-color:#3E9B62}
+.rrow.no{border-inline-start-color:#C0453F}
+.rh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.rm{margin-inline-start:auto;font-weight:900}
+.rrow.ok .rm{color:#2E7A4B}.rrow.no .rm{color:#A33A35}
+.rtx{font-weight:900}
+.rans,.rexp{margin-top:4px;color:#3C3A36;white-space:pre-line}
+.qcnt{font-size:9.5px;font-weight:900;color:#8C3A12;background:rgba(228,105,42,.16);border-radius:999px;padding:1px 6px;margin-inline-start:4px}
+.opt.on .qcnt{background:rgba(255,255,255,.25);color:#fff}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  .tabbar,.hdr,.pbar,.ptoa,.cta,#pReview,#pFinish,.auth,#splash,.updbar{display:none!important}
+  .screen{display:none!important}
+  #s-paper{display:block!important}
+  #s-paper .paperwrap{overflow:visible;padding:0}
+  .sheet{width:210mm;min-height:0;border:0;border-radius:0;box-shadow:none;padding:14mm 13mm 22mm;margin:0;font-size:11.5pt}
+  .pans{display:none!important}
+  .plines{display:block!important}
+  .plines span{display:block;height:26px;border-bottom:1px dotted #B9B2A6}
+  .pchoice{background:transparent;border:0;padding:2px 0;cursor:default}
+  .pbtn{display:none!important}
+  .qitem{break-inside:avoid;page-break-inside:avoid}
+  .phead,.pmarks,.pfields{break-inside:avoid}
+  .pfoot{position:fixed;bottom:6mm;left:13mm;right:13mm;border-top:1px solid #E6E0D6}
+}
 </style>
 </head>
 <body>
@@ -352,11 +442,16 @@ body.authon{overflow:hidden}
       <div class="note" id="lessonNote">أسماء الدروس من فهرس كتاب الوزارة.</div>
     </div>
     <div class="card block" id="cardQ">
-      <div class="blabel"><span>نوع الأسئلة</span><b id="qcount">٥ أسئلة</b></div>
+      <div class="blabel"><span>نوع الأسئلة</span><b id="qcount">…</b></div>
+      <div class="note" style="margin:0 0 8px">اختار نوع أو أكتر — بيتجمعوا مع بعض في نفس الامتحان.</div>
       <div class="opts" id="qtypes"></div>
+      <div class="blabel" style="margin-top:14px"><span>الوضع</span></div>
+      <div class="opts" id="qmode"></div>
+      <div class="blabel" style="margin-top:14px"><span>عدد الأسئلة</span></div>
+      <div class="opts" id="qnum"></div>
     </div>
     <div class="card block" id="soonCard" hidden></div>
-    <button class="cta" id="startBtn" onclick="startExam()">يلا نبدأ الامتحان</button>
+    <button class="cta" id="startBtn" onclick="startPaper()">يلا نبدأ الامتحان</button>
   </section>
 
   <!-- الامتحان -->
@@ -369,6 +464,21 @@ body.authon{overflow:hidden}
       <div class="qexp" id="qexp" hidden></div>
     </div>
     <button class="cta" id="nextBtn" onclick="nextQ()">التالي</button>
+  </section>
+
+  <!-- ورقة الامتحان -->
+  <section class="screen" id="s-paper">
+    <div class="hdr"><button class="back" onclick="go('quiz')">→</button><div><h2 id="pqTitle">ورقة امتحان</h2><p id="pStatus">…</p></div></div>
+    <div class="pbar">
+      <button class="pbtn" onclick="paperPrint()">طبع</button>
+      <button class="pbtn" onclick="paperPdf()">تصدير PDF</button>
+      <span class="pchip" id="pScore">٠ / ٠</span>
+    </div>
+    <div class="ptoa" id="pToast" hidden></div>
+    <div class="paperwrap"><div class="sheet" id="pqSheet"></div></div>
+    <button class="cta" id="pFinish" onclick="finishPaper()" hidden>سلّم الورقة وشوف النتيجة</button>
+    <div id="pReview" hidden></div>
+    <button class="cta ghost" onclick="paperAgain()">امتحان تاني</button>
   </section>
 
   <!-- النتيجة -->
@@ -458,7 +568,8 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=35"></script>
+<script src="teacher.js?v=36"></script>
+<script src="quiz.js?v=36"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -488,11 +599,11 @@ var DUAS = [
 
 /* ---------- التنقل ---------- */
 function go(name){
-  ['home','quiz','exam','result','account','plan','teacher','pdf','sheet'].forEach(function(s){
+  ['home','quiz','exam','paper','result','account','plan','teacher','pdf','sheet'].forEach(function(s){
     var el = document.getElementById('s-' + s);
     if (el) el.classList.toggle('on', s === name);
   });
-  var map = {home:'home', quiz:'quiz', exam:'quiz', result:'quiz', account:'account', plan:'plan', teacher:'teacher', pdf:'teacher', sheet:'teacher'};
+  var map = {home:'home', quiz:'quiz', exam:'quiz', paper:'quiz', result:'quiz', account:'account', plan:'plan', teacher:'teacher', pdf:'teacher', sheet:'teacher'};
   document.querySelectorAll('.tab').forEach(function(t){
     t.classList.toggle('on', t.dataset.t === map[name]);
   });
@@ -509,7 +620,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v35-2026-12-14';
+var BUILD = 'v36-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -603,11 +714,8 @@ function renderQuiz(){
   document.getElementById('pickLesson').textContent = state.lesson ? lessonTitle(state.lesson) : 'اختار درس';
   note.textContent = (S.id==='german') ? 'أسماء الدروس زي ما هي مكتوبة في المصدر الرسمي.' : 'أسماء الدروس مأخوذة من فهرس كتاب الوزارة.';
 
-  var qt=S.qtypes||[];
-  if(!qt.some(function(q){return q.id===state.qtype;})) state.qtype=(qt[0]||{}).id;
-  opts('qtypes', qt.map(function(q){return {id:q.id,label:q.label_ar};}), state.qtype, function(v){ state.qtype=v; renderQuiz(); });
-  document.getElementById('qcount').textContent='٥ أسئلة';
   startBtn.disabled=!state.lesson; startBtn.hidden=false;
+  if (window.quizSync) quizSync();
 }
 renderQuiz();
 
@@ -618,7 +726,7 @@ function qNorm(s){ return String(s||'').trim(); }
 function bankIndexGrade(g){
   (g.units||[]).forEach(function(u){
     (u.lessons||[]).forEach(function(l){
-      var qs = (l.questions||[]).filter(function(q){ return q && q.q_ar && Array.isArray(q.options_ar) && q.options_ar.length >= 2; });
+      var qs = (l.questions||[]).filter(function(q){ return q && (q.q_ar || q.q); });
       if (!qs.length) return;
       var id = qNorm(l.lesson_id);
       if (id){ (QB.byLesson[id] = QB.byLesson[id] || []).push.apply(QB.byLesson[id], qs); }
@@ -637,8 +745,9 @@ function loadBank(){
     })).then(function(list){
       list.forEach(function(d){ if (d && Array.isArray(d.grades)) d.grades.forEach(bankIndexGrade); });
       QB.loaded = true;
+      if (window.quizSync) quizSync();
     });
-  }).catch(function(){ QB.loaded = true; });
+  }).catch(function(){ QB.loaded = true; if (window.quizSync) quizSync(); });
 }
 function bankFor(lessonId, gradeId){
   var a = (lessonId && QB.byLesson[lessonId]) ? QB.byLesson[lessonId] : null;
@@ -1126,7 +1235,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v35-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v36-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{

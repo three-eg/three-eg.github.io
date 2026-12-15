@@ -2,7 +2,7 @@
    شبكة أولًا، والكاش بديل. لو الشبكة رجعت، الصفحة الجديدة هي اللي تظهر.
    لو الـservice worker نفسه فشل أو اتشال، الموقع بيفضل شغال عادي. */
 
-const VERSION = 'three-v35-2026-12-14';
+const VERSION = 'three-v36-2026-12-14';
 const SHELL = [
   './',
   'index.html',
@@ -15,7 +15,7 @@ const SHELL = [
   'ask-social-p5.html',
   'ask-social-p6.html',
   'pay.html',
-  'demo/index.html','demo/curriculum.js','demo/manifest.webmanifest','demo/teacher.js','demo/vendor/pdf-lib.min.js','demo/bank/index.json',
+  'demo/index.html','demo/curriculum.js','demo/manifest.webmanifest','demo/teacher.js','demo/quiz.js','demo/vendor/pdf-lib.min.js','demo/bank/index.json','demo/bank/social-p4-t1.json',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
