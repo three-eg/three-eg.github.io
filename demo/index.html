@@ -134,9 +134,9 @@ h1 span{color:var(--accent)}
 .soon{font-size:9.5px;font-weight:900;color:#8C3A12;background:#FDF3E8;border:1px dashed rgba(228,105,42,.5);border-radius:999px;padding:2px 7px;margin-inline-start:6px}
 #splash{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,#FFF8F0 0%,#FCE7D2 50%,#F7D6BB 100%);transition:opacity .45s ease,visibility .45s ease}
 #splash.gone{opacity:0;visibility:hidden}
-#splash .slogo{width:96px;height:96px;border-radius:28px;background:#22252B;display:grid;place-items:center;box-shadow:0 18px 44px rgba(34,37,43,.22);animation:splashPop .9s cubic-bezier(.2,.9,.2,1) both,splashGlow 2.2s ease-in-out .9s infinite alternate}
+#splash .slogo{flex:0 0 auto;width:96px;height:96px;border-radius:28px;background:#22252B;display:grid;place-items:center;box-shadow:0 18px 44px rgba(34,37,43,.22);animation:splashPop .9s cubic-bezier(.2,.9,.2,1) both,splashGlow 2.2s ease-in-out .9s infinite alternate}
 #splash .slogo svg{width:60px;height:60px}
-#splash .sname{margin-top:16px;font-size:15px;font-weight:900;letter-spacing:.18em;color:#22252B;opacity:0;animation:splashFade .7s ease .5s both}
+#splash .sname{flex:0 0 auto;margin-top:16px;font-size:15px;font-weight:900;letter-spacing:.18em;color:#22252B;opacity:0;animation:splashFade .7s ease .5s both}
 @keyframes splashPop{0%{transform:scale(.72);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes splashGlow{from{box-shadow:0 18px 44px rgba(34,37,43,.22)}to{box-shadow:0 22px 60px rgba(228,105,42,.38)}}
 @keyframes splashFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -458,7 +458,7 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=34"></script>
+<script src="teacher.js?v=35"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -509,7 +509,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v34-2026-12-14';
+var BUILD = 'v35-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -1126,7 +1126,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v34-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v35-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
