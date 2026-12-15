@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "source_ar": "بنك أسئلة من كتب الوزارة 2026/2027",
+  "grades": [
+    {
+      "grade_id": "social-p4-t1",
+      "grade_ar": "الصف الرابع الابتدائي",
+      "subject_id": "social",
+      "term": "t1",
+      "units": [
+        {
+          "unit_index": 0,
+          "unit_ar": "اتجاهاتنا ترسم خطواتنا",
+          "lessons": [
+            {
+              "lesson_id": "p4-t1-u1-l1",
+              "lesson_ar": "الأماكن والاتجاهات من حولنا",
+              "page_pdf": 12,
+              "questions": [
+                {
+                  "id": "p4-t1-u1-l1-q1",
+                  "type": "mcq",
+                  "q_ar": "نص السؤال",
+                  "options_ar": ["اختيار ١", "اختيار ٢", "اختيار ٣", "اختيار ٤"],
+                  "correct": 0,
+                  "explain_ar": "تفسير الإجابة من الكتاب",
+                  "page_pdf": 12,
+                  "difficulty": "easy"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
