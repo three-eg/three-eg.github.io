@@ -240,6 +240,7 @@ function renderPaper(){
   var rev = el('pReview');
   if (rev){ rev.hidden = !P.finished; if (P.finished) rev.innerHTML = reviewHtml(P); }
   paintScore();
+  setTimeout(fitPaper, 0);
 }
 
 function qBlock(q, i, P){
@@ -423,6 +424,18 @@ function reviewHtml(P){
   return '<div class="rcard"><div class="rscore">' + tAr(s.right) + ' / ' + tAr(s.total) + '</div>'
     + '<div class="rnote">الدرجة محسوبة من أسئلة الاختيار' + (s.graded < s.total ? ' والأسئلة اللي صححتها بنفسك' : '') + '.</div></div>'
     + rows;
+}
+
+
+function fitPaper(){
+  var wrap = document.querySelector('#s-paper .paperwrap');
+  var sheet = el('pqSheet');
+  if (!wrap || !sheet) return;
+  var W = 793.7; /* 210mm @96dpi */
+  var avail = (wrap.clientWidth || 0) - 2;
+  var k = avail > 40 ? Math.min(1, avail / W) : 1;
+  sheet.style.setProperty('--pk', String(Math.round(k*1000)/1000));
+  sheet.style.marginRight = '0';
 }
 
 function paperPrint(){ window.print(); }

@@ -237,7 +237,7 @@ body.authon{overflow:hidden}
 .pchip{margin-inline-start:auto;font-size:11px;font-weight:900;color:var(--accent);background:var(--accent-soft);padding:6px 11px;border-radius:999px}
 .ptoa{font-size:11.5px;font-weight:800;color:#8C3A12;background:#FDF3E8;border:1px dashed rgba(228,105,42,.5);border-radius:12px;padding:9px 11px;margin-bottom:10px;line-height:1.8}
 .paperwrap{overflow-x:auto;padding-bottom:6px}
-.sheet{width:210mm;min-height:297mm;box-sizing:border-box;padding:14mm 13mm;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:#1F2226;margin:0 auto;font-size:13px;line-height:1.95}
+.sheet{zoom:var(--pk,1);width:210mm;min-height:297mm;box-sizing:border-box;padding:14mm 13mm;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:#1F2226;margin:0 auto;font-size:13px;line-height:1.95}
 .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2.5px solid #22252B;padding-bottom:10px}
 .pbrand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .pmark{width:36px;height:36px;border-radius:11px;background:#22252B;display:grid;place-items:center}
@@ -309,7 +309,7 @@ body.authon{overflow:hidden}
   .screen{display:none!important}
   #s-paper{display:block!important}
   #s-paper .paperwrap{overflow:visible;padding:0}
-  .sheet{width:210mm;min-height:0;border:0;border-radius:0;box-shadow:none;padding:14mm 13mm 22mm;margin:0;font-size:11.5pt}
+  .sheet{zoom:1!important;width:210mm;min-height:0;border:0;border-radius:0;box-shadow:none;padding:14mm 13mm 22mm;margin:0;font-size:11.5pt}
   .pans{display:none!important}
   .plines{display:block!important}
   .plines span{display:block;height:26px;border-bottom:1px dotted #B9B2A6}
@@ -568,8 +568,8 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=36"></script>
-<script src="quiz.js?v=36"></script>
+<script src="teacher.js?v=37"></script>
+<script src="quiz.js?v=37"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -620,7 +620,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v36-2026-12-14';
+var BUILD = 'v37-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -1235,7 +1235,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v36-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v37-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{
