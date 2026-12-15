@@ -184,6 +184,8 @@ body.authon{overflow:hidden}
 .pbtn span{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.7}
 .pdrop{margin-bottom:6px}
 .ptitle{font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:10px}
+.scan-thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.scan-thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .pfile{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px dashed rgba(228,105,42,.55);border-radius:14px;background:#FDF3E8;color:#8C3A12;font-size:12.5px;font-weight:900;cursor:pointer;text-align:center;padding:8px}
 .pfile input{display:none}
 .pnote{font-size:11px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:8px}
@@ -386,7 +388,7 @@ body.authon{overflow:hidden}
     <div class="card block"><div class="blabel"><span>جدولي</span><b id="planAcct">٠ مهمة</b></div><div class="note">بتتحفظ على الجهاز. <a href="#plan" style="color:#E4692A;font-weight:900;text-decoration:none">افتح الجدول ←</a></div></div>
     <div class="card block" id="appCard"><div class="blabel"><span>الأبليكيشن</span><b>جاهز</b></div>
       <div class="note" style="margin-top:0">نزّل ملف الأبليكيشن وثبته على الموبايل. التحديثات بتوصل لوحدها.</div>
-      <a class="cta" href="Three-1.0.1.apk" download style="display:flex;align-items:center;justify-content:center;text-decoration:none">نزّل الأبليكيشن (APK)</a>
+      <a class="cta" href="Three-1.0.2.apk" download style="display:flex;align-items:center;justify-content:center;text-decoration:none">نزّل الأبليكيشن (APK)</a>
     </div>
     <div class="card block"><div class="blabel"><span>الحساب</span><b>مستخدم عادي</b></div>
       <div class="note" style="margin-top:0">كل حساب بياناته لوحده على الجهاز. مفيش حساب حد بيتفتح لوحده.</div>
@@ -438,7 +440,7 @@ body.authon{overflow:hidden}
 </div>
 
 <script src="curriculum.js"></script>
-<script src="teacher.js?v=30"></script>
+<script src="teacher.js?v=31"></script>
 <script>
 /* ---------- التاريخ: ميلادي + هجري (أم القرى) ---------- */
 (function(){
@@ -489,7 +491,7 @@ function goPlats(){
 
 /* ---------- اختبر نفسك: دروس حقيقية من فهرس كتب الوزارة ---------- */
 var CUR = window.CURRICULUM;
-var BUILD = 'v30-2026-12-14';
+var BUILD = 'v31-2026-12-14';
 /* جوه التطبيق (أو متثبت على الشاشة) مفيش معنى نطلب من المستخدم يثبت الأبليكيشن */
 (function(){
   try{
@@ -1046,7 +1048,7 @@ renderPlan();
 })();
 
 /* ---------- تحديثات الأبليكيشن ---------- */
-var swReg = null, reloading = false, APP_VER = 'three-v30-2026-12-14';
+var swReg = null, reloading = false, APP_VER = 'three-v31-2026-12-14';
 /* لو النسخة اللي على السيرفر أحدث من اللي شغالة (نسخة قديمة عالقة على الجهاز) اعمل reload مرة واحدة */
 (function(){
   try{

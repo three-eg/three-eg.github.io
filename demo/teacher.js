@@ -30,10 +30,18 @@ function pdfPick(op){
   var html = '<div class="ptitle">' + (titles[op] || 'أداة PDF') + '</div>';
   if (op === 'merge'){
     html += '<div class="pdrop"><label class="pfile">اختار ملفات PDF (تقدر تختار أكتر من ملف)<input type="file" accept="application/pdf" multiple onchange="pdfSetFiles(this)"></label><div class="pnote">الملفات بتترتب بنفس ترتيب اختيارها.</div></div>';
-  } else if (op === 'images' || op === 'scan'){
-    html += '<div class="pdrop"><label class="pfile">' + (op === 'scan' ? 'صوّر الصفحات بالكاميرا' : 'اختار صور (JPG/PNG)')
-      + '<input type="file" accept="image/*" ' + (op === 'scan' ? 'capture="environment" ' : '') + 'multiple onchange="pdfSetFiles(this)"></label>'
-      + '<div class="pnote">' + (op === 'scan' ? 'الكاميرا بتفتح على طول. تقدر تصور صفحة ورا صفحة.' : 'كل صورة هتبقى صفحة في الـPDF.') + '</div></div>';
+  } else if (op === 'scan'){
+    html += '<div class="pdrop"><button class="pfile" type="button" onclick="scanOpen()">افتح الكاميرا وصوّر الصفحات</button>'
+      + '<video id="scanVid" playsinline autoplay muted style="display:none;width:100%;border-radius:14px;margin-top:10px;background:#000"></video>'
+      + '<div id="scanBar" style="display:none;gap:8px;margin-top:8px"><button class="cta" style="margin-top:0;height:46px;font-size:13px" type="button" onclick="scanShot()">صوّر الصفحة</button>'
+      + '<button class="cta ghost" style="margin-top:8px;height:42px;font-size:12.5px" type="button" onclick="scanStop()">اقفل الكاميرا</button></div>'
+      + '<div class="pnote">الكاميرا بتشتغل جوه الصفحة نفسها. صوّر صفحة ورا صفحة، وكل صورة هتبقى صفحة في الـPDF.</div>'
+      + '<div id="scanThumbs" class="scan-thumbs"></div>'
+      + '<div class="pnote" id="scanCount"></div></div>';
+  } else if (op === 'images'){
+    html += '<div class="pdrop"><label class="pfile">اختار صور (JPG/PNG)'
+      + '<input type="file" accept="image/*" multiple onchange="pdfSetFiles(this)"></label>'
+      + '<div class="pnote">كل صورة هتبقى صفحة في الـPDF.</div></div>';
   } else {
     html += '<div class="pdrop"><label class="pfile">اختار ملف PDF<input type="file" accept="application/pdf" onchange="pdfSetFiles(this)"></label></div>';
     if (op === 'extract' || op === 'del'){
@@ -132,8 +140,8 @@ function pdfRun(){
       });
     }
     if (pdfOp === 'images' || pdfOp === 'scan'){
-      var imgs = pdfFiles.filter(function(f){ return !f.type || f.type.indexOf('image') === 0; });
-      if (!imgs.length){ throw new Error('اختار صور.'); }
+      var imgs = (pdfOp === 'scan') ? scanShots.slice() : pdfFiles.filter(function(f){ return !f.type || f.type.indexOf('image') === 0; });
+      if (!imgs.length){ throw new Error(pdfOp === 'scan' ? 'صوّر صفحة الأول.' : 'اختار صور.'); }
       return L.PDFDocument.create().then(function(out){
         return imgs.reduce(function(chain, f){
           return chain.then(function(){
@@ -149,9 +157,53 @@ function pdfRun(){
             });
           });
         }, Promise.resolve()).then(function(){ return out.save(); });
-      }).then(function(bytes){ pdfSave(bytes, 'three-scan.pdf'); msg.textContent = 'خلص.'; });
+      }).then(function(bytes){ pdfSave(bytes, 'three-scan.pdf'); msg.textContent = 'خلص.'; scanStop(); });
     }
   }).catch(function(e){ fail(e && e.message ? e.message : 'حصلت مشكلة. جرب تاني.'); });
+}
+
+
+/* ---------- السكان بالكاميرا (getUserMedia) ---------- */
+var scanStream = null, scanShots = [];
+function scanOpen(){
+  var v = document.getElementById('scanVid');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    var m = document.getElementById('pdfMsg'); if (m){ m.hidden = false; m.textContent = 'المتصفح ده مش بيدعم الكاميرا هنا. استخدم «صور ← PDF» واختار صور من الجهاز.'; }
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function(st){
+    scanStream = st;
+    if (!v) return;
+    v.srcObject = st; v.style.display = 'block'; v.play().catch(function(){});
+    var bar = document.getElementById('scanBar'); if (bar) bar.style.display = 'grid';
+  }).catch(function(){
+    var m = document.getElementById('pdfMsg'); if (m){ m.hidden = false; m.textContent = 'مش قادر أفتح الكاميرا. اسمح بالكاميرا من إعدادات المتصفح أو استخدم «صور ← PDF».'; }
+  });
+}
+function scanStop(){
+  if (scanStream){ scanStream.getTracks().forEach(function(t){ t.stop(); }); scanStream = null; }
+  var v = document.getElementById('scanVid'); if (v){ v.style.display = 'none'; v.srcObject = null; }
+  var bar = document.getElementById('scanBar'); if (bar) bar.style.display = 'none';
+}
+function scanShot(){
+  var v = document.getElementById('scanVid');
+  if (!v || !v.videoWidth){ return; }
+  var c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  c.toBlob(function(blob){
+    if (!blob) return;
+    scanShots.push(new File([blob], 'scan-' + (scanShots.length + 1) + '.jpg', { type: 'image/jpeg' }));
+    var box = document.getElementById('scanThumbs');
+    if (box){
+      var im = document.createElement('img');
+      im.src = URL.createObjectURL(blob);
+      im.className = 'scan-thumb';
+      box.appendChild(im);
+    }
+    var n = document.getElementById('scanCount');
+    if (n) n.textContent = 'صوّرت ' + tAr(scanShots.length) + ' صفحة. اضغط «اعمل الملف» تحت لما تخلص.';
+  }, 'image/jpeg', 0.85);
 }
 
 /* ---------- شيت الطلبة والدخل ---------- */
